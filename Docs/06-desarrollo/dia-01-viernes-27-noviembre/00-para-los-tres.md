@@ -15,7 +15,7 @@ Se acuerda esto y se anota en el grupo:
 1. **Contrato de servicios** ([sección 4 del plan](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase)). Todas las funciones devuelven `{ datos, error }`. El `error` es un **código** de `mensajes.js` (`ACC-01`…), no un texto.
 2. **Nombres de campo.** Los fija S a partir del [manual de base de datos](../../04-analisis%20de%20base%20de%20datos/incicaciones/00-manual-de-diseno-de-base-de-datos.md). Todo en `snake_case` y en español (`nombre`, `precio`, `negocio_id`, `creado_en`…). Si S cambia un nombre, avisa antes.
 3. **Las cuatro decisiones de la [sección 5 del plan](../01-plan-de-desarrollo.md#5-decisiones-que-hay-que-tomar-el-viernes):**
-   - Login con matrícula → la matrícula es el correo interno: `matricula@wissen.local`. Sin verificación de correo.
+   - Login con matrícula → la matrícula es el correo interno: `matricula@alumnos.uady.yuc`. Sin verificación de correo.
    - Contraseña del negocio → con hash, se verifica con una función de la base de datos (nunca desde el cliente).
    - Administrador maestro → matrícula `00000001`, creado a mano.
    - Las vistas del dueño de un negocio no cuentan.

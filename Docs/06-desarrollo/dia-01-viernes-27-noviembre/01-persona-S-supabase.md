@@ -48,9 +48,9 @@ Checklist de calidad al crear cada tabla:
 
 ## Decisión que te toca hoy (con el equipo)
 
-**Login con matrícula.** Supabase Auth pide correo. Propuesta ya acordada: correo interno `matricula@wissen.local`.
-- [ ] Authentication → Providers → Email: **desactiva «Confirm email»** (si no, nadie puede entrar porque `@wissen.local` no recibe correos).
-- [ ] Deja anotado en el README que el frontend construirá el correo a partir de la matrícula (`${matricula}@wissen.local`).
+**Login con matrícula.** Supabase Auth pide correo. Propuesta ya acordada: correo interno `matricula@alumnos.uady.yuc`.
+- [ ] Authentication → Providers → Email: **desactiva «Confirm email»** (si no, nadie puede entrar porque `@alumnos.uady.yuc` no recibe correos).
+- [ ] Deja anotado en el README que el frontend construirá el correo a partir de la matrícula (`${matricula}@alumnos.uady.yuc`).
 
 ---
 
