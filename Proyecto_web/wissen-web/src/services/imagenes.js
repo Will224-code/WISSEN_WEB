@@ -1,9 +1,9 @@
 /////// Importacion de archivos ///////
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
-import { comprimirImagen } from '../lib/comprimirImagen';
-import { esImagenPermitida } from '../lib/validarImagen';
-import { crearRutaImagen, separarUrlImagen } from '../lib/rutasImagen';
+import { comprimirImagen } from '../lib/imagenes/comprimirImagen';
+import { esImagenPermitida } from '../lib/imagenes/validarImagen';
+import { crearRutaImagen, separarUrlImagen } from '../lib/imagenes/rutasImagen';
 
 
 /////// Configuraciones ///////

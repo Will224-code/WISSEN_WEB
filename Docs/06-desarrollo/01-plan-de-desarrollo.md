@@ -13,10 +13,10 @@ Este plan fija **en qué orden** se construye, quién hace qué cada día y qué
 La mayor amenaza es que el frontend se quede parado esperando la base de datos. Para evitarlo:
 
 1. **Hoy se acuerda el contrato** (sección 4): la lista de funciones de `src/services/` con lo que reciben y lo que devuelven.
-2. **El frontend arranca con datos de prueba.** Cada servicio tiene una versión simulada que devuelve los datos del boceto (Dulces Sofi, Brownies de chocolate…). El frontend no sabe si los datos vienen de Supabase o de la simulación.
-3. **El miércoles-jueves se cambia, servicio por servicio,** la simulación por la llamada real a Supabase. Cada cambio es pequeño y se prueba solo.
+2. **Los servicios ya están escritos.** Cada función de `src/services/` habla con Supabase y tiene el nombre de la sección 4. Si a Supabase todavía le falta una función o un permiso, esa parte se prueba después y el frontend sigue con lo demás.
+3. **El martes se prueba, servicio por servicio,** con Supabase real. Cada cambio es pequeño y se prueba solo.
 
-Así nadie bloquea a nadie y la integración es un cambio por archivo, no una reescritura.
+Así nadie bloquea a nadie y la integración se hace archivo por archivo, no todo junto.
 
 ---
 
@@ -42,7 +42,7 @@ Ya están **omitidos** por decisión del equipo: recuperar contraseñas, estado 
 | **Sáb 28** · Cimientos | **Autenticación** y usuario administrador maestro, categorías y datos de prueba | Piezas comunes y estructuras de página, `AuthContext`, `RutaProtegida`, Inicio de sesión y Registro |
 | **Dom 29** · Páginas públicas | **RLS** (permisos) en todas las tablas, bucket de imágenes y su política | Catálogo, Detalle, Negocios, Perfil de negocio, Mi perfil, Añadir negocio |
 | **Lun 30** · Vendedor | **Contadores** de reportes, bitácora, funciones del administrador | Panel del negocio, formulario de publicación, configuración, comentarios y estrellas |
-| **Mar 1** · Integración | Apoya la integración; revisa permisos con cuentas de cada rol | **Cambio de servicios simulados a Supabase**, panel del administrador, reportes; **despliegue en Vercel** |
+| **Mar 1** · Integración | Apoya la integración; revisa permisos con cuentas de cada rol | **Probar los servicios con Supabase real**, panel del administrador, reportes; **despliegue en Vercel** |
 | **Mié 2** · Entrega | Solo correcciones | Solo correcciones y pruebas finales. **No se agregan funciones** |
 
 > El **martes 1** es el día de integrarlo todo y desplegar; el **miércoles 2** queda como margen. Si el martes por la noche hay algo roto, se arregla ese día; el miércoles no se empieza nada nuevo.
@@ -55,7 +55,7 @@ Ya están **omitidos** por decisión del equipo: recuperar contraseñas, estado 
 | **Sáb 28** | Activar autenticación. **Definir cómo se inicia sesión con matrícula** (ver 5). Crear el administrador maestro. Cargar categorías (incluida «Otro») y datos de prueba iguales a los del boceto | Se puede registrar y entrar desde el cliente de Supabase |
 | **Dom 29** | **RLS** en cada tabla según el [ADR-003](../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md): visitante solo lee; usuario califica y comenta lo suyo; vendedor edita solo su negocio; administrador da de baja. Bucket de imágenes público para leer y restringido para escribir ([ADR-004](../03-arquitectura/decisiones/ADR-004-almacenamiento-de-imagenes.md)) | Una cuenta de cada rol prueba que no puede hacer lo que no le toca |
 | **Lun 30** | Contadores por publicación, tipo y día ([ADR-006](../03-arquitectura/decisiones/ADR-006-reportes-con-contadores.md)). Bitácora de bajas. Contraseña del negocio. Dar de baja en cascada (publicación → imágenes y comentarios). Categoría eliminada → negocios pasan a «Otro» | Cada operación del administrador funciona y deja registro |
-| **Mar 1** | Ayuda a cambiar los servicios simulados por los reales. Prueba de permisos con cuentas reales | Ningún rol puede saltarse la interfaz |
+| **Mar 1** | Ayuda a probar los servicios con Supabase real. Prueba de permisos con cuentas reales | Ningún rol puede saltarse la interfaz |
 | **Mié 2** | Solo correcciones | — |
 
 ### 3.3 Frontend
@@ -85,23 +85,25 @@ Quitar la pista C y repartirla: **A** toma `PanelNegocio`, `FormularioPublicacio
 
 ## 4. Contrato entre frontend y Supabase
 
-Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/` (ADR-002). El frontend la usa desde el primer día con datos simulados.
+Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/` (ADR-002). **Los nombres de esta tabla son los que están en el código** (actualizada el 30 de noviembre; el detalle de lo que se hizo está en la [bitácora](bitacora-de-actualizaciones/2026-11-30-lib-y-services.md)). Lo que cada servicio necesita de Supabase está en [03 · Lo que ya llaman los servicios](03-lo-que-llaman-los-servicios.md).
 
-| Servicio | Funciones | Quién la consume |
+| Servicio | Funciones (lo que reciben) | Quién la consume |
 |---|---|---|
-| `auth` | `registrarUsuario({ nombre, apellidoPaterno, apellidoMaterno, matricula, edad, licenciatura, semestre, contrasena })`, `entrarUsuario({ matricula, contrasena })`, `salirUsuario()`, `usuarioActual()` | A |
-| `usuarios` | `darBajaUsuario({ idUsuario })`; el resto (`obtener`, `actualizar`, `listar` y la baja del administrador) se agrega con el mismo estilo cuando se necesite | A, C |
-| `negocios` | `listar(filtros)`, `obtener(id)`, `crear(datos)`, `actualizar(id, datos)`, `verificarContrasena(id, contrasena)`, `misNegocios()`, `eliminar(id, contrasena)`, `darDeBaja(id)` | A, B, C |
-| `categorias` | `listar()`, `crear(nombre)`, `renombrar(id, nombre)`, `eliminar(id)` | B, C |
-| `publicaciones` | `listar(filtros, pagina)` (10 por página), `obtener(id)`, `crear(datos)`, `actualizar(id, datos)`, `eliminar(id)`, `darDeBaja(id)` | B, C |
-| `imagenes` | `subir(archivo)` (comprime y devuelve la URL), `eliminar(url)` | C |
-| `calificaciones` | `calificar(publicacionId, estrellas)`, `miCalificacion(publicacionId)`, `promedio(publicacionId)` | B |
-| `comentarios` | `listar(publicacionId, orden)`, `crear(publicacionId, texto)`, `editar(id, texto)`, `eliminar(id)`, `darDeBaja(id)` | B, C |
-| `administracion` | `agregarAdministrador(matricula)`, `listarAdministradores()`, `darDeBajaAdministrador(id)`, `bitacora()` | C |
-| `reportes` | `registrarVista(publicacionId)`, `registrarClic(publicacionId)`, `resumenNegocio(negocioId, mes)`, `resumenPublicacion(publicacionId, mes)`, `resumenGeneral(mes)` | B (registra), C (consulta) |
+| `auth` | `registrarUsuario({ nombre, apellidoPaterno, apellidoMaterno, matricula, edad, licenciatura, semestre, contrasena })`<br>`entrarUsuario({ matricula, contrasena })`<br>`salirUsuario()`<br>`usuarioActual()` | A |
+| `usuarios` | `obtenerUsuario({ idUsuario })`<br>`modificarUsuario({ idUsuario, nombre, apellidoPaterno, apellidoMaterno, edad, licenciatura, semestre, fotoPerfil })`<br>`listarUsuarios()` *(administrador)*<br>`darBajaUsuario({ idUsuario })` *(administrador)* | A, C |
+| `negocios` | `listarNegocios({ texto, idCategoria })`<br>`obtenerNegocio({ idNegocio })`<br>`listarMisNegocios()`<br>`crearNegocio({ nombreNegocio, telefonoNegocio, descripcionNegocio, idCategoria, fotoNegocio, contrasenaNegocio, redesSociales })`<br>`modificarNegocio({ idNegocio, nombreNegocio, telefonoNegocio, descripcionNegocio, idCategoria, fotoNegocio, redesSociales })`<br>`verificarContrasenaNegocio({ idNegocio, contrasenaNegocio })`<br>`eliminarNegocio({ idNegocio, contrasenaNegocio })`<br>`darBajaNegocio({ idNegocio })` *(administrador)* | A, B, C |
+| `categorias` | `listarCategorias()`<br>`crearCategoria({ nombreCategoria })` *(administrador)*<br>`modificarCategoria({ idCategoria, nombreCategoria })` *(administrador)*<br>`eliminarCategoria({ idCategoria })` *(administrador)* | B, C |
+| `publicaciones` | `listarPublicaciones({ texto, idCategoria, tipo, idNegocio, pagina })` (10 por página)<br>`obtenerPublicacion({ idPublicacion })`<br>`crearPublicacion({ idNegocio, nombrePublicacion, tipoPublicacion, descripcionPublicacion, precioPublicacion, urlsImagenes })`<br>`modificarPublicacion({ idPublicacion, nombrePublicacion, tipoPublicacion, descripcionPublicacion, precioPublicacion, urlsImagenes })`<br>`eliminarPublicacion({ idPublicacion })`<br>`darBajaPublicacion({ idPublicacion })` *(administrador)* | B, C |
+| `imagenes` | `subirImagen({ archivo, destino })`: valida, comprime y devuelve la URL (`destino`: `'perfil'`, `'negocio'` o `'producto'`)<br>`eliminarImagen({ urlImagen })` | A (foto de perfil), C |
+| `calificaciones` | `calificarPublicacion({ idPublicacion, estrellas })`<br>`obtenerMiCalificacion({ idPublicacion })`<br>`obtenerPromedioPublicacion({ idPublicacion })` | B |
+| `comentarios` | `listarComentarios({ idPublicacion, orden })` (`'recientes'` o `'antiguos'`)<br>`crearComentario({ idPublicacion, textoComentario })`<br>`modificarComentario({ idComentario, textoComentario })`<br>`eliminarComentario({ idComentario })`<br>`darBajaComentario({ idComentario })` *(administrador)* | B, C |
+| `administracion` | `agregarAdministrador({ matricula })`<br>`listarAdministradores()`<br>`darBajaAdministrador({ idUsuario })`<br>`listarBitacora()` | C |
+| `reportes` | `registrarVistaPublicacion({ idPublicacion })`<br>`registrarClicPublicacion({ idPublicacion })`<br>`obtenerResumenNegocio({ idNegocio, mes })`<br>`obtenerResumenPublicacion({ idPublicacion, mes })`<br>`obtenerResumenGeneral({ mes })` | B (registra), C (consulta) |
 
 **Reglas del contrato**
 - Todas las funciones devuelven `{ datos, error }`. El `error` es el **texto ya listo** que devuelve `obtenerMensaje('ACC-01')` de `src/lib/mensajes.js`, así que la página solo lo muestra (por ejemplo en `Alerta`). El texto de cada código se escribe una sola vez en `mensajes.js`.
+- Cada función recibe **un solo objeto** con nombres claros (por ejemplo `crearComentario({ idPublicacion, textoComentario })`). Los datos de las funciones `modificar...` son opcionales: solo se cambia lo que se manda.
+- Formatos: `mes` es un texto `'AAAA-MM'` (por ejemplo `'2026-11'`); `pagina` empieza en 1; `urlsImagenes` es la lista de URLs que devolvió `subirImagen` (de 1 a 10, la primera es la principal); `redesSociales` es una lista de `{ red, enlace }`.
 - Los nombres de campo salen del [análisis de base de datos](../04-analisis%20de%20base%20de%20datos/incicaciones/00-manual-de-diseno-de-base-de-datos.md). Si Supabase cambia un nombre, avisa al frontend antes.
 - Lo que no está en esta tabla no se pide a Supabase; se acuerda primero.
 
@@ -114,7 +116,7 @@ Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/`
 | **Inicio de sesión con matrícula** | Supabase Auth pide correo, y el sistema usa matrícula y contraseña | Usar la matrícula como correo interno con el dominio `@alumnos.uady.yuc` (por ejemplo `12345678@alumnos.uady.yuc`, constante `dominioCorreoAlumno` en `services/auth.js`) y no mostrar nunca ese correo. Confirmar que el registro no pide verificar el correo |
 | **Contraseña del negocio** | No debe quedar en texto visible ni poder leerla el frontend | Guardarla con hash y verificarla con una función de la base de datos, no desde el cliente |
 | **Administrador maestro** | El alcance dice que se da de alta en la base de datos | Crear la cuenta a mano con matrícula `00000001` y rol maestro |
-| **Cómo se cuenta una vista** | Las vistas del propio dueño no cuentan | `registrarVista` ignora si quien ve es dueño del negocio |
+| **Cómo se cuenta una vista** | Las vistas del propio dueño no cuentan | `registrarVistaPublicacion` ignora si quien ve es dueño del negocio (lo decide la función `registrar_interaccion` de la base de datos) |
 
 ---
 
@@ -153,7 +155,7 @@ Se prueba el **martes por la noche** y se repite el **miércoles** en la versió
 
 | Riesgo | Qué hacer |
 |---|---|
-| Supabase se atrasa | El frontend sigue con servicios simulados; nada se detiene. Se recorta en el orden de la sección 2 |
+| Supabase se atrasa | El frontend sigue con lo que ya funciona y deja esa parte para probarla después; nada se detiene. Se recorta en el orden de la sección 2 |
 | Dos personas editan el mismo archivo | Cada pista tiene sus piezas y páginas (3.3). Lo común va en la pista A |
 | La integración del martes sale mal | Se hace servicio por servicio y se prueba cada uno; no todo junto |
 | El plan gratuito se agota o se pausa | Probar el proyecto de Supabase el lunes; no dejarlo para el miércoles |
