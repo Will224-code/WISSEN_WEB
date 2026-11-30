@@ -271,7 +271,7 @@ Según las capas del [ADR-002](../03-arquitectura/decisiones/ADR-002-organizacio
 | `src/services/` | Todo lo que habla con Supabase | `auth` (entrar, registrar, salir), `usuarios`, `negocios` (incluye verificar su contraseña), `publicaciones`, `imagenes` (comprimir y subir, ADR-004), `calificaciones`, `comentarios`, `categorias`, `administracion` (dar rol, bajas, bitácora), `reportes` (contadores, ADR-006) |
 | `src/context/` | `AuthContext` | Usuario, rol, y qué negocio tiene abierto (ver decisión 1 de la sección 9) |
 | `src/routes/` | Rutas y `RutaProtegida` | Rutas de la sección 3 y cuatro niveles de acceso: visitante, usuario, vendedor con negocio abierto, administrador |
-| `src/lib/` | Configuración | Cliente de Supabase y `mensajes.js` con los códigos de la sección 6 |
+| `src/lib/` | Configuración y herramientas de apoyo | `supabaseClient.js` (conexión) y `mensajes.js` (códigos de la sección 6) en la raíz. Subcarpetas: `supabase/` (sesión del usuario y códigos de error de la base) e `imagenes/` (validar, comprimir y armar rutas de imágenes) |
 | `src/styles/` | Estilos | `00-variables.css`, `01-base.css`, `02-estructura.css`, `piezas/`, `paginas/` (ver [04-reglas-css.md](../05-vista/04-reglas-css.md)) |
 | `public/` | Fuentes e íconos estáticos | Si no se cargan de Google Fonts; los íconos vienen de `lucide-react` |
 

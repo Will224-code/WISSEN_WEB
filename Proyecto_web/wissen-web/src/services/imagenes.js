@@ -1,0 +1,86 @@
+/////// Importacion de archivos ///////
+import { supabase } from '../lib/supabaseClient';
+import { obtenerMensaje } from '../lib/mensajes';
+import { comprimirImagen } from '../lib/imagenes/comprimirImagen';
+import { esImagenPermitida } from '../lib/imagenes/validarImagen';
+import { crearRutaImagen, separarUrlImagen } from '../lib/imagenes/rutasImagen';
+
+
+/////// Configuraciones ///////
+
+// Nombres de los buckets de Supabase Storage.
+const BUCKETS = {
+    perfil: 'foto_perfil',
+    negocio: 'foto_negocios',
+    producto: 'imagen_productos',
+}
+
+
+/////// Subir una imagen a Storage y devolver su URL ///////
+export async function subirImagen({ archivo, destino }) {
+
+    const bucket = BUCKETS[destino]
+    if (!archivo || !bucket) {
+        return { datos: null, error: obtenerMensaje('SIS-06') }
+    }
+
+    // Validar que sea una imagen permitida
+    if (!esImagenPermitida(archivo)) {
+        return { datos: null, error: obtenerMensaje('PUB-03') }
+    }
+
+    // La carpeta de la imagen lleva el id del usuario
+    const { data: sesionUsuario } = await supabase.auth.getUser()
+    if (!sesionUsuario.user) {
+        return { datos: null, error: obtenerMensaje('SIS-02') }
+    }
+
+    // Comprimir
+    const imagenComprimida = await comprimirImagen(archivo)
+    if (!imagenComprimida) {
+        return { datos: null, error: obtenerMensaje('PUB-03') }
+    }
+
+    // Ruta del archivo: <id del usuario>/<nombre unico>.webp
+    const ruta = crearRutaImagen(sesionUsuario.user.id)
+
+    // Subir a Storage
+    const { error: errorSubirImagen } = await supabase.storage
+        .from(bucket)
+        .upload(ruta, imagenComprimida, { contentType: 'image/webp' })
+
+    if (errorSubirImagen) {
+        return { datos: null, error: obtenerMensaje('SIS-05') }
+    }
+
+    // Obtener la URL publica
+    const { data: urlPublica } = supabase.storage.from(bucket).getPublicUrl(ruta)
+
+    return { datos: urlPublica.publicUrl, error: null }
+}
+
+
+/////// Eliminar una imagen de Storage a partir de su URL ///////
+export async function eliminarImagen({ urlImagen }) {
+
+    // Descomponer la URL en bucket y ruta
+    const ubicacion = separarUrlImagen(urlImagen)
+    if (!ubicacion) {
+        return { datos: null, error: obtenerMensaje('SIS-06') }
+    }
+
+    const { data: archivosBorrados, error: errorEliminarImagen } = await supabase.storage
+        .from(ubicacion.bucket)
+        .remove([ubicacion.ruta])
+
+    if (errorEliminarImagen) {
+        return { datos: null, error: obtenerMensaje('SIS-06') }
+    }
+
+    // Si no tienes permiso, Storage simplemente no borra nada
+    if (archivosBorrados.length === 0) {
+        return { datos: null, error: obtenerMensaje('SIS-04') }
+    }
+
+    return { datos: null, error: null }
+}

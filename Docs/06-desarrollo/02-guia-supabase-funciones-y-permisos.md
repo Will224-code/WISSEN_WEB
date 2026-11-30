@@ -149,6 +149,8 @@ Leyenda: **Política** = se resuelve con permisos de tabla (RLS), sin función. 
 
 Escribe tu nombre en la última columna si ya tenías algo.
 
+Los nombres de la primera columna son **los que tienen las funciones en el código** (`src/services/`). Los nombres de las funciones de la base de datos (columna «Nombre sugerido») son los que el código llama.
+
 ### 3.1 `auth` (A)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
@@ -162,78 +164,78 @@ Escribe tu nombre en la última columna si ya tenías algo.
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `obtener(id)` | Ver el propio perfil, o cualquiera si es admin | Política | (2.3) | |
-| `actualizar(id, datos)` | Editar solo el propio, solo columnas permitidas | Política | (2.3) | |
-| `listar()` (admin) | Leer todos si es admin | Política | (2.3) | |
-| `darDeBaja(id)` (admin) | Borrar cuenta + perfil + bitácora | **RPC** | `dar_de_baja_usuario(p_id_usuario uuid)` | |
+| `obtenerUsuario({ idUsuario })` | Ver el propio perfil, o cualquiera si es administrador | Política | (2.3) | |
+| `modificarUsuario({ idUsuario, ... })` | Editar solo el propio, solo las columnas permitidas | Política | (2.3) | |
+| `listarUsuarios()` (administrador) | Leer a todos si es administrador | Política | (2.3) | |
+| `darBajaUsuario({ idUsuario })` (administrador) | Borrar cuenta + perfil + bitácora | **RPC** | `dar_de_baja_usuario(p_id_usuario uuid)` | |
 
 ### 3.3 `negocios` (A, B, C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `listar(filtros)` | Lectura pública de `negocio` | Política | (sección 5) | |
-| `obtener(id)` | Lectura pública | Política | (sección 5) | |
-| `crear(datos)` | Insertar el negocio con `id_usuario = auth.uid()` | Política | (sección 5) | |
-| — contraseña del negocio | Guardarla **con hash** (nunca texto) | **RPC** | `establecer_contrasena_negocio(p_id_negocio uuid, p_contrasena text)` | |
-| `verificarContrasena(id, contrasena)` | Comparar con el hash, solo el dueño | **RPC** | `verificar_contrasena_negocio(p_id_negocio uuid, p_contrasena text)` → `boolean` | |
-| `misNegocios()` | Los negocios cuyo dueño soy yo | Política | (sección 5) | |
-| `actualizar(id, datos)` | Solo el dueño | Política | (sección 5) | |
-| `eliminar(id, contrasena)` | Verificar contraseña y borrar (en cascada) | **RPC** | `eliminar_negocio(p_id_negocio uuid, p_contrasena text)` | |
-| `darDeBaja(id)` (admin) | Borrar + bitácora | **RPC** | `dar_de_baja_negocio(p_id_negocio uuid)` | |
+| `listarNegocios({ texto, idCategoria })` | Lectura pública de `negocio` y de su categoría | Política | (sección 5) | |
+| `obtenerNegocio({ idNegocio })` | Lectura pública del negocio y de sus redes sociales | Política | (sección 5) | |
+| `listarMisNegocios()` | Los negocios cuyo dueño soy yo | Política | (sección 5) | |
+| `crearNegocio({ ... })` | Insertar el negocio con `id_usuario = auth.uid()` y sus redes sociales | Política | (sección 5) | |
+| — contraseña del negocio (la llama `crearNegocio`) | Guardarla **con hash** (nunca texto) | **RPC** | `establecer_contrasena_negocio(p_id_negocio bigint, p_contrasena text)` | |
+| `modificarNegocio({ idNegocio, ... })` | Solo el dueño (también sus redes sociales) | Política | (sección 5) | |
+| `verificarContrasenaNegocio({ idNegocio, contrasenaNegocio })` | Comparar con el hash, solo el dueño | **RPC** | `verificar_contrasena_negocio(p_id_negocio bigint, p_contrasena text)` → `boolean` | |
+| `eliminarNegocio({ idNegocio, contrasenaNegocio })` | Verificar contraseña y borrar (en cascada) | **RPC** | `eliminar_negocio(p_id_negocio bigint, p_contrasena text)` | |
+| `darBajaNegocio({ idNegocio })` (administrador) | Borrar + bitácora | **RPC** | `dar_de_baja_negocio(p_id_negocio bigint)` | |
 
 ### 3.4 `categorias` (B, C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `listar()` | Lectura pública | Política | (sección 5) | |
-| `crear(nombre)` | Solo admin; nombre único (`CAT-02`) | Política | (sección 5) | |
-| `renombrar(id, nombre)` | Solo admin; «Otro» no se edita | Política | (sección 5) | |
-| `eliminar(id)` | Negocios de esa categoría pasan a «Otro»; «Otro» no se borra; bitácora | **RPC** | `eliminar_categoria(p_id_categoria uuid)` | |
+| `listarCategorias()` | Lectura pública | Política | (sección 5) | |
+| `crearCategoria({ nombreCategoria })` | Solo administrador; nombre único (`CAT-02`) | Política | (sección 5) | |
+| `modificarCategoria({ idCategoria, nombreCategoria })` | Solo administrador; «Otro» no se edita | Política | (sección 5) | |
+| `eliminarCategoria({ idCategoria })` | Negocios de esa categoría pasan a «Otro»; «Otro» no se borra; bitácora | **RPC** | `eliminar_categoria(p_id_categoria bigint)` | |
 
 ### 3.5 `publicaciones` (B, C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `listar(filtros, pagina)` | Lectura pública de publicaciones + imágenes + negocio. Filtros y paginado (10) los arma el frontend con la API | Política | (sección 5) | |
-| `obtener(id)` | Lectura pública | Política | (sección 5) | |
-| `crear(datos)` / `actualizar` / `eliminar` | Solo el dueño del negocio | Política | (sección 5) | |
-| `darDeBaja(id)` (admin) | Borrar (cascada a imágenes y comentarios) + bitácora | **RPC** | `dar_de_baja_publicacion(p_id_publicacion uuid)` | |
+| `listarPublicaciones({ texto, idCategoria, tipo, idNegocio, pagina })` | Lectura pública de publicaciones + imágenes + negocio. Los filtros y el paginado (10) los arma el frontend con la API | Política | (sección 5) | |
+| `obtenerPublicacion({ idPublicacion })` | Lectura pública | Política | (sección 5) | |
+| `crearPublicacion` / `modificarPublicacion` / `eliminarPublicacion` | Solo el dueño del negocio (también sus imágenes) | Política | (sección 5) | |
+| `darBajaPublicacion({ idPublicacion })` (administrador) | Borrar (cascada a imágenes y comentarios) + bitácora | **RPC** | `dar_de_baja_publicacion(p_id_publicacion bigint)` | |
 
-### 3.6 `imagenes` (C)
+### 3.6 `imagenes` (A, C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `subir(archivo)` / `eliminar(url)` | Bucket público para leer, escritura solo con sesión | Storage | bucket `imagenes` (sección 6) | |
+| `subirImagen({ archivo, destino })` / `eliminarImagen({ urlImagen })` | Buckets públicos para leer, escritura solo con sesión | Storage | buckets `foto_perfil`, `foto_negocios` e `imagen_productos` (sección 6) | |
 
 ### 3.7 `calificaciones` y `comentarios` (B, C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `calificar(publicacionId, estrellas)` | Insertar o **actualizar** la propia (única por usuario + publicación) | Política | (sección 5) | |
-| `miCalificacion(publicacionId)` | Leer la propia | Política | (sección 5) | |
-| `promedio(publicacionId)` | Promedio de estrellas | **Vista o RPC** | vista `publicacion_promedio` o `promedio_publicacion(p_id_publicacion uuid)` | |
-| `comentarios.listar(publicacionId, orden)` | Lectura pública | Política | (sección 5) | |
-| `crear` / `editar` / `eliminar` | Solo el propio comentario | Política | (sección 5) | |
-| `darDeBaja(id)` (admin) | Borrar el de cualquiera + bitácora | **RPC** | `dar_de_baja_comentario(p_id_comentario uuid)` | |
+| `calificarPublicacion({ idPublicacion, estrellas })` | Insertar o **actualizar** la propia (única por usuario + publicación) | Política | (sección 5) | |
+| `obtenerMiCalificacion({ idPublicacion })` | Leer la propia | Política | (sección 5) | |
+| `obtenerPromedioPublicacion({ idPublicacion })` | Leer las calificaciones de la publicación (el promedio lo calcula el frontend) | Política | (sección 5) | |
+| `listarComentarios({ idPublicacion, orden })` | Lectura pública, y una vista con el nombre y la foto de quien comentó | Política + vista | (sección 5) y vista `usuario_publico` (ver [03](03-lo-que-llaman-los-servicios.md)) | |
+| `crearComentario` / `modificarComentario` / `eliminarComentario` | Solo el propio comentario | Política | (sección 5) | |
+| `darBajaComentario({ idComentario })` (administrador) | Borrar el de cualquiera + bitácora | **RPC** | `dar_de_baja_comentario(p_id_comentario bigint)` | |
 
 ### 3.8 `administracion` (C)
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `agregarAdministrador(matricula)` | Buscar al usuario, poner `rol = 'administrador'` | **RPC** | `agregar_administrador(p_matricula text)` | |
-| `listarAdministradores()` | Leer usuarios con ese rol (solo admin) | Política | (2.3) | |
-| `darDeBajaAdministrador(id)` | Quitar o borrar; el maestro no se puede | **RPC** | `dar_de_baja_administrador(p_id_usuario uuid)` | |
-| `bitacora()` | Solo el admin lee | Política | (sección 5) | |
+| `agregarAdministrador({ matricula })` | Buscar al usuario, poner `rol = 'administrador'` | **RPC** | `agregar_administrador(p_matricula text)` | |
+| `listarAdministradores()` | Leer usuarios con ese rol (solo administrador) | Política | (2.3) | |
+| `darBajaAdministrador({ idUsuario })` | Quitar el rol; el maestro no se puede | **RPC** | `dar_de_baja_administrador(p_id_usuario uuid)` | |
+| `listarBitacora()` | Solo el administrador lee | Política | (sección 5) | |
 
 ### 3.9 `reportes` (B registra, C consulta) — prioridad P3
 
 | Función del frontend | Qué necesita | Tipo | Nombre sugerido | Tu nombre |
 |---|---|---|---|---|
-| `registrarVista(publicacionId)` | Sumar 1 al contador del día; **ignorar si quien ve es el dueño** | **RPC** (la llaman también los visitantes) | `registrar_interaccion(p_id_publicacion uuid, p_tipo text)` con `'vista'` o `'clic_whatsapp'` | |
-| `registrarClic(publicacionId)` | Lo mismo con el otro tipo | **RPC** | la misma función | |
-| `resumenNegocio(negocioId, mes)` | Totales y por publicación del mes (solo dueño) | **RPC** | `resumen_negocio(p_id_negocio uuid, p_mes date)` | |
-| `resumenPublicacion(publicacionId, mes)` | Día por día | **RPC** | `resumen_publicacion(p_id_publicacion uuid, p_mes date)` | |
-| `resumenGeneral(mes)` (admin) | Totales de todo | **RPC** | `resumen_general(p_mes date)` | |
+| `registrarVistaPublicacion({ idPublicacion })` | Sumar 1 al contador del día; **ignorar si quien ve es el dueño** | **RPC** (la llaman también los visitantes) | `registrar_interaccion(p_id_publicacion bigint, p_tipo text)` con `'vista'` o `'clic_whatsapp'` | |
+| `registrarClicPublicacion({ idPublicacion })` | Lo mismo con el otro tipo | **RPC** | la misma función | |
+| `obtenerResumenNegocio({ idNegocio, mes })` | Totales y por publicación del mes (solo dueño) | **RPC** | `resumen_negocio(p_id_negocio bigint, p_mes date)` | |
+| `obtenerResumenPublicacion({ idPublicacion, mes })` | Día por día | **RPC** | `resumen_publicacion(p_id_publicacion bigint, p_mes date)` | |
+| `obtenerResumenGeneral({ mes })` (administrador) | Totales de todo | **RPC** | `resumen_general(p_mes date)` | |
 
 ---
 
@@ -248,7 +250,7 @@ La contraseña **nunca** se guarda ni se lee en texto. Usa `pgcrypto` (viene con
 ```sql
 -- Guardar: la llama el frontend justo después de crear el negocio
 create or replace function public.establecer_contrasena_negocio(
-  p_id_negocio uuid, p_contrasena text)
+  p_id_negocio bigint, p_contrasena text)
 returns void language plpgsql security definer
 set search_path = public, extensions as $$
 begin
@@ -258,14 +260,14 @@ begin
     raise exception 'SIS-04';
   end if;
 
-  insert into credencial_negocio (id_negocio, contrasena_hash)
+  insert into credencial_negocio (id_negocio, contrasena_cifrada)
   values (p_id_negocio, crypt(p_contrasena, gen_salt('bf')))
-  on conflict (id_negocio) do update set contrasena_hash = excluded.contrasena_hash;
+  on conflict (id_negocio) do update set contrasena_cifrada = excluded.contrasena_cifrada;
 end; $$;
 
 -- Verificar: devuelve true / false
 create or replace function public.verificar_contrasena_negocio(
-  p_id_negocio uuid, p_contrasena text)
+  p_id_negocio bigint, p_contrasena text)
 returns boolean language plpgsql security definer
 set search_path = public, extensions as $$
 begin
@@ -276,7 +278,7 @@ begin
 
   return exists (select 1 from credencial_negocio
                  where id_negocio = p_id_negocio
-                   and contrasena_hash = crypt(p_contrasena, contrasena_hash));
+                   and contrasena_cifrada = crypt(p_contrasena, contrasena_cifrada));
 end; $$;
 ```
 
@@ -291,7 +293,7 @@ revoke all on public.credencial_negocio from anon, authenticated;   -- solo se t
 
 ```sql
 create or replace function public.eliminar_negocio(
-  p_id_negocio uuid, p_contrasena text)
+  p_id_negocio bigint, p_contrasena text)
 returns void language plpgsql security definer
 set search_path = public, extensions as $$
 begin
@@ -307,7 +309,7 @@ end; $$;
 
 ### 4.3 Bajas del administrador (la misma plantilla para las cinco)
 
-Cada baja: **comprobar que es admin → guardar en la bitácora → borrar.** Ajusta las columnas de `bitacora_baja` a las tuyas (tipo, datos como **texto**, quién, cuándo; **sin llaves foráneas**, para que sobreviva a lo borrado).
+Cada baja: **comprobar que es admin → guardar en la bitácora → borrar.** Las columnas de `bitacora_baja` son `tipo_baja`, `dato_identificador` (texto), `administrador` (texto) y `fecha`. **Sin llaves foráneas**, para que sobreviva a lo borrado.
 
 ```sql
 create or replace function public.dar_de_baja_usuario(p_id_usuario uuid)
@@ -323,7 +325,7 @@ begin
 
   select matricula into v_matricula from usuario where id_usuario = p_id_usuario;
 
-  insert into bitacora_baja (tipo, detalle, realizado_por, fecha)
+  insert into bitacora_baja (tipo_baja, dato_identificador, administrador, fecha)
   values ('usuario', v_matricula,
           (select matricula from usuario where id_usuario = auth.uid()), now());
 
@@ -348,10 +350,10 @@ Repite la misma estructura para:
 ### 4.4 Eliminar una categoría
 
 ```sql
-create or replace function public.eliminar_categoria(p_id_categoria uuid)
+create or replace function public.eliminar_categoria(p_id_categoria bigint)
 returns void language plpgsql security definer
 set search_path = public as $$
-declare v_otro uuid; v_nombre text;
+declare v_otro bigint; v_nombre text;
 begin
   if not public.es_admin() then raise exception 'SIS-04'; end if;
 
@@ -362,7 +364,7 @@ begin
 
   update negocio set id_categoria = v_otro where id_categoria = p_id_categoria;
 
-  insert into bitacora_baja (tipo, detalle, realizado_por, fecha)
+  insert into bitacora_baja (tipo_baja, dato_identificador, administrador, fecha)
   values ('categoria', v_nombre,
           (select matricula from usuario where id_usuario = auth.uid()), now());
 
@@ -393,7 +395,7 @@ end; $$;
 
 ```sql
 create or replace function public.registrar_interaccion(
-  p_id_publicacion uuid, p_tipo text)
+  p_id_publicacion bigint, p_tipo text)
 returns void language plpgsql security definer
 set search_path = public as $$
 begin
@@ -412,7 +414,7 @@ begin
 end; $$;
 
 -- esta SÍ la pueden llamar los visitantes
-grant execute on function public.registrar_interaccion(uuid, text) to anon, authenticated;
+grant execute on function public.registrar_interaccion(bigint, text) to anon, authenticated;
 ```
 
 > Necesita una restricción **única** en `(id_publicacion, tipo, dia)`. El contador **no guarda quién** (ni matrícula ni cuenta).
@@ -466,24 +468,25 @@ Y recuerda dar los `grant` que correspondan: por ejemplo `grant select on public
 
 ## 6. Imágenes (Storage)
 
-1. Crear el bucket **`imagenes`**, marcado como **público** (cualquiera puede ver las URL).
-2. Escritura solo con sesión, y cada quien en **su carpeta** (`<id del usuario>/archivo.webp`):
+1. Crear **tres buckets**, marcados como **públicos** (cualquiera puede ver las URL): `foto_perfil`, `foto_negocios` e `imagen_productos`. **Corrige el nombre del de productos**: hoy aparece como `amagen_productos` (falta la «i»).
+2. En las opciones de cada bucket, aceptar solo imágenes **JPEG, PNG y WebP**.
+3. Escritura solo con sesión, y cada quien en **su carpeta** (`<id del usuario>/archivo.webp`):
 
 ```sql
 create policy "subir a mi carpeta"
   on storage.objects for insert
   to authenticated
-  with check (bucket_id = 'imagenes'
+  with check (bucket_id in ('foto_perfil', 'foto_negocios', 'imagen_productos')
               and (storage.foldername(name))[1] = auth.uid()::text);
 
 create policy "borrar de mi carpeta"
   on storage.objects for delete
   to authenticated
-  using (bucket_id = 'imagenes'
+  using (bucket_id in ('foto_perfil', 'foto_negocios', 'imagen_productos')
          and (storage.foldername(name))[1] = auth.uid()::text);
 ```
 
-3. Dile al frontend **la ruta que usarás** (el frontend comprime la imagen y la sube a `<id del usuario>/<nombre>`).
+4. Dile al frontend **el nombre exacto de cada bucket**. Está en una lista al inicio de `src/services/imagenes.js` y se cambia ahí. El frontend comprime la imagen y la sube a `<id del usuario>/<nombre>`.
 
 ---
 
@@ -494,10 +497,10 @@ Hoy es lunes: el plan marca para Supabase contadores, bitácora, funciones del a
 | Bloque | Qué | Prioridad | Si no alcanza |
 |:-:|---|:-:|---|
 | **1** | Seguridad básica (sección 2): `es_admin()`, política de `INSERT`, `grant`s, política de lectura y edición de `usuario` | P1 | **No se recorta**: es un hueco de seguridad |
-| **2** | Políticas de lectura pública y de dueño (sección 5), bucket de imágenes (sección 6) | P1 | No se recorta |
+| **2** | Políticas de lectura pública y de dueño (sección 5), buckets de imágenes (sección 6) | P1 | No se recorta |
 | **3** | Contraseña del negocio: `establecer_contrasena_negocio`, `verificar_contrasena_negocio`, `eliminar_negocio` | P1 | No se recorta |
 | **4** | Panel del administrador: `dar_de_baja_*`, `eliminar_categoria`, `agregar_administrador`, bitácora | P2 | Se entrega con menos secciones |
-| **5** | Calificaciones (`promedio`) y administrador maestro con datos de prueba | P1/P2 | — |
+| **5** | Calificaciones y administrador maestro con datos de prueba | P1/P2 | — |
 | **6** | `registrar_interaccion` y los `resumen_*` | P3 | Se recorta primero el reporte día por día; luego reportes del administrador; luego los del negocio |
 
 ### Administrador maestro y datos de prueba
@@ -509,7 +512,7 @@ update usuario set rol = 'administrador', es_maestro = true
 where matricula = '00000001';
 ```
 
-- Cargar categorías (las 15 + «Otro») y datos de prueba iguales a los del boceto (Dulces Sofi, Brownies de chocolate…), para que el frontend vea cosas al cambiar de los datos simulados a los reales.
+- Cargar categorías (las 15 + «Otro») y datos de prueba iguales a los del boceto (Dulces Sofi, Brownies de chocolate…), para que el frontend vea datos al probar con Supabase.
 
 ---
 
@@ -531,7 +534,7 @@ Cuando termines un bloque, **pruébalo con cuentas de cada rol** (visitante, usu
 
 ```
 ✔ dar_de_baja_usuario(p_id_usuario uuid)
-✔ verificar_contrasena_negocio(p_id_negocio uuid, p_contrasena text) → boolean
+✔ verificar_contrasena_negocio(p_id_negocio bigint, p_contrasena text) → boolean
 ✘ resumen_general — no alcanzó, se recorta
 ~ eliminar_negocio: la llamé borrar_negocio(p_id, p_clave)   ← así la nombré yo
 ```
