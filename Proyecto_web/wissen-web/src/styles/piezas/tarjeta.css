@@ -1,0 +1,8 @@
+/* Pieza: Tarjeta · recuadro blanco con borde y sombra sólida */
+.tarjeta {
+  background: var(--c-blanco);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+  padding: var(--esp-5);
+}

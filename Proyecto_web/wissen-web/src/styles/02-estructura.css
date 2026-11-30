@@ -1,0 +1,108 @@
+/* =====================================================================
+   WISSEN · 02-estructura.css
+   Página (papel cuadriculado, ancho máximo) y rejillas.
+   Se escribe de móvil hacia arriba: 600 px (tableta) y 1024 px (escritorio).
+   ===================================================================== */
+
+/* ---------- Página ---------- */
+.pagina {
+  min-height: 100vh;
+  background-color: var(--c-papel);
+  background-image:
+    linear-gradient(var(--c-cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-cuadricula) 1px, transparent 1px);
+  background-size: var(--cuadricula) var(--cuadricula);
+}
+
+/* Fondo azul de Inicio de sesión */
+.pagina--portada {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--c-azul);
+  background-image: none;
+}
+
+.pagina__contenido {
+  width: 100%;
+  max-width: var(--ancho-pagina);
+  margin: 0 auto;
+  padding: var(--esp-4);
+}
+
+/* ---------- Rejillas (móvil primero) ---------- */
+
+/* Fichas de publicación: 2 → 3 columnas */
+.rejilla-fichas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-6) var(--esp-4);
+  padding-top: var(--esp-3);
+}
+
+/* Negocios: 2 → 3 → 4 columnas */
+.rejilla-negocios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5) var(--esp-4);
+}
+
+/* Formularios y detalles: 1 → 2 columnas */
+.rejilla-formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+}
+
+/* Indicadores de reportes: 1 → 2 → 4 columnas */
+.rejilla-indicadores {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+}
+
+/* Campos lado a lado que se acomodan solos (nombre, apellidos, etc.) */
+.fila-campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.fila-campos > * {
+  flex: 1 1 140px;
+}
+
+/* ---------- Tableta ---------- */
+@media (min-width: 600px) {
+  .pagina__contenido {
+    padding: var(--esp-5);
+  }
+
+  .rejilla-fichas {
+    gap: var(--esp-6) var(--esp-5);
+  }
+
+  .rejilla-negocios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rejilla-formulario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .rejilla-fichas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rejilla-negocios,
+  .rejilla-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

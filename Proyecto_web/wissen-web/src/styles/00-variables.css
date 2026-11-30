@@ -1,0 +1,86 @@
+/* =====================================================================
+   WISSEN · 00-variables.css
+   Todos los valores del diseño. Solo :root; nada de selectores de elementos.
+   Fuente: Docs/05-vista/04-reglas-css.md (punto 2) y el boceto refinado.
+   ===================================================================== */
+:root {
+  /* Colores */
+  --c-tinta: #16224A;
+  --c-azul: #1F4FB8;
+  --c-azul-oscuro: #163A8A;
+  --c-azul-claro: #DCE6FF;
+  --c-amarillo: #FFE45C;
+  --c-amarillo-claro: #FFF6C7;
+  --c-menta: #9FE3C4;
+  --c-verde: #146B44;
+  --c-verde-claro: #D9F5E8;
+  --c-rojo: #C42B21;
+  --c-rojo-claro: #FFE0DB;
+  --c-morado: #5B34C4;
+  --c-morado-claro: #EEE8FC;
+  --c-papel: #FFFDF6;
+  --c-cuadricula: #E6ECF7;
+  --c-campo: #F5F8FE;
+  --c-linea: #C9D3E6;
+  --c-suave: #4A5478;
+  --c-blanco: #FFFFFF;
+
+  /* Transparencias */
+  --c-velo: rgba(22, 34, 74, 0.70);
+  --c-velo-claro: rgba(255, 253, 246, 0.88);
+  --c-cinta: rgba(255, 228, 92, 0.85);
+  --c-blanco-transp: rgba(255, 255, 255, 0.16);
+
+  /* Tipografía */
+  --f-titulos: 'Baloo 2', Nunito, system-ui, sans-serif;
+  --f-texto: Nunito, system-ui, sans-serif;
+  --tam-etiqueta: 12px;
+  --tam-apoyo: 14px;
+  --tam-cuerpo: 16px;
+  --tam-subtitulo: 18px;
+  --tam-seccion: 22px;
+  --tam-pantalla: 28px;
+  --tam-detalle: 36px;
+  --tam-portada: 48px;
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 700;
+  --peso-extra: 800;
+  --interlineado: 1.5;
+  --interlineado-titulo: 1.15;
+
+  /* Espacios */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+
+  /* Esquinas */
+  --rad-ficha: 6px;
+  --rad-control: 10px;
+  --rad-tarjeta: 16px;
+  --rad-ventana: 20px;
+  --rad-pildora: 999px;
+
+  /* Borde y sombras */
+  --borde: 2px;
+  --sombra-relieve: 0 4px 0 rgba(22, 34, 74, 0.35);
+  --sombra-tarjeta: 0 4px 0 var(--c-tinta);
+  --sombra-flotante: 0 8px 24px rgba(22, 34, 74, 0.18);
+
+  /* Tamaños */
+  --alto-control: 44px;
+  --alto-control-chico: 36px;
+  --ancho-pagina: 1100px;
+  --avatar-chico: 32px;
+  --avatar: 40px;
+  --avatar-grande: 112px;
+  --foto-negocio: 128px;
+  --icono-chico: 16px;
+  --icono: 20px;
+  --icono-grande: 28px;
+  --cuadricula: 24px;
+}
