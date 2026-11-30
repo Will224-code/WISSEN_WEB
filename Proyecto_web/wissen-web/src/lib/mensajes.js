@@ -33,6 +33,7 @@ export const MENSAJES = {
   'SIS-03': 'No encontramos esta página.',
   'SIS-04': 'No tienes permiso para hacer esto.',
   'SIS-05': 'No se pudo guardar. Inténtalo de nuevo.',
+  'SIS-06': 'No se pudo hacer esta acción. Inténtalo de nuevo.',
   'FOT-01': 'No pudimos usar la cámara. Revisa el permiso o sube una foto.',
 
   // Avisos de éxito
@@ -41,7 +42,6 @@ export const MENSAJES = {
   'AVI-03': 'Categoría agregada.',
   'AVI-04': 'Categoría actualizada.',
   'AVI-05': '{nombre} ahora es administrador.',
-  'AVI-06': 'Usuario eliminado.',
 }
 
 // Función para obtener los mensajes de error y exito de la aplicación

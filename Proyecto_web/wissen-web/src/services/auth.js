@@ -31,7 +31,7 @@ export async function registrarUsuario({
         }
         return { datos: null, error: obtenerMensaje('SIS-05') }
     }
-
+ 
     // Si no hay error, se crea el usuario en la tabla de usuarios en supabase
   const { error: errorPerfil } = await supabase.from('usuario').insert({
     id_usuario: crearCuenta.user.id,
