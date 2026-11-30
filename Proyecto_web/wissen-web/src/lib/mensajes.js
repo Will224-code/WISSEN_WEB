@@ -41,6 +41,7 @@ export const MENSAJES = {
   'AVI-03': 'Categoría agregada.',
   'AVI-04': 'Categoría actualizada.',
   'AVI-05': '{nombre} ahora es administrador.',
+  'AVI-06': 'Usuario eliminado.',
 }
 
 // Función para obtener los mensajes de error y exito de la aplicación
