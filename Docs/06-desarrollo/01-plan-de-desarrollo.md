@@ -89,8 +89,8 @@ Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/`
 
 | Servicio | Funciones | Quién la consume |
 |---|---|---|
-| `auth` | `registrar(datos)`, `entrar(matricula, contrasena)`, `salir()`, `usuarioActual()` | A |
-| `usuarios` | `obtener(id)`, `actualizar(id, datos)`, `listar()` (admin), `darDeBaja(id)` (admin) | A, C |
+| `auth` | `registrarUsuario({ nombre, apellidoPaterno, apellidoMaterno, matricula, edad, licenciatura, semestre, contrasena })`, `entrarUsuario({ matricula, contrasena })`, `salirUsuario()`, `usuarioActual()` | A |
+| `usuarios` | `darBajaUsuario({ idUsuario })`; el resto (`obtener`, `actualizar`, `listar` y la baja del administrador) se agrega con el mismo estilo cuando se necesite | A, C |
 | `negocios` | `listar(filtros)`, `obtener(id)`, `crear(datos)`, `actualizar(id, datos)`, `verificarContrasena(id, contrasena)`, `misNegocios()`, `eliminar(id, contrasena)`, `darDeBaja(id)` | A, B, C |
 | `categorias` | `listar()`, `crear(nombre)`, `renombrar(id, nombre)`, `eliminar(id)` | B, C |
 | `publicaciones` | `listar(filtros, pagina)` (10 por página), `obtener(id)`, `crear(datos)`, `actualizar(id, datos)`, `eliminar(id)`, `darDeBaja(id)` | B, C |
@@ -101,7 +101,7 @@ Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/`
 | `reportes` | `registrarVista(publicacionId)`, `registrarClic(publicacionId)`, `resumenNegocio(negocioId, mes)`, `resumenPublicacion(publicacionId, mes)`, `resumenGeneral(mes)` | B (registra), C (consulta) |
 
 **Reglas del contrato**
-- Todas las funciones devuelven `{ datos, error }`. El `error` trae el **código** de `mensajes.js` (por ejemplo `ACC-01`), no un texto.
+- Todas las funciones devuelven `{ datos, error }`. El `error` es el **texto ya listo** que devuelve `obtenerMensaje('ACC-01')` de `src/lib/mensajes.js`, así que la página solo lo muestra (por ejemplo en `Alerta`). El texto de cada código se escribe una sola vez en `mensajes.js`.
 - Los nombres de campo salen del [análisis de base de datos](../04-analisis%20de%20base%20de%20datos/incicaciones/00-manual-de-diseno-de-base-de-datos.md). Si Supabase cambia un nombre, avisa al frontend antes.
 - Lo que no está en esta tabla no se pide a Supabase; se acuerda primero.
 
@@ -111,7 +111,7 @@ Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/`
 
 | Tema | Por qué importa | Propuesta |
 |---|---|---|
-| **Inicio de sesión con matrícula** | Supabase Auth pide correo, y el sistema usa matrícula y contraseña | Usar la matrícula como correo interno (por ejemplo `12345678@wissen.local`) y no mostrar nunca ese correo. Confirmar que el registro no pide verificar el correo |
+| **Inicio de sesión con matrícula** | Supabase Auth pide correo, y el sistema usa matrícula y contraseña | Usar la matrícula como correo interno con el dominio `@alumnos.uady.yuc` (por ejemplo `12345678@alumnos.uady.yuc`, constante `dominioCorreoAlumno` en `services/auth.js`) y no mostrar nunca ese correo. Confirmar que el registro no pide verificar el correo |
 | **Contraseña del negocio** | No debe quedar en texto visible ni poder leerla el frontend | Guardarla con hash y verificarla con una función de la base de datos, no desde el cliente |
 | **Administrador maestro** | El alcance dice que se da de alta en la base de datos | Crear la cuenta a mano con matrícula `00000001` y rol maestro |
 | **Cómo se cuenta una vista** | Las vistas del propio dueño no cuentan | `registrarVista` ignora si quien ve es dueño del negocio |

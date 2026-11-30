@@ -23,7 +23,7 @@ Ruta: `Proyecto_web/wissen-web/src/services/`
     return { datos: CATEGORIAS, error: null }
   }
   ```
-- [ ] **Todas** devuelven `{ datos, error }`. En caso de fallo, `error` es un **código** (`'ACC-01'`), no un texto.
+- [ ] **Todas** devuelven `{ datos, error }`. En caso de fallo, `error` es el **texto** que devuelve `obtenerMensaje('ACC-01')` (de `lib/mensajes.js`), nunca un error crudo de Supabase.
 - [ ] `datos-simulados.js` con los datos del boceto: Dulces Sofi, Brownies de chocolate, etc. Incluye varias categorías (con «Otro»), 6–10 publicaciones con 2–3 imágenes, comentarios, un negocio con redes sociales, usuarios de cada rol.
 - [ ] `publicaciones.listar(filtros, pagina)` debe **paginar de 10 en 10** y filtrar por texto, categoría y tipo (decisión 4 del documento de desarrollo).
 - [ ] Usa los **nombres de campo que pase S** (`snake_case`, en español). Hasta que los tenga, usa los del manual y ajusta después.
