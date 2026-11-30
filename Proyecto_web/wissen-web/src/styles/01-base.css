@@ -1,0 +1,72 @@
+/* =====================================================================
+   WISSEN · 01-base.css
+   Reinicio, tipografía, enlaces y foco. Solo etiquetas; nada de clases de piezas.
+   ===================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--f-texto);
+  font-size: var(--tam-cuerpo);
+  line-height: var(--interlineado);
+  color: var(--c-tinta);
+  background: var(--c-papel);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulos);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+}
+
+p {
+  margin: 0 0 var(--esp-3);
+}
+
+a {
+  color: var(--c-azul);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: var(--tam-cuerpo);
+  color: var(--c-tinta);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Foco siempre visible (nunca se quita sin poner otro igual de visible) */
+:focus-visible {
+  outline: 3px solid var(--c-azul);
+  outline-offset: 2px;
+}
+
+/* Si la persona pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none;
+    animation-duration: 3s;
+  }
+}

@@ -1,0 +1,124 @@
+/* Pieza: Boton · variantes: primario, confirmar, peligro, opciones, secundario,
+   suave, contorno, contorno-peligro, texto · tamaños: chico, ancho */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--alto-control);
+  padding: 0 var(--esp-4);
+  border: var(--borde) solid transparent;
+  border-radius: var(--rad-control);
+  background: var(--c-azul);
+  color: var(--c-blanco);
+  font-size: var(--tam-cuerpo);
+  font-weight: var(--peso-extra);
+  text-decoration: none;
+  box-shadow: var(--sombra-relieve);
+}
+
+.boton:hover {
+  filter: brightness(1.1);
+}
+
+.boton:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Variantes de color */
+.boton--primario {
+  background: var(--c-azul);
+}
+
+.boton--confirmar {
+  background: var(--c-verde);
+}
+
+.boton--peligro {
+  background: var(--c-rojo);
+}
+
+.boton--opciones {
+  background: var(--c-morado);
+}
+
+.boton--secundario {
+  background: var(--c-amarillo);
+  color: var(--c-tinta);
+}
+
+.boton--suave {
+  background: var(--c-verde-claro);
+  color: var(--c-verde);
+}
+
+.boton--contorno {
+  background: var(--c-blanco);
+  color: var(--c-azul);
+  border-color: var(--c-azul);
+  box-shadow: none;
+}
+
+.boton--contorno-peligro {
+  background: var(--c-blanco);
+  color: var(--c-rojo);
+  border-color: var(--c-rojo);
+  box-shadow: none;
+}
+
+.boton--contorno:hover,
+.boton--contorno-peligro:hover {
+  filter: none;
+  background: var(--c-campo);
+}
+
+/* Tamaños */
+.boton--chico {
+  min-height: var(--alto-control-chico);
+  padding: 0 var(--esp-3);
+  font-size: var(--tam-apoyo);
+}
+
+.boton--ancho {
+  width: 100%;
+}
+
+/* Botón que parece enlace */
+.boton--texto {
+  min-height: 0;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-azul);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+  box-shadow: none;
+}
+
+.boton--texto:hover {
+  filter: none;
+  text-decoration: underline;
+}
+
+.boton--texto:active {
+  transform: none;
+}
+
+/* Desactivado (va al final para ganar a las variantes) */
+.boton:disabled {
+  background: var(--c-linea);
+  color: var(--c-suave);
+  border-color: var(--c-linea);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.boton--texto:disabled {
+  background: none;
+  border-color: transparent;
+}
