@@ -1,10 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
+import Catalogo from '../pages/Catalogo'
 import IniciarSesion from '../pages/IniciarSesion'
 import Marcador from '../pages/Marcador'
 import NoEncontrada from '../pages/NoEncontrada'
 import PanelAdministrador from '../pages/admin/PanelAdministrador'
 import Registro from '../pages/Registro'
 import RutaProtegida from './RutaProtegida.jsx'
+
 
 // Rutas de la sección 3 del documento de desarrollo.
 // Las páginas que aún no existen usan <Marcador /> (temporal).
@@ -20,7 +22,7 @@ export default function AppRutas() {
       <Route path="/registro" element={protegida('visitante', <Registro />)} />
 
       {/* Todos */}
-      <Route path="/" element={<Marcador titulo="Catálogo" />} />
+      <Route path="/" element={<Catalogo />} />
       <Route path="/publicacion/:id" element={<Marcador titulo="Detalle de publicación" />} />
       <Route path="/negocios" element={<Marcador titulo="Negocios" />} />
       <Route path="/negocio/:id" element={<Marcador titulo="Perfil del negocio" />} />

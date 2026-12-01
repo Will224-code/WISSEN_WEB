@@ -1,0 +1,30 @@
+/* Página: Catalogo (pantallas 2 y 4) */
+
+/* Contenedor de los resultados: Cargando lo cubre (position: relative) */
+.catalogo__resultados {
+  position: relative;
+  min-height: 240px;
+}
+
+/* Las fichas se ven un poco chuecas, como pegadas en el cuaderno */
+.catalogo__rejilla > :nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.catalogo__rejilla > :nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.catalogo__rejilla > :hover,
+.catalogo__rejilla > :focus-visible {
+  transform: translateY(-4px);
+}
+
+.catalogo__error,
+.catalogo__mas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-6);
+}
