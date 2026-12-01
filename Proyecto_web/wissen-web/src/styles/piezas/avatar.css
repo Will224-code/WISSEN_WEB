@@ -1,0 +1,39 @@
+/* Pieza: Avatar · tamaños: chico 32, normal 40, grande 112 */
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--avatar);
+  height: var(--avatar);
+  padding: 0;
+  overflow: hidden;
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: 50%;
+  background: var(--c-amarillo);
+  color: var(--c-tinta);
+}
+
+button.avatar {
+  cursor: pointer;
+}
+
+.avatar--chico {
+  width: var(--avatar-chico);
+  height: var(--avatar-chico);
+}
+
+.avatar--grande {
+  width: var(--avatar-grande);
+  height: var(--avatar-grande);
+}
+
+.avatar__icono {
+  width: 55%;
+  height: 55%;
+}
+
+.avatar__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
