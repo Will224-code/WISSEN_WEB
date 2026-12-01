@@ -8,8 +8,6 @@ import { codigoSinFilaEncontrada, buscarCodigoMensaje } from '../lib/supabase/co
 /////// Configuraciones ///////
 
 // Vista de la base de datos con los datos públicos de los usuarios: id, nombre, apellido paterno y foto.
-// Hace falta porque la tabla usuario solo deja leer la fila propia, y en los comentarios
-// hay que mostrar el nombre de otras personas. La debe crear quien administra Supabase.
 const vistaUsuarioPublico = 'usuario_publico'
 
 // Función de la base de datos (rpc) para que el administrador borre el comentario de cualquier persona;
@@ -18,7 +16,7 @@ const funcionDarBajaComentario = 'dar_de_baja_comentario'
 
 
 /////// Listar los comentarios de una publicacion ///////
-// orden: "recientes" (por defecto) o "antiguos".
+
 // Cada comentario trae un campo autor con { id_usuario, nombre, apellido_paterno, foto_perfil },
 // o null si no se pudo consultar. Primero se piden los comentarios y después sus autores.
 export async function listarComentarios({ idPublicacion, orden = 'recientes' }) {

@@ -18,8 +18,6 @@ export async function registrarUsuario({
     contrasena, 
 }) {
     // Se crea la cuenta en Supabase Auth. Los datos personales viajan en options.data:
-    // un trigger de la base crea solo la fila de la tabla usuario (siempre con rol 'usuario'),
-    // por eso aqui ya no se inserta nada en la tabla ni se manda el rol.
     const { data: crearCuenta, error: errorCrearCuenta } = await supabase.auth.signUp({
         email: `${matricula}${dominioCorreoAlumno}`,
         password: contrasena,
@@ -37,7 +35,6 @@ export async function registrarUsuario({
     })
 
     // Verificamos si hubo un error al crear la cuenta
-    // (una matricula repetida llega como "User already registered")
     if (errorCrearCuenta) {
         // Supabase responde 422 cuando la matricula ya existe o la contrasena no cumple las reglas
         if (errorCrearCuenta.code === 'user_already_exists' || errorCrearCuenta.message.includes('already registered')) {

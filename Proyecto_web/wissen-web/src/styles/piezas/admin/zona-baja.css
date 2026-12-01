@@ -1,0 +1,25 @@
+/* Pieza: ZonaBaja · recuadro rojo con «Eliminar» para el detalle del administrador */
+.zona-baja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding: var(--esp-4);
+  border: var(--borde) solid var(--c-rojo);
+  border-radius: var(--rad-tarjeta);
+  background: var(--c-rojo-claro);
+}
+
+.zona-baja__titulo {
+  margin: 0;
+  color: var(--c-rojo);
+  font-size: var(--tam-subtitulo);
+}
+
+.zona-baja__texto {
+  margin: var(--esp-1) 0 0;
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}

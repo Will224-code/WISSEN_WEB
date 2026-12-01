@@ -11,9 +11,9 @@ import { buscarCodigoMensaje } from '../lib/supabase/codigosError';
 const tipoVista = 'vista'
 const tipoClicWhatsapp = 'clic_whatsapp'
 
-// Funciones de la base de datos (rpc) que se llaman desde este archivo.
-// Si en Supabase se llaman distinto, solo hay que cambiar estos nombres.
 
+
+// Los tres resúmenes devuelven una lista de filas (un arreglo), una por renglón del reporte:
 // Suma 1 al contador de la publicación en el día de hoy (hay una fila por publicación, tipo y día).
 // No cuenta si quien la abre es el dueño del negocio.
 const funcionRegistrarInteraccion = 'registrar_interaccion'
@@ -27,17 +27,12 @@ const funcionResumenPublicacion = 'resumen_publicacion'
 // Resumen del mes de todo el sistema, para el administrador.
 const funcionResumenGeneral = 'resumen_general'
 
-// Los tres resúmenes devuelven una lista de filas (un arreglo), una por renglón del reporte:
-//   resumen_negocio     → { id_publicacion, nombre, vistas, clics, promedio_calificacion, total_calificaciones }
-//   resumen_publicacion → { dia, vistas, clics }
-//   resumen_general     → { id_publicacion, nombre_publicacion, id_negocio, nombre_negocio, vistas, clics,
-//                           promedio_calificacion, total_calificaciones }
 
 
 /////// Funciones de apoyo (solo se usan dentro de este archivo) ///////
 
 // La base de datos recibe el mes como una fecha completa, así que '2026-11' se convierte
-// en '2026-11-01' (el primer día del mes).
+// en '2026-11-01'.
 // Si el formato no es AAAA-MM con un mes válido (01 a 12), devuelve null.
 function convertirMesAFecha(mes) {
 
@@ -49,6 +44,7 @@ function convertirMesAFecha(mes) {
 
     return `${mes}-01`
 }
+
 
 // Aquí solo se avisa a la base de datos; es ella la que decide si cuenta (las del dueño no cuentan)
 // y la que suma al contador del día.
@@ -71,6 +67,7 @@ async function registrarInteraccion(idPublicacion, tipoInteraccion) {
     return { datos: null, error: null }
 }
 
+
 // Los tres reportes se consultan igual (llamar a una función de la base y devolver su respuesta),
 // por eso comparten este paso.
 async function consultarReporte(nombreFuncion, parametros) {
@@ -87,6 +84,7 @@ async function consultarReporte(nombreFuncion, parametros) {
 
     return { datos: resumen, error: null }
 }
+
 
 
 /////// Registrar una vista de una publicacion (la pueden llamar visitantes) ///////

@@ -23,7 +23,6 @@ const funcionDarBajaAdministrador = 'dar_de_baja_administrador'
 
 /////// Agregar un administrador (solo administrador) ///////
 // Le da el rol de administrador a quien tenga esa matrícula (solo lo puede hacer otro administrador).
-// Devuelve { datos: { nombre }, error: null } para poder mostrar "{nombre} ahora es administrador".
 export async function agregarAdministrador({ matricula }) {
 
     if (!matricula || matricula.trim() === '') {

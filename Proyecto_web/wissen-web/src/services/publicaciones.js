@@ -5,26 +5,23 @@ import { codigoSinFilaEncontrada, buscarCodigoMensaje } from '../lib/supabase/co
 import { eliminarImagen } from './imagenes';
 
 
+
 /////// Configuraciones ///////
 
-// El catálogo pide 10 publicaciones por vez y trae más cuando el usuario baja (decisión 4 del documento de desarrollo)
+// El catálogo pide 10 publicaciones por vez y trae más cuando el usuario baja
 const publicacionesPorPagina = 10
 
-// Máximo de imágenes por publicación (aviso PUB-01)
+// Máximo de imágenes por publicación 
 const maximoImagenes = 10
 
 // Una publicación solo puede ser de uno de estos dos tipos
 const tiposPublicacion = ['Producto', 'Servicio']
 
-// Función de la base de datos (rpc) que usa el administrador para dar de baja una publicación:
+// Función de la base de datos que usa el administrador para dar de baja una publicación:
 // la borra junto con sus imágenes y comentarios, y deja la baja anotada en la bitácora.
-// Si en Supabase se llama distinto, solo hay que cambiar este nombre.
 const funcionDarBajaPublicacion = 'dar_de_baja_publicacion'
 
 // Qué datos se traen junto con cada publicación, en una sola consulta:
-//   - sus imágenes (url_imagen y orden)
-//   - el negocio que la publica, con su categoría
-// En la lista, "negocio!inner" permite filtrar las publicaciones por la categoría del negocio.
 const columnasPublicacionLista =
     '*, imagen_publicacion(url_imagen, orden), negocio!inner(id_negocio, nombre, id_categoria, foto_negocio, categoria(nombre))'
 
@@ -33,10 +30,11 @@ const columnasPublicacionDetalle =
     '*, imagen_publicacion(url_imagen, orden), negocio(id_negocio, id_usuario, nombre, telefono, foto_negocio, categoria(nombre), red_social_negocio(red, enlace))'
 
 
+
 /////// Funciones de apoyo (solo se usan dentro de este archivo) ///////
 
 // Cada URL se guarda como una fila de imagen_publicacion.
-// "orden" empieza en 1 y la primera imagen es la principal (la que se ve en la tarjeta).
+// empieza en 1 y la primera imagen es la principal (la que se ve en la tarjeta).
 function crearFilasImagenes(idPublicacion, urlsImagenes) {
 
     return urlsImagenes.map((urlImagen, posicion) => ({
@@ -104,11 +102,6 @@ async function reemplazarImagenesPublicacion(idPublicacion, urlsImagenes) {
 /////// Listar publicaciones (publico) ///////
 // Sirve para el catálogo, el perfil del negocio y el panel del vendedor.
 // Todos los datos son opcionales: sin ninguno, trae la primera página del catálogo.
-//   texto        → busca en el nombre
-//   idCategoria  → categoria del negocio
-//   tipo         → 'Producto' o 'Servicio'
-//   idNegocio    → solo las de ese negocio (perfil del negocio y panel del vendedor)
-//   pagina       → 1, 2, 3... (10 por página). Si llegan menos de 10, ya no hay más.
 export async function listarPublicaciones({ texto, idCategoria, tipo, idNegocio, pagina = 1 } = {}) {
 
     // Qué filas pedir: la página 1 son las filas 0 a 9, la 2 las 10 a 19, y así
@@ -194,7 +187,6 @@ export async function crearPublicacion({
     }
 
     // Todos los campos son obligatorios y debe haber al menos una imagen.
-    // El precio puede ser 0 (por ejemplo un servicio gratuito), pero no negativo.
     const precioNumerico = Number(precioPublicacion)
     const faltanDatos =
         !nombrePublicacion || nombrePublicacion.trim() === '' ||
@@ -242,7 +234,6 @@ export async function crearPublicacion({
 
 /////// Modificar una publicacion (solo el dueno del negocio) ///////
 // Cambia solo lo que se mande: lo que no llegue se queda como estaba.
-// Ojo: si llega urlsImagenes, reemplaza TODAS las imágenes de la publicación.
 // Solo el dueño del negocio puede modificarla; eso lo decide la base de datos.
 export async function modificarPublicacion({
     idPublicacion,
@@ -322,20 +313,18 @@ export async function modificarPublicacion({
 
 /////// Eliminar una publicacion (solo el dueno del negocio) ///////
 // Borra la publicación y también sus imágenes de Storage. Sus comentarios y calificaciones
-// se borran solos (en cascada). Solo el dueño del negocio puede hacerlo.
 export async function eliminarPublicacion({ idPublicacion }) {
 
     if (!idPublicacion) {
         return { datos: null, error: obtenerMensaje('SIS-06') }
     }
 
-    // Las URLs hay que leerlas antes de borrar: después ya no habría forma de saber qué archivos eran
+    // Las URLs hay que leerlas antes de borrar
     const { data: imagenesPublicacion } = await supabase
         .from('imagen_publicacion')
         .select('url_imagen')
         .eq('id_publicacion', idPublicacion)
 
-    // .select() hace que la base devuelva las filas que borró, y así se sabe si de verdad se borró algo
     const { data: publicacionesBorradas, error: errorEliminarPublicacion } = await supabase
         .from('publicacion')
         .delete()
@@ -360,7 +349,6 @@ export async function eliminarPublicacion({ idPublicacion }) {
 
 
 /////// Dar de baja una publicacion (solo administrador) ///////
-// Es la versión del administrador: no hace falta ser el dueño y la baja queda en la bitácora.
 export async function darBajaPublicacion({ idPublicacion }) {
 
     if (!idPublicacion) {

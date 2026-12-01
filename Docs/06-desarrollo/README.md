@@ -24,5 +24,6 @@ Cómo se construye la aplicación: qué páginas hay, qué se hace cada día y c
 
 | Fecha | Entrada |
 |---|---|
+| 01-dic-2026 | [Panel de administrador](bitacora-de-actualizaciones/2026-12-01-panel-de-administrador.md) |
 | 30-nov-2026 | [Estructuras, sesión y rutas](bitacora-de-actualizaciones/2026-11-30-estructuras-sesion-y-rutas.md) |
 | 30-nov-2026 | [`lib/` y `services/`](bitacora-de-actualizaciones/2026-11-30-lib-y-services.md) |

@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import IniciarSesion from '../pages/IniciarSesion'
 import Marcador from '../pages/Marcador'
 import NoEncontrada from '../pages/NoEncontrada'
+import PanelAdministrador from '../pages/admin/PanelAdministrador'
 import Registro from '../pages/Registro'
 import RutaProtegida from './RutaProtegida.jsx'
 
@@ -79,7 +80,7 @@ export default function AppRutas() {
       />
       <Route
         path="/admin/:seccion"
-        element={protegida('administrador', <Marcador titulo="Panel de administrador" />)}
+        element={protegida('administrador', <PanelAdministrador />)}
       />
 
       <Route path="*" element={<NoEncontrada />} />
