@@ -104,7 +104,7 @@ Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/`
 - Todas las funciones devuelven `{ datos, error }`. El `error` es el **texto ya listo** que devuelve `obtenerMensaje('ACC-01')` de `src/lib/mensajes.js`, así que la página solo lo muestra (por ejemplo en `Alerta`). El texto de cada código se escribe una sola vez en `mensajes.js`.
 - Cada función recibe **un solo objeto** con nombres claros (por ejemplo `crearComentario({ idPublicacion, textoComentario })`). Los datos de las funciones `modificar...` son opcionales: solo se cambia lo que se manda.
 - Formatos: `mes` es un texto `'AAAA-MM'` (por ejemplo `'2026-11'`); `pagina` empieza en 1; `urlsImagenes` es la lista de URLs que devolvió `subirImagen` (de 1 a 10, la primera es la principal); `redesSociales` es una lista de `{ red, enlace }`.
-- Los nombres de campo salen del [análisis de base de datos](../04-analisis%20de%20base%20de%20datos/incicaciones/00-manual-de-diseno-de-base-de-datos.md). Si Supabase cambia un nombre, avisa al frontend antes.
+- Los nombres de campo salen del [análisis de base de datos](../04-analisis%20de%20base%20de%20datos/04-indicaciones/00-manual-de-diseno-de-base-de-datos.md). Si Supabase cambia un nombre, avisa al frontend antes.
 - Lo que no está en esta tabla no se pide a Supabase; se acuerda primero.
 
 ---

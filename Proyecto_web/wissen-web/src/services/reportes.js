@@ -16,7 +16,7 @@ const tipoClicWhatsapp = 'clic_whatsapp'
 
 // Suma 1 al contador de la publicación en el día de hoy (hay una fila por publicación, tipo y día).
 // No cuenta si quien la abre es el dueño del negocio.
-const funcionRegistrarInteraccion = 'sumar_interaccion'
+const funcionRegistrarInteraccion = 'registrar_interaccion'
 
 // Resumen del mes de un negocio: vistas y clics, en total y por publicación.
 const funcionResumenNegocio = 'resumen_negocio'
