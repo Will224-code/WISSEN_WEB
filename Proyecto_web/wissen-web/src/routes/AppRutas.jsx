@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Catalogo from '../pages/Catalogo'
+import DetallePublicacion from '../pages/DetallePublicacion'
 import IniciarSesion from '../pages/IniciarSesion'
 import Marcador from '../pages/Marcador'
 import NoEncontrada from '../pages/NoEncontrada'
@@ -23,7 +24,7 @@ export default function AppRutas() {
 
       {/* Todos */}
       <Route path="/" element={<Catalogo />} />
-      <Route path="/publicacion/:id" element={<Marcador titulo="Detalle de publicación" />} />
+      <Route path="/publicacion/:id" element={<DetallePublicacion />} />
       <Route path="/negocios" element={<Marcador titulo="Negocios" />} />
       <Route path="/negocio/:id" element={<Marcador titulo="Perfil del negocio" />} />
 
