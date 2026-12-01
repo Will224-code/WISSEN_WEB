@@ -9,7 +9,9 @@ export const MENSAJES = {
   // Errores de acceso y formularios
   'ACC-01': 'La matrícula o la contraseña son incorrectas.',
   'ACC-02': 'Este usuario ya está registrado. Ingresa otra matrícula.',
+  'ACC-03': 'La contraseña es muy débil. Usa al menos 6 caracteres.',
   'FRM-01': 'Falta llenar el campo {campo}.',
+  'FRM-02': 'El campo {campo} solo acepta números enteros.',
 
   // Comentarios, negocios y publicaciones
   'COM-01': 'Escribe un comentario antes de publicarlo.',

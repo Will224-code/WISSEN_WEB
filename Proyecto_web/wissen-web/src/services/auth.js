@@ -39,8 +39,12 @@ export async function registrarUsuario({
     // Verificamos si hubo un error al crear la cuenta
     // (una matricula repetida llega como "User already registered")
     if (errorCrearCuenta) {
-        if (errorCrearCuenta.message.includes('already registered')) {
+        // Supabase responde 422 cuando la matricula ya existe o la contrasena no cumple las reglas
+        if (errorCrearCuenta.code === 'user_already_exists' || errorCrearCuenta.message.includes('already registered')) {
             return { datos: null, error: obtenerMensaje('ACC-02') }
+        }
+        if (errorCrearCuenta.code === 'weak_password') {
+            return { datos: null, error: obtenerMensaje('ACC-03') }
         }
         return { datos: null, error: obtenerMensaje('SIS-05') }
     }

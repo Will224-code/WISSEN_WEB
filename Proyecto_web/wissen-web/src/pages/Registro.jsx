@@ -6,10 +6,9 @@ import Campo from '../components/Campo'
 import Pagina from '../components/estructura/Pagina'
 import Tarjeta from '../components/Tarjeta'
 import { useAuth } from '../context/useAuth'
+import { LICENCIATURAS } from '../lib/licenciaturas'
 import { obtenerMensaje } from '../lib/mensajes'
 import '../styles/paginas/registro.css'
-
-const CARRERAS = ['Enfermería', 'Educación', 'Software', 'Veterinaria', 'Contaduría']
 
 // Orden de los campos = orden en que se revisa cuál falta (FRM-01)
 const CAMPOS = [
@@ -37,6 +36,9 @@ export default function Registro() {
   const [enviando, setEnviando] = useState(false)
 
   const cambiar = (id) => (evento) => setDatos((previo) => ({ ...previo, [id]: evento.target.value }))
+  // La matrícula solo lleva números: se quita cualquier otro carácter al escribir o pegar
+  const cambiarMatricula = (evento) =>
+    setDatos((previo) => ({ ...previo, matricula: evento.target.value.replace(/\D/g, '') }))
   const invalido = (id) => (campoConError === id ? 'true' : undefined)
 
   async function alEnviar(evento) {
@@ -49,6 +51,16 @@ export default function Registro() {
     if (faltante) {
       setError(obtenerMensaje('FRM-01', { campo: faltante.nombre }))
       setCampoConError(faltante.id)
+      return
+    }
+
+    // FRM-02: edad y semestre deben ser números enteros (no 18.5 ni -3)
+    const noEntero = CAMPOS.find(
+      (c) => (c.id === 'edad' || c.id === 'semestre') && !/^\d+$/.test(String(datos[c.id]).trim()),
+    )
+    if (noEntero) {
+      setError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }))
+      setCampoConError(noEntero.id)
       return
     }
 
@@ -110,8 +122,9 @@ export default function Registro() {
             etiqueta="Matrícula"
             placeholder="00000000"
             autoComplete="username"
+            inputMode="numeric"
             value={datos.matricula}
-            onChange={cambiar('matricula')}
+            onChange={cambiarMatricula}
             aria-invalid={invalido('matricula')}
           />
           <Campo
@@ -119,6 +132,7 @@ export default function Registro() {
             tipo="numero"
             placeholder="18"
             min="1"
+            step="1"
             value={datos.edad}
             onChange={cambiar('edad')}
             aria-invalid={invalido('edad')}
@@ -130,7 +144,7 @@ export default function Registro() {
             etiqueta="Carrera"
             tipo="lista"
             marcador="Elige una carrera"
-            opciones={CARRERAS}
+            opciones={LICENCIATURAS}
             value={datos.carrera}
             onChange={cambiar('carrera')}
             aria-invalid={invalido('carrera')}
@@ -140,6 +154,7 @@ export default function Registro() {
             tipo="numero"
             placeholder="1"
             min="1"
+            step="1"
             value={datos.semestre}
             onChange={cambiar('semestre')}
             aria-invalid={invalido('semestre')}
