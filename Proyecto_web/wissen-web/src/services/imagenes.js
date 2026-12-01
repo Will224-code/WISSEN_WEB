@@ -10,9 +10,9 @@ import { crearRutaImagen, separarUrlImagen } from '../lib/imagenes/rutasImagen';
 
 // Nombres de los buckets de Supabase Storage.
 const BUCKETS = {
-    perfil: 'foto_perfil',
-    negocio: 'foto_negocios',
-    producto: 'imagen_productos',
+    perfil: 'fotos_perfil',
+    negocio: 'fotos_negocio',
+    producto: 'imagenes_publicacion',
 }
 
 
