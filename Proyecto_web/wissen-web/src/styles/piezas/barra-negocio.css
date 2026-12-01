@@ -1,0 +1,67 @@
+/* Pieza: BarraNegocio · variantes: panel, detalle (móvil primero) */
+.barra-negocio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  min-height: 64px;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--c-azul-oscuro);
+  color: var(--c-blanco);
+}
+
+.barra-negocio :focus-visible {
+  outline-color: var(--c-amarillo);
+}
+
+.barra-negocio__identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.barra-negocio__nombre {
+  overflow: hidden;
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: var(--peso-fuerte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barra-negocio__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-blanco);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-negocio__enlace:hover {
+  text-decoration: underline;
+}
+
+.barra-negocio__pestanas {
+  order: 3;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .barra-negocio {
+    padding: var(--esp-3) var(--esp-5);
+  }
+
+  .barra-negocio__pestanas {
+    order: 0;
+    width: auto;
+    align-self: flex-start;
+    margin-top: calc(-1 * var(--esp-3));
+  }
+}
