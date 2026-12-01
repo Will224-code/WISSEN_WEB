@@ -1,0 +1,31 @@
+/* Pieza: FotoNegocio · tamaños: chico 40, normal 64, grande 96 */
+.foto-negocio {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-control);
+  background: var(--c-azul-claro);
+  color: var(--c-azul);
+}
+
+.foto-negocio--chico {
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: var(--rad-ficha);
+}
+
+.foto-negocio--grande {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--rad-tarjeta);
+}
+
+.foto-negocio__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

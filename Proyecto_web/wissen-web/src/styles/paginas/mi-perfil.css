@@ -1,0 +1,104 @@
+/* Página: Mi perfil · datos del usuario y lista de sus negocios (móvil primero) */
+.mi-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+}
+
+.mi-perfil__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-4);
+  text-align: center;
+}
+
+.mi-perfil__identidad {
+  width: 100%;
+  min-width: 0;
+}
+
+.mi-perfil__nombre {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--tam-pantalla);
+  overflow-wrap: anywhere;
+}
+
+.mi-perfil__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+  margin: 0;
+  text-align: left;
+}
+
+.mi-perfil__dato dt {
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.mi-perfil__dato dd {
+  margin: 0;
+  font-weight: var(--peso-medio);
+  overflow-wrap: anywhere;
+}
+
+.mi-perfil__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.mi-perfil__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.mi-perfil__subtitulo {
+  margin: 0;
+  font-size: var(--tam-seccion);
+}
+
+/* Zona que se cubre con «Cargando…» */
+.mi-perfil__zona {
+  position: relative;
+  min-height: 96px;
+  margin-top: var(--esp-3);
+}
+
+.mi-perfil__filas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mi-perfil__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+@media (min-width: 600px) {
+  .mi-perfil__datos {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mi-perfil__lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mi-perfil__acciones {
+    justify-content: flex-start;
+  }
+}

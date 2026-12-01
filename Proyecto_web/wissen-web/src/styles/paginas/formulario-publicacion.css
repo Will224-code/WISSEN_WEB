@@ -1,0 +1,44 @@
+/* Página: Agregar / Modificar publicación */
+.formulario-publicacion {
+  position: relative;
+}
+
+.formulario-publicacion__titulo {
+  margin: 0 0 var(--esp-4);
+  font-size: var(--tam-pantalla);
+}
+
+.formulario-publicacion__etiqueta {
+  margin: var(--esp-3) 0 var(--esp-2);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.formulario-publicacion__tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
+}
+
+.formulario-publicacion__tipos > * {
+  flex: 1 1 120px;
+}
+
+.formulario-publicacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.formulario-publicacion__acciones > * {
+  flex: 1 1 140px;
+}
+
+.formulario-publicacion__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}

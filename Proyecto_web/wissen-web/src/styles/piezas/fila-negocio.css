@@ -1,0 +1,37 @@
+/* Pieza: FilaNegocio · fila de la lista «Mis negocios» */
+.fila-negocio {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  padding: var(--esp-3);
+  border: var(--borde) solid var(--c-linea);
+  border-radius: var(--rad-control);
+  background: var(--c-blanco);
+  color: var(--c-tinta);
+  text-align: left;
+}
+
+.fila-negocio--boton:hover {
+  border-color: var(--c-azul);
+  background: var(--c-campo);
+}
+
+.fila-negocio__datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fila-negocio__nombre {
+  overflow: hidden;
+  font-weight: var(--peso-fuerte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fila-negocio__categoria {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
