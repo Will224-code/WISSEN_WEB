@@ -1,0 +1,17 @@
+/* Pieza: Precio · círculo rojo de contorno · tamaños: normal, chico */
+.precio {
+  display: inline-block;
+  padding: 0 var(--esp-3);
+  border: 3px solid var(--c-rojo);
+  border-radius: 50%;
+  color: var(--c-rojo);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+  white-space: nowrap;
+}
+
+.precio--chico {
+  font-size: var(--tam-subtitulo);
+}

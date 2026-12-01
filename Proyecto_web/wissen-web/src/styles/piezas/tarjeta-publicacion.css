@@ -1,0 +1,97 @@
+/* Pieza: TarjetaPublicacion (ficha .pcard del boceto) · nueva */
+.tarjeta-publicacion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--esp-3);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-ficha);
+  background: var(--c-blanco);
+  color: var(--c-tinta);
+  font: inherit;
+  text-align: left;
+  box-shadow: var(--sombra-tarjeta);
+  transition: transform 0.15s;
+}
+
+/* Cinta adhesiva arriba */
+.tarjeta-publicacion::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--esp-3));
+  left: 50%;
+  z-index: 1;
+  width: 80px;
+  height: var(--esp-5);
+  background: var(--c-cinta);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tarjeta-publicacion--boton {
+  cursor: pointer;
+}
+
+.tarjeta-publicacion--boton:hover,
+.tarjeta-publicacion--boton:focus-visible {
+  transform: translateY(-4px);
+}
+
+.tarjeta-publicacion--nueva {
+  background: var(--c-amarillo-claro);
+}
+
+.tarjeta-publicacion__marca {
+  position: absolute;
+  top: var(--esp-4);
+  left: var(--esp-4);
+  z-index: 2;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--rad-pildora);
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.tarjeta-publicacion__imagen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+  color: var(--c-linea);
+}
+
+.tarjeta-publicacion__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta-publicacion__nombre {
+  margin: var(--esp-2) var(--esp-1) 0;
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlineado-titulo);
+}
+
+.tarjeta-publicacion__precio {
+  margin: 0 var(--esp-1);
+  color: var(--c-rojo);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: var(--peso-extra);
+}
+
+.tarjeta-publicacion__negocio {
+  margin: 0 var(--esp-1);
+  overflow: hidden;
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
