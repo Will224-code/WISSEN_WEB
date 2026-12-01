@@ -1,0 +1,104 @@
+/* Pieza: Pestanas · variantes: separador, administrador
+   Estados: es-activa, :hover, :focus-visible (móvil primero; 600 px = tableta) */
+.pestanas {
+  display: flex;
+}
+
+.pestanas__boton {
+  border: 0;
+  font-weight: var(--peso-medio);
+}
+
+.pestanas__boton:focus-visible {
+  outline-color: var(--c-amarillo);
+}
+
+/* ---------- Separador ---------- */
+.pestanas--separador {
+  gap: var(--esp-2);
+}
+
+.pestanas--separador .pestanas__boton {
+  flex: 1;
+  min-height: var(--alto-control);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--rad-control);
+  background: var(--c-amarillo);
+  color: var(--c-tinta);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+  opacity: 0.8;
+}
+
+.pestanas--separador .pestanas__boton:nth-child(2) {
+  background: var(--c-menta);
+}
+
+.pestanas--separador .pestanas__boton:nth-child(3) {
+  background: var(--c-rojo-claro);
+}
+
+.pestanas--separador .pestanas__boton:hover {
+  opacity: 1;
+}
+
+.pestanas--separador .pestanas__boton.es-activa {
+  opacity: 1;
+  font-weight: var(--peso-extra);
+}
+
+/* ---------- Administrador ---------- */
+.pestanas--administrador {
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border-radius: var(--rad-control);
+  background: var(--c-blanco-transp);
+}
+
+.pestanas--administrador .pestanas__boton {
+  flex: 1 1 auto;
+  min-height: var(--alto-control-chico);
+  padding: 0 var(--esp-4);
+  border-radius: var(--rad-ficha);
+  background: transparent;
+  color: var(--c-blanco);
+  font-size: var(--tam-apoyo);
+  white-space: nowrap;
+}
+
+.pestanas--administrador .pestanas__boton.es-activa {
+  background: var(--c-blanco);
+  color: var(--c-morado);
+  font-weight: var(--peso-fuerte);
+  box-shadow: var(--sombra-relieve);
+}
+
+.pestanas__contador {
+  display: inline-block;
+  margin-left: var(--esp-1);
+  padding: 0 var(--esp-2);
+  border-radius: var(--rad-pildora);
+  background: var(--c-blanco-transp);
+  font-size: var(--tam-etiqueta);
+}
+
+.es-activa .pestanas__contador {
+  background: var(--c-morado);
+  color: var(--c-blanco);
+}
+
+/* ---------- Tableta: las pestañas separador cuelgan de la barra ---------- */
+@media (min-width: 600px) {
+  .pestanas--separador .pestanas__boton {
+    flex: none;
+    padding: var(--esp-2) var(--esp-5);
+    border-radius: 0 0 var(--rad-tarjeta) var(--rad-tarjeta);
+    font-size: var(--tam-cuerpo);
+  }
+
+  .pestanas--separador .pestanas__boton.es-activa {
+    padding-top: var(--esp-5);
+  }
+}

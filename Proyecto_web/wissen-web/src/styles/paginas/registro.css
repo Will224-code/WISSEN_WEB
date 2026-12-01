@@ -1,0 +1,30 @@
+/* Página: Registro · coloca la tarjeta centrada; no cambia el aspecto de las piezas */
+.registro {
+  width: 560px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.registro__titulo {
+  display: inline-block;
+  margin: 0 0 var(--esp-2);
+  padding: 0 var(--esp-2);
+  font-size: var(--tam-pantalla);
+  background: linear-gradient(transparent 58%, var(--c-amarillo) 58%);
+}
+
+/* Campo más ancho dentro de su fila (matrícula, carrera) */
+.registro__ancho {
+  flex: 1.5 1 180px;
+}
+
+.registro__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.registro__acciones > * {
+  flex: 1 1 140px;
+}

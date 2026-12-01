@@ -19,6 +19,7 @@
   display: grid;
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
+  padding: var(--esp-4);
   background-color: var(--c-azul);
   background-image: none;
 }
