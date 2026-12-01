@@ -4,8 +4,7 @@ import { obtenerMensaje } from '../lib/mensajes';
 
 
 /////// Configuraciones ///////
-const dominioCorreoAlumno = '@alumnos.uady.yuc'; 
-const esAdminMaestro = false; 
+const dominioCorreoAlumno = '@alumnos.uady.yuc';
 
 /////// Funcion para registrar un usuario en la base de datos con supabase ///////
 export async function registrarUsuario({ 
@@ -18,44 +17,37 @@ export async function registrarUsuario({
     semestre, 
     contrasena, 
 }) {
-    // creamos el usuario en auth en la base de datos con supabase
-    const { data: crearCuenta , error: errorCrearCuenta } = await supabase.auth.signUp({
+    // Se crea la cuenta en Supabase Auth. Los datos personales viajan en options.data:
+    // un trigger de la base crea solo la fila de la tabla usuario (siempre con rol 'usuario'),
+    // por eso aqui ya no se inserta nada en la tabla ni se manda el rol.
+    const { data: crearCuenta, error: errorCrearCuenta } = await supabase.auth.signUp({
         email: `${matricula}${dominioCorreoAlumno}`,
-        password: contrasena
+        password: contrasena,
+        options: {
+            data: {
+                nombre: nombre,
+                apellido_paterno: apellidoPaterno,
+                apellido_materno: apellidoMaterno,
+                matricula: matricula,
+                edad: edad,
+                licenciatura: licenciatura,
+                semestre: semestre,
+            },
+        },
     })
 
-    // Verificamos si hubo un error al crear el usuario en supabase auth
+    // Verificamos si hubo un error al crear la cuenta
+    // (una matricula repetida llega como "User already registered")
     if (errorCrearCuenta) {
         if (errorCrearCuenta.message.includes('already registered')) {
-        return { datos: null, error: obtenerMensaje('ACC-02') }
+            return { datos: null, error: obtenerMensaje('ACC-02') }
         }
         return { datos: null, error: obtenerMensaje('SIS-05') }
     }
- 
-    // Si no hay error, se crea el usuario en la tabla de usuarios en supabase
-  const { error: errorPerfil } = await supabase.from('usuario').insert({
-    id_usuario: crearCuenta.user.id,
-    nombre: nombre,
-    apellido_paterno: apellidoPaterno,
-    apellido_materno: apellidoMaterno,
-    matricula: matricula,
-    edad: edad,
-    foto_perfil: '',
-    licenciatura : licenciatura,
-    semestre: semestre,
-    rol: 'usuario',
-    es_maestro: esAdminMaestro
-  })
 
-  // Verificamos si se envio los datos correctamente a la tabla de usuarios
-  if (errorPerfil){
-    return {datos: null, error: obtenerMensaje('SIS-05') };
-  }
-
-  // Si no hay error se crea la tabla de usuarios en supabase
-  return {datos: crearCuenta.user, error:null}
-
+    return { datos: crearCuenta.user, error: null }
 }
+
 
 /////// Funcion para entar a la pagian con cuenta registrada
 export async function entrarUsuario({

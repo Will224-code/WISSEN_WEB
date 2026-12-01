@@ -1,0 +1,38 @@
+/* Pieza: Cargando · gira; se detiene si se pide reducir el movimiento */
+.cargando {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: var(--c-velo-claro);
+}
+
+.cargando--pantalla {
+  position: fixed;
+}
+
+.cargando__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  color: var(--c-azul);
+  font-weight: var(--peso-fuerte);
+}
+
+.cargando__icono {
+  animation: cargando-girar 1s linear infinite;
+}
+
+@keyframes cargando-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando__icono {
+    animation: none;
+  }
+}

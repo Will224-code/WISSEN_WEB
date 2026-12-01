@@ -16,8 +16,8 @@ export function crearRutaImagen(idUsuario) {
 
 /////// Separar una URL publica en bucket y ruta ///////
 // Ejemplo:
-//   separarUrlImagen('https://x.supabase.co/storage/v1/object/public/foto_perfil/abc/foto.webp')
-//   → { bucket: 'foto_perfil', ruta: 'abc/foto.webp' }
+//   separarUrlImagen('https://x.supabase.co/storage/v1/object/public/fotos_perfil/abc/foto.webp')
+//   → { bucket: 'fotos_perfil', ruta: 'abc/foto.webp' }
 // Devuelve null si la URL no tiene la forma esperada.
 export function separarUrlImagen(urlImagen) {
 
