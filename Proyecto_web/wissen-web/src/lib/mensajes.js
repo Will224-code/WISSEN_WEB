@@ -44,6 +44,30 @@ export const MENSAJES = {
   'AVI-03': 'Categoría agregada.',
   'AVI-04': 'Categoría actualizada.',
   'AVI-05': '{nombre} ahora es administrador.',
+
+  // Sugerencias (recuadro morado del administrador)
+  'SUG-01': 'Pulsa una publicación para ver su detalle, sus comentarios y darla de baja.',
+  'SUG-02': 'Pulsa un negocio para ver su perfil y darlo de baja.',
+  'SUG-03': 'Usa el botón ⋮ de cada fila para dar de baja una cuenta.',
+  'SUG-04': 'Al editar una categoría se actualiza en los negocios que la usan. Al eliminarla, esos negocios pasan a «Otro».',
+  'SUG-05': 'El administrador maestro no se puede eliminar. Los hijos se dan de baja con el botón ⋮.',
+  'SUG-06': 'Pulsa una publicación para ver su reporte detallado.',
+
+  // Estados vacíos
+  'VAC-01': 'Aún no hay publicaciones. Cuando los negocios publiquen, aparecerán aquí.',
+  'VAC-02': 'Ninguna publicación coincide con la búsqueda.',
+  'VAC-03': 'Ningún negocio coincide con la búsqueda.',
+  'VAC-04': 'Todavía no tienes negocios. Añade el primero para empezar a vender.',
+  'VAC-05': 'Todavía no hay publicaciones. Pulsa «Agregar publicación».',
+  'VAC-06': 'Este negocio todavía no tiene publicaciones.',
+  'VAC-07': 'Esta publicación no tiene comentarios.',
+  'VAC-08': 'Todavía no tienes publicaciones. Cuando las tengas, aquí verás sus resultados.',
+  'VAC-09': 'Todavía no tienes publicaciones.',
+  'VAC-10': 'Este negocio no tiene publicaciones.',
+  'VAC-11': 'No hay publicaciones.',
+  'VAC-12': 'No hay negocios.',
+  'VAC-13': 'No hay usuarios.',
+  'VAC-14': 'Todavía no hay bajas registradas.',
 }
 
 // Función para obtener los mensajes de error y exito de la aplicación

@@ -4,7 +4,7 @@
 > Rama: `s-admin`. Eres quien conoce la base: además de tu panel, **respondes dudas de servicios** de A y B.
 
 ---
-
+ 
 ## Fase 0 · Despliegue en Vercel (primera hora; no empieces nada más antes)
 
 | # | Tarea | Detalle exacto |

@@ -77,3 +77,9 @@
 .ventana__acciones > * {
   flex: 1 1 120px;
 }
+
+/* Ranura entre el texto y los botones (campos, avisos) */
+.ventana__contenido {
+  margin: 0 0 var(--esp-4);
+  text-align: left;
+}

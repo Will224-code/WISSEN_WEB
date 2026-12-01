@@ -1,0 +1,50 @@
+/* Pieza: BarraAdministrador · barra morada del modo administrador (variantes: panel, detalle) */
+.barra-administrador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--c-morado);
+  color: var(--c-blanco);
+}
+
+.barra-administrador :focus-visible {
+  outline-color: var(--c-amarillo);
+}
+
+.barra-administrador__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.barra-administrador__modo {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-administrador__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-2);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-blanco);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-administrador__enlace:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 600px) {
+  .barra-administrador {
+    padding: var(--esp-3) var(--esp-5);
+  }
+}

@@ -6,6 +6,7 @@ import '../styles/piezas/ventana.css'
 // Ventana emergente sobre un velo oscuro. Se cierra con Escape o pulsando el velo.
 // variante: confirmacion (ícono + título + texto + botones). Las demás se agregan después.
 // tono del ícono: azul | rojo | verde | morado
+// contenido: algo entre el texto y los botones (por ejemplo un Campo)
 // children: los botones de acción (van en una fila al pie)
 export default function Ventana({
   variante = 'confirmacion',
@@ -13,6 +14,7 @@ export default function Ventana({
   tono = 'azul',
   titulo,
   texto,
+  contenido,
   alCerrar,
   children,
 }) {
@@ -62,6 +64,7 @@ export default function Ventana({
           {titulo}
         </h3>
         {texto && <p className="ventana__texto">{texto}</p>}
+        {contenido && <div className="ventana__contenido">{contenido}</div>}
         {children && <div className="ventana__acciones">{children}</div>}
       </div>
     </div>,
