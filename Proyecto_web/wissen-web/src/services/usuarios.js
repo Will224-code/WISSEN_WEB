@@ -52,15 +52,7 @@ export async function modificarUsuario({
 
     const { data: usuarioModificado, error: errorModificarUsuario } = await supabase
         .from('usuario')
-        .update({
-            nombre: nombre,
-            apellido_paterno: apellidoPaterno,
-            apellido_materno: apellidoMaterno,
-            edad: edad,
-            licenciatura: licenciatura,
-            semestre: semestre,
-            foto_perfil: fotoPerfil,
-        })
+        .update(cambios)
         .eq('id_usuario', idUsuario)
         .select()
         .single()
@@ -75,11 +67,13 @@ export async function modificarUsuario({
 /////// Listar los Usuario ///////
 export async function listarUsuarios(){
 
-    const {data: listaUsuarios, error: errorListarUsuarios} = await 
-    supabase.from('usuario').select('*').order('nombre', { ascending: true })
+    const { data: listaUsuarios, error: errorListarUsuarios } = await supabase
+        .from('usuario')
+        .select('*')
+        .order('nombre', { ascending: true })
 
-    if(errorListarUsuarios){
-        return {data:null, error: obtenerMensaje('SIS-06')}
+    if (errorListarUsuarios) {
+        return { datos: null, error: obtenerMensaje('SIS-06') }
     }
 
     return {datos: listaUsuarios, error: null}
