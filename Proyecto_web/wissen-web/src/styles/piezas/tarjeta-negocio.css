@@ -1,0 +1,42 @@
+/* Pieza: TarjetaNegocio (.bcard del boceto) */
+.tarjeta-negocio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: var(--esp-4) var(--esp-3);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-tarjeta);
+  background: var(--c-blanco);
+  color: var(--c-tinta);
+  font: inherit;
+  text-align: center;
+  box-shadow: var(--sombra-tarjeta);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.tarjeta-negocio:hover,
+.tarjeta-negocio:focus-visible {
+  transform: translateY(-4px);
+}
+
+/* La foto del listado es redonda y crece con la tarjeta */
+.tarjeta-negocio__foto.foto-negocio {
+  width: 100%;
+  max-width: var(--foto-negocio);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.tarjeta-negocio__nombre {
+  margin-top: var(--esp-3);
+  font-weight: var(--peso-fuerte);
+}
+
+.tarjeta-negocio__categoria {
+  margin-top: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}

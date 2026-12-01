@@ -1,10 +1,16 @@
 import { Route, Routes } from 'react-router-dom'
+import Catalogo from '../pages/Catalogo'
+import ConfiguracionNegocio from '../pages/ConfiguracionNegocio'
+import DetallePublicacion from '../pages/DetallePublicacion'
 import IniciarSesion from '../pages/IniciarSesion'
+import ListadoNegocios from '../pages/ListadoNegocios'
 import Marcador from '../pages/Marcador'
 import NoEncontrada from '../pages/NoEncontrada'
 import PanelAdministrador from '../pages/admin/PanelAdministrador'
+import PerfilNegocio from '../pages/PerfilNegocio'
 import Registro from '../pages/Registro'
 import RutaProtegida from './RutaProtegida.jsx'
+
 
 // Rutas de la sección 3 del documento de desarrollo.
 // Las páginas que aún no existen usan <Marcador /> (temporal).
@@ -20,10 +26,10 @@ export default function AppRutas() {
       <Route path="/registro" element={protegida('visitante', <Registro />)} />
 
       {/* Todos */}
-      <Route path="/" element={<Marcador titulo="Catálogo" />} />
-      <Route path="/publicacion/:id" element={<Marcador titulo="Detalle de publicación" />} />
-      <Route path="/negocios" element={<Marcador titulo="Negocios" />} />
-      <Route path="/negocio/:id" element={<Marcador titulo="Perfil del negocio" />} />
+      <Route path="/" element={<Catalogo />} />
+      <Route path="/publicacion/:id" element={<DetallePublicacion />} />
+      <Route path="/negocios" element={<ListadoNegocios />} />
+      <Route path="/negocio/:id" element={<PerfilNegocio />} />
 
       {/* Usuario con sesión */}
       <Route path="/perfil" element={protegida('usuario', <Marcador titulo="Mi perfil" conSalir />)} />
@@ -50,7 +56,7 @@ export default function AppRutas() {
       />
       <Route
         path="/mi-negocio/:id/configuracion"
-        element={protegida('vendedor', <Marcador titulo="Configuración del negocio" />)}
+        element={protegida('vendedor', <ConfiguracionNegocio />)}
       />
       <Route
         path="/mi-negocio/:id/configuracion/editar"

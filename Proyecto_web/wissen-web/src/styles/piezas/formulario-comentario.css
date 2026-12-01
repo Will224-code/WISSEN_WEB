@@ -1,0 +1,50 @@
+/* Pieza: FormularioComentario · cuadro con renglones y contador */
+.formulario-comentario__cuadro {
+  position: relative;
+  margin-top: var(--esp-3);
+}
+
+.formulario-comentario__cuadro.es-bloqueado {
+  cursor: pointer;
+}
+
+.formulario-comentario__texto {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--esp-2) var(--esp-3);
+  resize: vertical;
+  border: var(--borde) solid var(--c-linea);
+  border-radius: var(--rad-control);
+  background-color: var(--c-blanco);
+  background-image: linear-gradient(transparent 27px, var(--c-cuadricula) 27px);
+  background-size: 100% 28px;
+  color: var(--c-tinta);
+  font-size: var(--tam-cuerpo);
+  line-height: 28px;
+}
+
+.formulario-comentario__texto:disabled {
+  background-color: var(--c-campo);
+  pointer-events: none;
+}
+
+.formulario-comentario__contador {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}
+
+.formulario-comentario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-3);
+}
+
+.formulario-comentario__aviso {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
