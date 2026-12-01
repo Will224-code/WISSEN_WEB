@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Catalogo from '../pages/Catalogo'
+import ConfiguracionNegocio from '../pages/ConfiguracionNegocio'
 import DetallePublicacion from '../pages/DetallePublicacion'
 import IniciarSesion from '../pages/IniciarSesion'
 import ListadoNegocios from '../pages/ListadoNegocios'
@@ -55,7 +56,7 @@ export default function AppRutas() {
       />
       <Route
         path="/mi-negocio/:id/configuracion"
-        element={protegida('vendedor', <Marcador titulo="Configuración del negocio" />)}
+        element={protegida('vendedor', <ConfiguracionNegocio />)}
       />
       <Route
         path="/mi-negocio/:id/configuracion/editar"
