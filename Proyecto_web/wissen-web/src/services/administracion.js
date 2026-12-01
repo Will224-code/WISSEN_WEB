@@ -1,14 +1,7 @@
 /////// Importacion de archivos ///////
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
-import {
-    buscarCodigoMensaje,
-    traducirCodigoFuncion,
-    codigoNoEsAdministrador,
-    codigoMatriculaNoExiste,
-    codigoYaEsAdministrador,
-    codigoSesionNoIniciada,
-} from '../lib/supabase/codigosError';
+import { buscarCodigoMensaje } from '../lib/supabase/codigosError';
 
 
 /////// Configuraciones ///////
@@ -21,7 +14,7 @@ const rolAdministrador = 'administrador'
 
 // Le pone el rol de administrador a la persona con esa matrícula.
 // Avisa con ADM-02 si esa matrícula no existe, y con ADM-03 si ya era administrador.
-const funcionAgregarAdministrador = 'otorgar_admin'
+const funcionAgregarAdministrador = 'agregar_administrador'
 
 // Le quita el rol de administrador y deja la baja en la bitácora.
 // No deja tocar al administrador maestro.
@@ -47,14 +40,8 @@ export async function agregarAdministrador({ matricula }) {
 
     if (errorAgregarAdministrador) {
         
-        // La función de la base avisa con un código propio (error.code):
-        // WS003 sin permiso, WS004 la matrícula no existe, WS005 ya es administrador
-        const codigoMensaje = traducirCodigoFuncion(errorAgregarAdministrador, {
-            [codigoNoEsAdministrador]: 'SIS-04',
-            [codigoMatriculaNoExiste]: 'ADM-02',
-            [codigoYaEsAdministrador]: 'ADM-03',
-            [codigoSesionNoIniciada]: 'SIS-02',
-        })
+        // La función de la base avisa con un código: ADM-02, ADM-03 o SIS-04 (sin permiso)
+        const codigoMensaje = buscarCodigoMensaje(errorAgregarAdministrador, ['ADM-02', 'ADM-03', 'SIS-04'])
         if (codigoMensaje) {
             return { datos: null, error: obtenerMensaje(codigoMensaje) }
         }

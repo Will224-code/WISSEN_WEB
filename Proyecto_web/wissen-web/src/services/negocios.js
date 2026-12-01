@@ -2,13 +2,7 @@
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
 import { obtenerIdUsuarioSesion } from '../lib/supabase/sesionUsuario';
-import {
-    buscarCodigoMensaje,
-    traducirCodigoFuncion,
-    codigoSesionNoIniciada,
-    codigoContrasenaNegocioIncorrecta,
-    codigoCategoriaNoExiste,
-} from '../lib/supabase/codigosError';
+import { codigoSinFilaEncontrada, buscarCodigoMensaje } from '../lib/supabase/codigosError';
 
 
 /////// Configuraciones ///////
@@ -19,21 +13,16 @@ const maximoEnlacesPorRed = 3
 // Funciones de la base de datos (rpc) que se llaman desde este archivo.
 // Si en Supabase se llaman distinto, solo hay que cambiar estos nombres.
 
-// Crea el negocio y cifra su contraseña en un solo paso, y pasa al usuario a vendedor.
-// Se hace en la base de datos para que la contraseña nunca se guarde en texto plano
-// ni se pueda leer desde el navegador. Devuelve el id del negocio nuevo.
-const funcionCrearNegocio = 'crear_negocio'
-
-// Modifica los datos del negocio si la contraseña es correcta. Lo que se manda como null no cambia.
-const funcionActualizarNegocio = 'actualizar_negocio'
+// Cifra y guarda la contraseña del negocio. Se hace en la base de datos para que
+// la contraseña nunca se guarde en texto plano ni se pueda leer desde el navegador.
+const funcionEstablecerContrasena = 'establecer_contrasena_negocio'
 
 // Compara la contraseña escrita con la guardada y responde true o false.
 // Solo responde true si quien pregunta es el dueño del negocio.
 const funcionVerificarContrasena = 'verificar_contrasena_negocio'
 
 // Borra el negocio con todo lo suyo (publicaciones, imágenes, comentarios) si la contraseña es correcta.
-// Los archivos de Storage no se borran solos.
-const funcionEliminarNegocio = 'eliminar_negocio_propio'
+const funcionEliminarNegocio = 'eliminar_negocio'
 
 // Lo mismo, pero lo usa el administrador: no pide contraseña y la baja queda anotada en la bitácora.
 const funcionDarBajaNegocio = 'dar_de_baja_negocio'
@@ -68,12 +57,17 @@ function crearFilasRedesSociales(idNegocio, redesSociales) {
 }
 
 // Si algo falla después de crear el negocio, se borra para no dejar un negocio a medias.
-// Se borra con la función de la base (pide la contraseña) porque borrar directo está bloqueado.
+// Mientras el negocio no tiene contraseña se puede borrar directo; con contraseña, solo con
+// la función de la base (eliminar_negocio).
 async function deshacerCreacionNegocio(idNegocio, contrasenaNegocio) {
-    await supabase.rpc(funcionEliminarNegocio, {
-        p_id_negocio: idNegocio,
-        p_contrasena: contrasenaNegocio,
-    })
+    if (contrasenaNegocio) {
+        await supabase.rpc(funcionEliminarNegocio, {
+            p_id_negocio: idNegocio,
+            p_contrasena: contrasenaNegocio,
+        })
+        return
+    }
+    await supabase.from('negocio').delete().eq('id_negocio', idNegocio)
 }
 
 
@@ -184,57 +178,64 @@ export async function crearNegocio({
         return { datos: null, error: obtenerMensaje('NEG-03') }
     }
 
-    // El dueño sale siempre de la sesión dentro de la base de datos (auth.uid()),
-    // así que nadie puede crear un negocio a nombre de otra persona
+    // El dueño sale siempre de la sesión y no se recibe de fuera, para que nadie
+    // pueda crear un negocio a nombre de otra persona
     const idUsuario = await obtenerIdUsuarioSesion()
     if (!idUsuario) {
         return { datos: null, error: obtenerMensaje('SIS-02') }
     }
 
-    // Crear el negocio y guardar su contraseña cifrada (devuelve el id del negocio)
-    const { data: idNegocioCreado, error: errorCrearNegocio } = await supabase.rpc(
-        funcionCrearNegocio, {
-            p_nombre: nombreNegocio.trim(),
-            p_telefono: telefonoNegocio.trim(),
-            p_id_categoria: idCategoria,
-            p_contrasena: contrasenaNegocio,
-            p_descripcion: descripcionNegocio,
-            p_foto_negocio: fotoNegocio,
+    // Crear el negocio (la base de datos pasa al usuario a vendedor sola)
+    const { data: negocioCreado, error: errorCrearNegocio } = await supabase
+        .from('negocio')
+        .insert({
+            id_usuario: idUsuario,
+            id_categoria: idCategoria,
+            nombre: nombreNegocio.trim(),
+            telefono: telefonoNegocio.trim(),
+            descripcion: descripcionNegocio,
+            foto_negocio: fotoNegocio,
         })
+        .select()
+        .single()
 
     if (errorCrearNegocio) {
-        // WS001 sin sesión, WS006 la categoría no existe
-        const codigoMensaje = traducirCodigoFuncion(errorCrearNegocio, {
-            [codigoSesionNoIniciada]: 'SIS-02',
-            [codigoCategoriaNoExiste]: 'NEG-01',
+        return { datos: null, error: obtenerMensaje('SIS-05') }
+    }
+
+    // Guardar la contraseña (la cifra la base de datos; aquí nunca se guarda en texto)
+    const { error: errorEstablecerContrasena } = await supabase.rpc(
+        funcionEstablecerContrasena, {
+            p_id_negocio: negocioCreado.id_negocio,
+            p_contrasena: contrasenaNegocio,
         })
-        return { datos: null, error: obtenerMensaje(codigoMensaje || 'SIS-05') }
+
+    if (errorEstablecerContrasena) {
+        await deshacerCreacionNegocio(negocioCreado.id_negocio)
+        return { datos: null, error: obtenerMensaje('SIS-05') }
     }
 
     // Guardar las redes sociales (si hay)
     if (redesSociales.length > 0) {
         const { error: errorCrearRedes } = await supabase
             .from('red_social_negocio')
-            .insert(crearFilasRedesSociales(idNegocioCreado, redesSociales))
+            .insert(crearFilasRedesSociales(negocioCreado.id_negocio, redesSociales))
 
         if (errorCrearRedes) {
-            await deshacerCreacionNegocio(idNegocioCreado, contrasenaNegocio)
+            await deshacerCreacionNegocio(negocioCreado.id_negocio, contrasenaNegocio)
             return { datos: null, error: obtenerMensaje('SIS-05') }
         }
     }
 
-    // Devolver el negocio ya creado, con su categoría y sus redes
-    return await obtenerNegocio({ idNegocio: idNegocioCreado })
+    return { datos: negocioCreado, error: null }
 }
 
 
 /////// Modificar un negocio (solo su dueno) ///////
 // Cambia solo lo que se mande: lo que no llegue se queda como estaba.
-// Solo el dueño puede modificarlo y la base de datos lo comprueba con la contraseña del negocio.
-// La contraseña solo hace falta si cambian los datos del negocio (no si solo cambian las redes).
+// Solo el dueño puede modificarlo; eso lo decide la base de datos.
 export async function modificarNegocio({
     idNegocio,
-    contrasenaNegocio,
     nombreNegocio,
     telefonoNegocio,
     descripcionNegocio,
@@ -270,33 +271,21 @@ export async function modificarNegocio({
         return { datos: null, error: obtenerMensaje('NEG-03') }
     }
 
-    // Modificar los datos del negocio (la función de la base revisa la contraseña).
-    // Lo que se manda como null no cambia.
+    // Modificar los datos del negocio
     if (hayCambiosNegocio) {
-
-        if (!contrasenaNegocio) {
-            return { datos: null, error: obtenerMensaje('NEG-02') }
-        }
-
-        const { error: errorModificarNegocio } = await supabase.rpc(
-            funcionActualizarNegocio, {
-                p_id_negocio: idNegocio,
-                p_contrasena: contrasenaNegocio,
-                p_nombre: cambios.nombre !== undefined ? cambios.nombre.trim() : null,
-                p_telefono: cambios.telefono !== undefined ? cambios.telefono : null,
-                p_id_categoria: cambios.id_categoria !== undefined ? cambios.id_categoria : null,
-                p_descripcion: cambios.descripcion !== undefined ? cambios.descripcion : null,
-                p_foto_negocio: cambios.foto_negocio !== undefined ? cambios.foto_negocio : null,
-            })
+        const { error: errorModificarNegocio } = await supabase
+            .from('negocio')
+            .update(cambios)
+            .eq('id_negocio', idNegocio)
+            .select()
+            .single()
 
         if (errorModificarNegocio) {
-            // WS001 sin sesión, WS002 contraseña incorrecta (o no es el dueño), WS006 la categoría no existe
-            const codigoMensaje = traducirCodigoFuncion(errorModificarNegocio, {
-                [codigoSesionNoIniciada]: 'SIS-02',
-                [codigoContrasenaNegocioIncorrecta]: 'NEG-02',
-                [codigoCategoriaNoExiste]: 'NEG-01',
-            })
-            return { datos: null, error: obtenerMensaje(codigoMensaje || 'SIS-06') }
+            // Sin fila: el negocio no existe o no es tuyo (la base no avisa cuál de las dos)
+            if (errorModificarNegocio.code === codigoSinFilaEncontrada) {
+                return { datos: null, error: obtenerMensaje('SIS-04') }
+            }
+            return { datos: null, error: obtenerMensaje('SIS-06') }
         }
     }
 
@@ -375,12 +364,12 @@ export async function eliminarNegocio({ idNegocio, contrasenaNegocio }) {
         })
 
     if (errorEliminarNegocio) {
-        // WS001 sin sesión, WS002 contraseña incorrecta (o no es el dueño)
-        const codigoMensaje = traducirCodigoFuncion(errorEliminarNegocio, {
-            [codigoSesionNoIniciada]: 'SIS-02',
-            [codigoContrasenaNegocioIncorrecta]: 'NEG-02',
-        })
-        return { datos: null, error: obtenerMensaje(codigoMensaje || 'SIS-06') }
+        // La función de la base avisa con un código: NEG-02 (contraseña incorrecta) o SIS-04 (sin permiso)
+        const codigoMensaje = buscarCodigoMensaje(errorEliminarNegocio, ['NEG-02', 'SIS-04'])
+        if (codigoMensaje) {
+            return { datos: null, error: obtenerMensaje(codigoMensaje) }
+        }
+        return { datos: null, error: obtenerMensaje('SIS-06') }
     }
 
     return { datos: null, error: null }
