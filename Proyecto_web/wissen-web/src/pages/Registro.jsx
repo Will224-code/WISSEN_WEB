@@ -11,7 +11,7 @@ import { obtenerMensaje } from '../lib/mensajes'
 import '../styles/paginas/registro.css'
 
 // Orden de los campos = orden en que se revisa cuál falta (FRM-01)
-const CAMPOS = [
+const CAMPOS =  [
   { id: 'nombre', nombre: 'Nombre(s)' },
   { id: 'apellidoPaterno', nombre: 'Apellido paterno' },
   { id: 'apellidoMaterno', nombre: 'Apellido materno' },
