@@ -16,7 +16,7 @@ const tipoClicWhatsapp = 'clic_whatsapp'
 
 // Suma 1 al contador de la publicación en el día de hoy (hay una fila por publicación, tipo y día).
 // No cuenta si quien la abre es el dueño del negocio.
-const funcionRegistrarInteraccion = 'registrar_interaccion'
+const funcionRegistrarInteraccion = 'sumar_interaccion'
 
 // Resumen del mes de un negocio: vistas y clics, en total y por publicación.
 const funcionResumenNegocio = 'resumen_negocio'
@@ -26,6 +26,12 @@ const funcionResumenPublicacion = 'resumen_publicacion'
 
 // Resumen del mes de todo el sistema, para el administrador.
 const funcionResumenGeneral = 'resumen_general'
+
+// Los tres resúmenes devuelven una lista de filas (un arreglo), una por renglón del reporte:
+//   resumen_negocio     → { id_publicacion, nombre, vistas, clics, promedio_calificacion, total_calificaciones }
+//   resumen_publicacion → { dia, vistas, clics }
+//   resumen_general     → { id_publicacion, nombre_publicacion, id_negocio, nombre_negocio, vistas, clics,
+//                           promedio_calificacion, total_calificaciones }
 
 
 /////// Funciones de apoyo (solo se usan dentro de este archivo) ///////
