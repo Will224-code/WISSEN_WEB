@@ -7,7 +7,7 @@ const clave = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 // Verificamos si las credenciales existen o estan bien puestas
 if (!url || !clave) {
-  throw new Error('Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en el .env')
+    throw new Error('Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en el .env')
 }
 
 // crear una instacia con las credenciales de supabase

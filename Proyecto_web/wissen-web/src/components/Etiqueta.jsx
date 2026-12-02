@@ -6,20 +6,20 @@ import '../styles/piezas/etiqueta.css'
 // menta: fondo menta (la categoría en la credencial del negocio)
 // morado: píldora morada (variante rol, administrador hijo)
 export default function Etiqueta({ variante = 'tipo', menta = false, morado = false, className = '', children }) {
-  const clases = [
-    'etiqueta',
-    `etiqueta--${variante}`,
-    menta && 'etiqueta--menta',
-    morado && 'etiqueta--morado',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+    const clases = [
+        'etiqueta',
+        `etiqueta--${variante}`,
+        menta && 'etiqueta--menta',
+        morado && 'etiqueta--morado',
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ')
 
-  return (
-    <span className={clases}>
-      {variante === 'categoria' && <Icono nombre="etiqueta" tamano="chico" />}
-      {children}
-    </span>
-  )
+    return (
+        <span className={clases}>
+            {variante === 'categoria' && <Icono nombre="etiqueta" tamano="chico" />}
+            {children}
+        </span>
+    )
 }

@@ -5,28 +5,28 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 // IMPORTANTE: `cargar` debe ser estable (función de módulo o useCallback).
 // Devuelve { datos, error, cargando, recargar }.
 export function useCarga(cargar) {
-  const [version, setVersion] = useState(0)
-  const [resultado, setResultado] = useState({ solicitud: null, datos: null, error: '' })
+    const [version, setVersion] = useState(0)
+    const [resultado, setResultado] = useState({ solicitud: null, datos: null, error: '' })
 
-  const solicitud = useMemo(() => ({ cargar, version }), [cargar, version])
+    const solicitud = useMemo(() => ({ cargar, version }), [cargar, version])
 
-  useEffect(() => {
-    let activo = true
-    solicitud.cargar().then(({ datos, error }) => {
-      if (activo) setResultado({ solicitud, datos: error ? null : datos, error: error ?? '' })
-    })
-    return () => {
-      activo = false
+    useEffect(() => {
+        let activo = true
+        solicitud.cargar().then(({ datos, error }) => {
+            if (activo) setResultado({ solicitud, datos: error ? null : datos, error: error ?? '' })
+        })
+        return () => {
+            activo = false
+        }
+    }, [solicitud])
+
+    const recargar = useCallback(() => setVersion((v) => v + 1), [])
+    const cargando = resultado.solicitud !== solicitud
+
+    return {
+        datos: cargando ? null : resultado.datos,
+        error: cargando ? '' : resultado.error,
+        cargando,
+        recargar,
     }
-  }, [solicitud])
-
-  const recargar = useCallback(() => setVersion((v) => v + 1), [])
-  const cargando = resultado.solicitud !== solicitud
-
-  return {
-    datos: cargando ? null : resultado.datos,
-    error: cargando ? '' : resultado.error,
-    cargando,
-    recargar,
-  }
 }
