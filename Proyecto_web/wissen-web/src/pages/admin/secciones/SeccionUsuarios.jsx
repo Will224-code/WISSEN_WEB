@@ -6,10 +6,11 @@ import Tarjeta from '../../../components/Tarjeta'
 import FilaLista from '../../../components/admin/FilaLista'
 import Sugerencia from '../../../components/admin/Sugerencia'
 import VentanaBaja from '../../../components/admin/VentanaBaja'
+import { rolAdministrador } from '../../../lib/constantes'
+import { obtenerNombreCompleto } from '../../../lib/nombres'
 import { useCarga } from '../../../lib/useCarga'
 import { darBajaUsuario, listarUsuarios } from '../../../services/usuarios'
 import EstadoCarga from '../apoyo/EstadoCarga'
-import { nombreCompleto } from '../apoyo/datosAdmin'
 
 // Pantalla 31 · sección «Usuarios» · listarUsuarios + darBajaUsuario.
 // Solo cuentas que no son administrador (los administradores tienen su propia pestaña).
@@ -19,15 +20,15 @@ export default function SeccionUsuarios({ alAvisar, alContar }) {
     const [aEliminar, setAEliminar] = useState(null)
 
     const { datos, error, cargando, recargar } = useCarga(listarUsuarios)
-    const usuarios = (datos ?? []).filter((u) => u.rol !== 'administrador')
+    const usuarios = (datos ?? []).filter((u) => u.rol !== rolAdministrador)
 
     useEffect(() => {
-        if (datos) alContar(datos.filter((u) => u.rol !== 'administrador').length)
+        if (datos) alContar(datos.filter((u) => u.rol !== rolAdministrador).length)
     }, [datos, alContar])
 
     const consulta = texto.trim().toLowerCase()
     const visibles = usuarios.filter(
-        (u) => nombreCompleto(u).toLowerCase().includes(consulta) || (u.matricula ?? '').toLowerCase().includes(consulta),
+        (u) => obtenerNombreCompleto(u).toLowerCase().includes(consulta) || (u.matricula ?? '').toLowerCase().includes(consulta),
     )
 
     function alTerminarBaja() {
@@ -56,7 +57,7 @@ export default function SeccionUsuarios({ alAvisar, alContar }) {
                                     key={u.id_usuario}
                                     forma="avatar"
                                     foto={u.foto_perfil}
-                                    titulo={nombreCompleto(u)}
+                                    titulo={obtenerNombreCompleto(u)}
                                     secundario={`Matrícula ${u.matricula}`}
                                     opciones={[
                                         { etiqueta: 'Eliminar usuario', icono: 'basura', peligro: true, alPulsar: () => setAEliminar(u) },
@@ -71,7 +72,7 @@ export default function SeccionUsuarios({ alAvisar, alContar }) {
             {aEliminar && (
                 <VentanaBaja
                     tipo="usuario"
-                    nombre={nombreCompleto(aEliminar)}
+                    nombre={obtenerNombreCompleto(aEliminar)}
                     ejecutar={() => darBajaUsuario({ idUsuario: aEliminar.id_usuario })}
                     alTerminar={alTerminarBaja}
                     alCancelar={() => setAEliminar(null)}

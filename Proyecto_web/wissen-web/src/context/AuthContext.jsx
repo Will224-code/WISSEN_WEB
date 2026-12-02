@@ -6,6 +6,7 @@ import {
     salirUsuario,
     usuarioActual,
 } from '../services/auth'
+import { rolVisitante } from '../lib/constantes'
 
 // Guarda quién tiene la sesión abierta (la fila de la tabla usuario), su rol,
 // si todavía se está comprobando la sesión y el «negocio abierto» del vendedor.
@@ -68,7 +69,7 @@ export function AuthProvider({ children }) {
     const valor = useMemo(
         () => ({
             usuario,
-            rol: usuario?.rol ?? 'visitante',
+            rol: usuario?.rol ?? rolVisitante,
             cargando,
             entrar,
             registrar,

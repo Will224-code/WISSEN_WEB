@@ -16,6 +16,7 @@ import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { useAuth } from '../context/useAuth'
 import { obtenerMensaje } from '../lib/mensajes'
+import { obtenerNombreCompleto } from '../lib/nombres'
 import { useCarga } from '../lib/useCarga'
 import { eliminarNegocio, listarMisNegocios } from '../services/negocios'
 import '../styles/paginas/mi-perfil.css'
@@ -39,9 +40,7 @@ export default function MiPerfil() {
     const [aviso, setAviso] = useState('')
     const [errorSalir, setErrorSalir] = useState('')
 
-    const nombreCompleto = [usuario.nombre, usuario.apellido_paterno, usuario.apellido_materno]
-        .filter(Boolean)
-        .join(' ')
+    const nombreCompletoUsuario = obtenerNombreCompleto(usuario)
     const lista = negocios ?? []
     const negocioElegido = lista.find((n) => String(n.id_negocio) === idElegido)
 
@@ -98,7 +97,7 @@ export default function MiPerfil() {
                     <Tarjeta className="mi-perfil__datos">
                         <Avatar foto={usuario.foto_perfil || undefined} tamano="grande" />
                         <div className="mi-perfil__identidad">
-                            <h1 className="mi-perfil__nombre">{nombreCompleto}</h1>
+                            <h1 className="mi-perfil__nombre">{nombreCompletoUsuario}</h1>
                             <dl className="mi-perfil__lista">
                                 {datos.map(([etiqueta, valor]) => (
                                     <div key={etiqueta} className="mi-perfil__dato">

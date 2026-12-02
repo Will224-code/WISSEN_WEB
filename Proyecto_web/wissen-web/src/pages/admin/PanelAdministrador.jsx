@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import Aviso from '../../components/Aviso'
 import BarraSuperior from '../../components/estructura/BarraSuperior'
 import Pagina from '../../components/estructura/Pagina'
+import { rolAdministrador } from '../../lib/constantes'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useCarga } from '../../lib/useCarga'
 import { listarAdministradores, listarBitacora } from '../../services/administracion'
@@ -41,7 +42,7 @@ async function cargarContadores() {
     return {
         datos: {
             negocios: negocios.datos?.length,
-            usuarios: usuarios.datos?.filter((u) => u.rol !== 'administrador').length,
+            usuarios: usuarios.datos?.filter((u) => u.rol !== rolAdministrador).length,
             categorias: categorias.datos?.length,
             administradores: administradores.datos?.length,
             bitacora: bitacora.datos?.length,

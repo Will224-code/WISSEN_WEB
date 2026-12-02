@@ -6,6 +6,7 @@ import FotoNegocio from '../FotoNegocio'
 import Icono from '../Icono'
 import Marca from './Marca.jsx'
 import Pestanas from './Pestanas.jsx'
+import { rolAdministrador } from '../../lib/constantes'
 import '../../styles/piezas/barra-superior.css'
 
 const PESTANAS_CATALOGO = [
@@ -110,7 +111,7 @@ export default function BarraSuperior({
     // ---------- Catálogo, detalle y perfil ----------
     const sesion = usuario ? (
         <div className="barra-superior__sesion">
-            {rol === 'administrador' && variante === 'catalogo' && (
+            {rol === rolAdministrador && variante === 'catalogo' && (
                 <Boton variante="opciones" chico onClick={() => navegar('/admin/publicaciones')}>
                     Ver panel de administrador
                 </Boton>

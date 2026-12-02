@@ -8,10 +8,11 @@ import FilaLista from '../../../components/admin/FilaLista'
 import Sugerencia from '../../../components/admin/Sugerencia'
 import VentanaBaja from '../../../components/admin/VentanaBaja'
 import VentanaCampo from '../../../components/admin/VentanaCampo'
+import { matriculaAdministradorMaestro } from '../../../lib/constantes'
+import { obtenerNombreCompleto } from '../../../lib/nombres'
 import { useCarga } from '../../../lib/useCarga'
 import { agregarAdministrador, darBajaAdministrador, listarAdministradores } from '../../../services/administracion'
 import EstadoCarga from '../apoyo/EstadoCarga'
-import { MATRICULA_MAESTRO, nombreCompleto } from '../apoyo/datosAdmin'
 
 // Pantalla 33 · sección «Administradores» · listar, agregar por matrícula y dar de baja.
 // El maestro no se puede dar de baja («Protegido»); los demás son «Hijo».
@@ -51,7 +52,7 @@ export default function SeccionAdministradores({ alAvisar, alContar }) {
                 <Tarjeta className="panel-admin__tarjeta">
                     <ul className="panel-admin__lista">
                         {(administradores ?? []).map((admin) => {
-                            const esMaestro = admin.matricula === MATRICULA_MAESTRO
+                            const esMaestro = admin.matricula === matriculaAdministradorMaestro
                             return (
                                 <FilaLista
                                     key={admin.id_usuario}
@@ -59,7 +60,7 @@ export default function SeccionAdministradores({ alAvisar, alContar }) {
                                     foto={admin.foto_perfil}
                                     titulo={
                                         <>
-                                            {nombreCompleto(admin)}{' '}
+                                            {obtenerNombreCompleto(admin)}{' '}
                                             <Etiqueta variante="rol" morado={!esMaestro}>
                                                 {esMaestro ? 'Maestro' : 'Hijo'}
                                             </Etiqueta>
@@ -107,7 +108,7 @@ export default function SeccionAdministradores({ alAvisar, alContar }) {
             {ventana?.tipo === 'baja' && (
                 <VentanaBaja
                     tipo="administrador"
-                    nombre={nombreCompleto(ventana.administrador)}
+                    nombre={obtenerNombreCompleto(ventana.administrador)}
                     ejecutar={() => darBajaAdministrador({ idUsuario: ventana.administrador.id_usuario })}
                     alTerminar={() => {
                         setVentana(null)
