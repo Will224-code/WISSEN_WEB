@@ -1,24 +1,8 @@
 import Avatar from './Avatar'
 import Estrellas from './Estrellas'
+import { formatearFecha } from '../lib/formatoFecha'
+import { obtenerNombreCorto } from '../lib/nombres'
 import '../styles/piezas/comentario.css'
-
-const formatoFecha = new Intl.DateTimeFormat('es-MX', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-})
-
-function obtenerNombreAutor(autor) {
-    if (!autor) return 'Usuario'
-    const nombre = [autor.nombre, autor.apellido_paterno].filter(Boolean).join(' ')
-    return nombre || 'Usuario'
-}
-
-function obtenerFechaLegible(fecha) {
-    if (!fecha) return ''
-    const fechaComoDato = new Date(fecha)
-    return Number.isNaN(fechaComoDato.getTime()) ? '' : formatoFecha.format(fechaComoDato)
-}
 
 // Un comentario (.cmt del boceto).
 // comentario: fila de listarComentarios (texto, fecha y autor o null)
@@ -36,7 +20,7 @@ export default function Comentario({
 }) {
     if (!comentario) return null
 
-    const fecha = obtenerFechaLegible(comentario.fecha)
+    const fecha = formatearFecha(comentario.fecha)
     const accion =
         variante === 'propio' ? alEliminar : variante === 'administrador' ? alDarBaja : null
 
@@ -47,7 +31,7 @@ export default function Comentario({
             <div className="comentario__cuerpo">
                 <div className="comentario__encabezado">
                     <span>
-                        <b>{obtenerNombreAutor(comentario.autor)}</b>{' '}
+                        <b>{(obtenerNombreCorto(comentario.autor) || 'Usuario')}</b>{' '}
                         {calificacion ? <Estrellas valor={calificacion} /> : null}{' '}
                         {fecha && (
                             <time className="comentario__fecha" dateTime={comentario.fecha}>

@@ -3,6 +3,7 @@ import AnadirNegocio from '../pages/AnadirNegocio'
 import Catalogo from '../pages/Catalogo'
 import ConfiguracionNegocio from '../pages/ConfiguracionNegocio'
 import DetallePublicacion from '../pages/DetallePublicacion'
+import DetallePublicacionAdministrador from '../pages/DetallePublicacionAdministrador'
 import DetallePublicacionNegocio from '../pages/DetallePublicacionNegocio'
 import EditarNegocio from '../pages/EditarNegocio'
 import EditarPerfil from '../pages/EditarPerfil'
@@ -16,6 +17,7 @@ import NoEncontrada from '../pages/NoEncontrada'
 import PanelAdministrador from '../pages/admin/PanelAdministrador'
 import PanelNegocio from '../pages/PanelNegocio'
 import PerfilNegocio from '../pages/PerfilNegocio'
+import PerfilNegocioAdministrador from '../pages/PerfilNegocioAdministrador'
 import Registro from '../pages/Registro'
 import RutaProtegida from './RutaProtegida.jsx'
 
@@ -83,11 +85,11 @@ export default function AppRutas() {
             {/* Administrador */}
             <Route
                 path="/admin/publicacion/:id"
-                element={protegida('administrador', <DetallePublicacion modoAdministrador />)}
+                element={protegida('administrador', <DetallePublicacionAdministrador />)}
             />
             <Route
                 path="/admin/negocio/:id"
-                element={protegida('administrador', <PerfilNegocio modoAdministrador />)}
+                element={protegida('administrador', <PerfilNegocioAdministrador />)}
             />
             <Route
                 path="/admin/reportes/:pid"

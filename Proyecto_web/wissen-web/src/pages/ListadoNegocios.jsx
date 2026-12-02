@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Alerta from '../components/Alerta'
 import BarraFiltros from '../components/BarraFiltros'
@@ -10,7 +10,7 @@ import TarjetaNegocio from '../components/TarjetaNegocio'
 import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { FILTROS_VACIOS, hayFiltrosActivos } from '../lib/filtros'
-import { obtenerMensaje } from '../lib/mensajes'
+import { useCarga } from '../lib/useCarga'
 import { listarCategorias } from '../services/categorias'
 import { listarNegocios } from '../services/negocios'
 import '../styles/paginas/listado-negocios.css'
@@ -19,40 +19,24 @@ import '../styles/paginas/listado-negocios.css'
 export default function ListadoNegocios() {
     const navegar = useNavigate()
     const [filtros, setFiltros] = useState(FILTROS_VACIOS)
-    const [categorias, setCategorias] = useState([])
-    const [version, setVersion] = useState(0)
 
-    useEffect(() => {
-        let activo = true
-        listarCategorias().then(({ datos }) => {
-            if (activo && datos) setCategorias(datos)
-        })
-        return () => {
-            activo = false
-        }
-    }, [])
+    const { datos: listaCategorias } = useCarga(listarCategorias)
 
-    // Cada cambio de filtros (o «Reintentar») es una solicitud nueva;
-    // mientras no llega su respuesta, la página está cargando.
-    const solicitud = useMemo(() => ({ filtros, version }), [filtros, version])
-    const [resultado, setResultado] = useState({ solicitud: null, lista: [], error: '' })
+    const pedirNegocios = useCallback(
+        () => listarNegocios({
+            texto: filtros.texto,
+            idCategoria: filtros.idCategoria || undefined,
+        }),
+        [filtros],
+    )
+    const {
+        datos: listaNegocios,
+        error: errorListarNegocios,
+        cargando,
+        recargar,
+    } = useCarga(pedirNegocios)
 
-    useEffect(() => {
-        let activo = true
-        listarNegocios({
-            texto: solicitud.filtros.texto,
-            idCategoria: solicitud.filtros.idCategoria || undefined,
-        }).then(({ datos, error }) => {
-            if (!activo) return
-            setResultado({ solicitud, lista: error ? [] : datos, error: error ? obtenerMensaje('SIS-01') : '' })
-        })
-        return () => {
-            activo = false
-        }
-    }, [solicitud])
-
-    const cargando = resultado.solicitud !== solicitud
-    const negocios = cargando ? [] : resultado.lista
+    const negocios = listaNegocios ?? []
     const hayFiltros = hayFiltrosActivos(filtros)
 
     return (
@@ -64,25 +48,25 @@ export default function ListadoNegocios() {
                 <BarraFiltros
                     filtros={filtros}
                     alCambiar={setFiltros}
-                    categorias={categorias}
+                    categorias={listaCategorias ?? []}
                     conTipo={false}
-                    total={cargando || resultado.error ? undefined : negocios.length}
+                    total={cargando || errorListarNegocios ? undefined : negocios.length}
                     marcador="Buscar negocio"
                 />
 
                 <div className="listado-negocios__resultados">
                     {cargando && <Cargando />}
 
-                    {!cargando && resultado.error && (
+                    {!cargando && errorListarNegocios && (
                         <div className="listado-negocios__error">
-                            <Alerta mensaje={resultado.error} />
-                            <Boton variante="contorno" onClick={() => setVersion((v) => v + 1)}>
+                            <Alerta mensaje={errorListarNegocios} />
+                            <Boton variante="contorno" onClick={recargar}>
                                 Reintentar
                             </Boton>
                         </div>
                     )}
 
-                    {!cargando && !resultado.error && negocios.length === 0 && (
+                    {!cargando && !errorListarNegocios && negocios.length === 0 && (
                         <EstadoVacio mensaje={hayFiltros ? 'VAC-03' : 'VAC-12'} />
                     )}
 
@@ -92,7 +76,7 @@ export default function ListadoNegocios() {
                                 <TarjetaNegocio
                                     key={negocio.id_negocio}
                                     negocio={negocio}
-                                    alPulsar={(n) => navegar(`/negocio/${n.id_negocio}`)}
+                                    alPulsar={(negocio) => navegar(`/negocio/${negocio.id_negocio}`)}
                                 />
                             ))}
                         </div>
