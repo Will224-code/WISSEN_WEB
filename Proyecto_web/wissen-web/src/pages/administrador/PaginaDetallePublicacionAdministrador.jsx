@@ -13,7 +13,7 @@ import ComponenteSeccionCalificaciones from '../../components/publicacion/Compon
 import ComponenteSeccionComentarios from '../../components/publicacion/ComponenteSeccionComentarios'
 import { varianteComentarioAdministrador } from '../../lib/constantes'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { obtenerNombreCorto } from '../../lib/nombres'
+import { obtenerNombreCorto } from '../../lib/formato/nombres'
 import { useCarga } from '../../hooks/useCarga'
 import { useComentarios } from '../../hooks/useComentarios'
 import { darBajaComentario } from '../../services/comentarios'

@@ -6,10 +6,10 @@ import ComponenteCampoFormulario from '../../components/formularios/ComponenteCa
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBase'
 import { useAuth } from '../../context/useAuth'
-import { LICENCIATURAS } from '../../lib/licenciaturas'
+import { LICENCIATURAS } from '../../lib/formularios/licenciaturas'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useErroresFormulario } from '../../hooks/useErroresFormulario'
-import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
+import { buscarErrorCamposPerfil } from '../../lib/formularios/validacionCampos'
 import '../../styles/paginas/usuario/registro.css'
 
 // Campos en el orden en que se revisa cuál falta (FRM-01)

@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
-import { formatearPrecio } from '../../lib/formatoPrecio'
+import { formatearPrecio } from '../../lib/formato/formatoPrecio'
 import '../../styles/componentes/publicacion/tarjeta-publicacion.css'
 
 // La imagen principal es la de orden menor.

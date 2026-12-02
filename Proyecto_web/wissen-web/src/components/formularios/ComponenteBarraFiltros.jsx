@@ -1,4 +1,4 @@
-import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/filtros'
+import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/formularios/filtros'
 import ComponenteCampoBuscador from './ComponenteCampoBuscador'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/formularios/barra-filtros.css'

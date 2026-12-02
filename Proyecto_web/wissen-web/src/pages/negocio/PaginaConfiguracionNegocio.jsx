@@ -13,7 +13,7 @@ import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarra
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { useAuth } from '../../context/useAuth'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { primeraDeCadaRed } from '../../lib/redes'
+import { primeraDeCadaRed } from '../../lib/formularios/redes'
 import { useCarga } from '../../hooks/useCarga'
 import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { obtenerNegocio } from '../../services/negocios'

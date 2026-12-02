@@ -1,4 +1,4 @@
-import { obtenerMensaje } from './mensajes'
+import { obtenerMensaje } from '../mensajes'
 
 // Validación de los campos de los formularios de perfil
 

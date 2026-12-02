@@ -9,7 +9,7 @@ import ComponenteMensajeVacio from '../../components/comunes/ComponenteMensajeVa
 import ComponenteTarjetaPublicacion from '../../components/publicacion/ComponenteTarjetaPublicacion'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
-import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/filtros'
+import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/formularios/filtros'
 import { useCarga } from '../../hooks/useCarga'
 import { usePaginacion } from '../../hooks/usePaginacion'
 import { listarCategorias } from '../../services/categorias'

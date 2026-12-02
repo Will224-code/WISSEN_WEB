@@ -8,7 +8,7 @@ import ComponenteBotonGeneral from '../../components/formularios/ComponenteBoton
 import ComponenteImagenAvatar from '../../components/comunes/ComponenteImagenAvatar'
 import ComponenteMensajeAlerta from '../../components/comunes/ComponenteMensajeAlerta'
 import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBase'
-import { obtenerNombreCompleto } from '../../lib/nombres'
+import { obtenerNombreCompleto } from '../../lib/formato/nombres'
 import '../../styles/paginas/usuario/mi-perfil.css'
 
 // Tarjeta con la foto y los datos del usuario, con [Editar información] y [Cerrar sesión].
