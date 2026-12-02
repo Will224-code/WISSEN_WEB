@@ -1,7 +1,7 @@
 # 02 · Guía de Supabase: funciones, permisos y nombres
 
 **Para:** la persona de Supabase · **Fecha:** lunes 30 de noviembre de 2026 · **Entrega:** miércoles 2 de diciembre
-**Se basa en:** [contrato de servicios](01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase), [ADR-003](../../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md), [ADR-004](../../03-arquitectura/decisiones/ADR-004-almacenamiento-de-imagenes.md), [ADR-006](../../03-arquitectura/decisiones/ADR-006-reportes-con-contadores.md) y el [manual de base de datos](../04-analisis%20de%20base%20de%20datos/04-indicaciones/00-manual-de-diseno-de-base-de-datos.md).
+**Se basa en:** [contrato de servicios](01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase), [ADR-003](../../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md), [ADR-004](../../03-arquitectura/decisiones/ADR-004-almacenamiento-de-imagenes.md), [ADR-006](../../03-arquitectura/decisiones/ADR-006-reportes-con-contadores.md) y el manual de base de datos (ya no está en el repositorio).
 
 > **Para qué sirve este documento:** que el frontend y Supabase hablen el mismo idioma y nadie espere a nadie. Aquí está **qué necesita cada función del frontend**, **cómo hacerlo en Supabase** y **con qué nombre**.
 

@@ -40,7 +40,7 @@ Usamos la IA como apoyo en:
 |---|---|
 | [01-producto](01-producto/) | **Qué** se va a hacer: idea inicial, glosario, objetivos, alcance, usuarios, casos de uso, especificación de requerimientos y manual de usuario |
 | [02-tecnologias](02-tecnologias/) | **Con qué** se hace: tecnologías, herramientas y el PDF de referencia sobre Supabase |
-| [03-arquitectura](03-arquitectura/) | **Cómo** está armado el sistema: decisiones de arquitectura (ADR) y [diagramas](#diagramas) |
+| [03-arquitectura](03-arquitectura/) | **Cómo** está armado el sistema: [documento de arquitectura](03-arquitectura/00-documento-de-arquitectura.md), decisiones de arquitectura (ADR) y [diagramas](#diagramas) |
 | [04-analisis de base de datos](04-analisis%20de%20base%20de%20datos/README.md) | Análisis de requerimientos, normalización, diagrama de tablas, scripts SQL, permisos y roles |
 | [05-vista](05-vista/) | **Cómo se ve** y se recorre la aplicación: componentes, navegación, bases del diseño, reglas de CSS y bocetos |
 | [06-desarrollo](06-desarrollo/README.md) | **Cómo se construyó**: plan de desarrollo, bitácoras, reportes y corrección de errores |
@@ -49,6 +49,9 @@ Usamos la IA como apoyo en:
 
 | Documento | Contenido |
 |---|---|
+| [Entrega de la tarea de arquitectura](03-arquitectura/Entrega-tarea-arquitectura.md) | Dónde está cada punto pedido |
+| [Exposición del equipo](<Wissen Web · Exposición del equipo.html>) | Presentación del equipo (se abre en el navegador) |
+| [Documento de arquitectura](03-arquitectura/00-documento-de-arquitectura.md) | ASR, atributos de calidad priorizados, diagramas y ADR |
 | [Especificación de requerimientos](01-producto/05_Documnento_de_especificaciones_de_requerimiento_Wissen_Web.pdf) | Requerimientos del sistema |
 | [Manual de usuario](01-producto/06-Manual-de-usuario-Wissen_Web.pdf) | Cómo se usa la aplicación |
 | [Bases del diseño](05-vista/03-bases-del-diseno.md) | Diseño «Cuaderno»: colores, tipografía, espacios, estados y accesibilidad |
@@ -180,7 +183,7 @@ Cada ADR registra una decisión, las opciones que se compararon y por qué se el
 | 11 | [Estados de acceso](03-arquitectura/diagramas/estados/11-estados-de-acceso.png) | Visitante, sesión, negocio abierto y administrador |
 | 12 | [Entidad-relación](04-analisis%20de%20base%20de%20datos/03-diagramas/12-entidad-relacion.png) | Tablas y cardinalidades |
 
-Además están el [diagrama de componentes en Mermaid](03-arquitectura/diagramas/componentes/diagrama-de-componentes.md), el [diagrama de componentes en Astah](03-arquitectura/diagramas/componentes/diagrama_de_componentes_WISSEN.asta) y, para el recorrido entre pantallas, [Secuencias y navegación](05-vista/01-Secuencias-y-navegacion.pdf).
+Para el recorrido entre pantallas está [Secuencias y navegación](05-vista/01-Secuencias-y-navegacion.pdf).
 
 ---
 
@@ -207,7 +210,7 @@ Según el [reporte del 2 de diciembre](06-desarrollo/bitacora-de-correccion-de-e
 
 Los más importantes:
 
-- ⚠️ El registro de cuentas devolvía error 403 (D-01).
-- ⚠️ La tabla `usuario` se puede leer sin iniciar sesión (D-02).
-- ⚠️ Confirmar en Supabase las funciones y vistas que llama el código (D-06).
-- ⚠️ Revisar en Vercel la rama y la carpeta que se publican (C-02).
+- El registro de cuentas devolvía error 403 (D-01).
+- La tabla `usuario` se puede leer sin iniciar sesión (D-02).
+- Confirmar en Supabase las funciones y vistas que llama el código (D-06).
+- Revisar en Vercel la rama y la carpeta que se publican (C-02).

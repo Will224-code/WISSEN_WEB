@@ -55,8 +55,8 @@ No se programará un servidor propio.
 | Los permisos no pueden vivir solo en el navegador | Aplicarlos también en la base de datos con RLS |
 | Dependencia de Supabase y de su plan gratuito (pausa tras 7 días sin actividad; límites de 1 GB de archivos y 5 GB de ancho de banda al mes) | Abrir la app antes de la entrega y comprimir imágenes |
 
-## Decisiones relacionadas (por documentar)
+## Decisiones relacionadas
 
-- Organización interna del frontend (capas o por funcionalidades).
-- Estrategia de permisos (rutas protegidas y RLS).
-- Almacenamiento de imágenes (Storage y URL en la base de datos).
+- Organización interna del frontend por capas ([ADR-002](ADR-002-organizacion-del-frontend.md)).
+- Estrategia de permisos con rutas protegidas y RLS ([ADR-003](ADR-003-seguridad-y-permisos.md)).
+- Almacenamiento de imágenes en Storage, con la URL en la base de datos ([ADR-004](ADR-004-almacenamiento-de-imagenes.md)).
