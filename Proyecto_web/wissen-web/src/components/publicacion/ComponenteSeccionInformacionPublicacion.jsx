@@ -1,15 +1,78 @@
 import ComponenteBotonRed from '../ComponenteBotonRed'
 import ComponenteDatoContacto from '../ComponenteDatoContacto'
 import ComponenteEtiquetaTexto from '../ComponenteEtiquetaTexto'
-import ComponenteImagenGaleria from '../ComponenteImagenGaleria'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
 import ComponenteTarjetaBase from '../ComponenteTarjetaBase'
 import { formatearFecha } from '../../lib/formatoFecha'
 import { formatearPrecio } from '../../lib/formatoPrecio'
 import { primeraDeCadaRed } from '../../lib/redes'
 import { enlaceWhatsApp } from '../../lib/whatsapp'
+import { useState } from 'react'
 import '../../styles/componentes/estructura/hoja.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
+import '../../styles/componentes/publicacion/galeria.css'
+
+// Foto instantánea con cinta, contador «1 / 3», flechas y miniaturas (.galeria del boceto).
+// imagenes: [{ url_imagen, orden }] (se ordenan por orden)
+function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
+    const [posicion, setPosicion] = useState(0)
+    const lista = [...imagenes].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
+    const total = lista.length
+    const actual = Math.min(posicion, Math.max(total - 1, 0))
+
+    function mover(paso) {
+        setPosicion((actual + paso + total) % total)
+    }
+
+    return (
+        <div className={['galeria', className].filter(Boolean).join(' ')}>
+            <div className="galeria__foto">
+                <div className="galeria__marco">
+                    {total > 0 ? (
+                        <img className="galeria__imagen" src={lista[actual].url_imagen} alt="" />
+                    ) : (
+                        <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />
+                    )}
+
+                    {total > 1 && (
+                        <>
+                            <button type="button" className="galeria__flecha galeria__flecha--atras" onClick={() => mover(-1)} aria-label="Imagen anterior">
+                                <ComponenteIconoSimbolo nombre="atras" />
+                            </button>
+                            <button type="button" className="galeria__flecha galeria__flecha--siguiente" onClick={() => mover(1)} aria-label="Imagen siguiente">
+                                <ComponenteIconoSimbolo nombre="siguiente" />
+                            </button>
+                        </>
+                    )}
+
+                    {total > 0 && (
+                        <span className="galeria__contador">
+                            {actual + 1} / {total}
+                        </span>
+                    )}
+                </div>
+            </div>
+
+            {total > 1 && (
+                <div className="galeria__miniaturas">
+                    {lista.map((imagen, i) => (
+                        <button
+                            key={imagen.url_imagen + i}
+                            type="button"
+                            className={['galeria__miniatura', i === actual && 'es-activa'].filter(Boolean).join(' ')}
+                            onClick={() => setPosicion(i)}
+                            aria-label={`Ver imagen ${i + 1} de ${total}`}
+                            aria-current={i === actual}
+                        >
+                            <img src={imagen.url_imagen} alt="" loading="lazy" />
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
+
 
 // Hoja con la galeria, los datos de la publicacion y la tarjeta del vendedor.
 // publicacion: fila de obtenerPublicacion (con su negocio e imagenes)

@@ -10,16 +10,67 @@ import ComponenteMensajeAviso from '../ComponenteMensajeAviso'
 import ComponenteMensajeVacio from '../ComponenteMensajeVacio'
 import ComponenteMenuOpciones from '../ComponenteMenuOpciones'
 import ComponenteVentanaConfirmacion from '../ComponenteVentanaConfirmacion'
-import ComponenteVentanaEleccion from '../ComponenteVentanaEleccion'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useCarga } from '../../lib/useCarga'
 import { eliminarNegocio, listarMisNegocios } from '../../services/negocios'
+import ComponenteSelectorOpcion from '../ComponenteSelectorOpcion'
+import ComponenteVentanaBase from '../ComponenteVentanaBase'
 import '../../styles/componentes/negocio/fila-negocio.css'
 import '../../styles/paginas/usuario/mi-perfil.css'
+import '../../styles/componentes/ventanas/ventana.css'
 
 // Pasos del flujo de eliminar un negocio: sin flujo → elegir el negocio → confirmar con su contrasena
 const pasoElegirNegocio = 'elegir'
 const pasoConfirmarEliminacion = 'confirmar'
+
+// Ventana para elegir una opción de una lista y continuar.
+// opciones: [{ valor, etiqueta }] · alContinuar(valor) · alCancelar()
+function ComponenteVentanaEleccion({
+    icono = 'tienda',
+    tono = 'azul',
+    titulo,
+    texto,
+    opciones,
+    textoContinuar = 'Continuar',
+    alContinuar,
+    alCancelar,
+}) {
+    const [elegida, setElegida] = useState('')
+    const nombre = 'eleccion-' + titulo
+
+    return (
+        <ComponenteVentanaBase
+            icono={icono}
+            tono={tono}
+            titulo={titulo}
+            texto={texto}
+            alCerrar={alCancelar}
+            contenido={
+                <div className="ventana-eleccion" role="radiogroup" aria-label={titulo}>
+                    {opciones.map((opcion) => (
+                        <ComponenteSelectorOpcion
+                            key={opcion.valor}
+                            nombre={nombre}
+                            valor={String(opcion.valor)}
+                            marcada={elegida === String(opcion.valor)}
+                            alCambiar={setElegida}
+                        >
+                            {opcion.etiqueta}
+                        </ComponenteSelectorOpcion>
+                    ))}
+                </div>
+            }
+        >
+            <ComponenteBotonGeneral disabled={!elegida} onClick={() => alContinuar?.(elegida)}>
+                {textoContinuar}
+            </ComponenteBotonGeneral>
+            <ComponenteBotonGeneral variante="contorno" onClick={alCancelar}>
+                Cancelar
+            </ComponenteBotonGeneral>
+        </ComponenteVentanaBase>
+    )
+}
+
 
 // Lista de los negocios del usuario con el menu para anadir uno o eliminar uno.
 export default function ComponenteSeccionMisNegocios() {
