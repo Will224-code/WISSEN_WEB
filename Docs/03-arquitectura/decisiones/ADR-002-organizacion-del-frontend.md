@@ -27,9 +27,10 @@ src/
 ├── pages/        una por vista (Inicio, Detalle, Login, ..., Panel de administrador)
 ├── components/   piezas reutilizables (Navbar, TarjetaPublicacion, Filtro...)
 ├── context/      AuthContext: usuario y rol actuales
+├── hooks/        lógica que comparten las páginas
 ├── services/     funciones que hablan con Supabase
 ├── routes/       definición de rutas y RutaProtegida
-├── lib/          configuración del cliente de Supabase
+├── lib/          cliente de Supabase, formatos, validaciones y mensajes
 ├── styles/       CSS por componente
 └── main.jsx
 ```

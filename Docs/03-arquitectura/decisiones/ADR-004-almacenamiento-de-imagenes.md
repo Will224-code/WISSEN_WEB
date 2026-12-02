@@ -61,7 +61,7 @@ Esta es una guía para quien implemente la subida, no una regla estricta. Los va
 
 - **PNG:** pesan mucho porque guardan todo sin pérdida, pero se comprimen igual que el resto. WebP conserva la transparencia, así que un logo con fondo transparente sigue igual.
 - **Compatibilidad:** algunos navegadores antiguos no crean WebP desde el `canvas` y devuelven otro formato. Hay dos formas de cubrirlo: usar una librería que lo maneje (por ejemplo `browser-image-compression`) o comprobar el tipo del resultado y usar JPEG como alternativa. Ojo: con JPEG la transparencia se pierde.
-- **Ubicación:** esta lógica va en `services/` (ADR-002), en una función que reciba el archivo y devuelva el archivo ya comprimido. Las páginas no la implementan por su cuenta.
+- **Ubicación:** la compresión y la validación están en `lib/imagenes/`, y `services/imagenes.js` las usa antes de subir ([ADR-002](ADR-002-organizacion-del-frontend.md)). Las páginas no las implementan por su cuenta.
 - **Experiencia:** mostrar un indicador de progreso mientras se comprime.
 
 ## Consecuencias
@@ -85,5 +85,5 @@ Esta es una guía para quien implemente la subida, no una regla estricta. Los va
 
 ## Puntos abiertos
 
-- **Nombre del bucket:** por definir (debe quedar igual en las políticas y en el código).
+- **Nombres de los buckets:** el código usa `foto_perfil`, `foto_negocios` e `imagen_productos`; las políticas de Supabase deben usar los mismos.
 - **¿Hacen falta miniaturas?** Si el catálogo se ve bien con la misma imagen comprimida, la regla 5 no se aplica.

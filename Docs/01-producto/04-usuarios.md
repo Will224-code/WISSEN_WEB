@@ -93,14 +93,14 @@ Es el responsable de mantener el control del sistema. Inicia sesión con su matr
 
 | Acción | Visitante | Usuario | Vendedor | Admin |
 |---|:-:|:-:|:-:|:-:|
-| Ver catálogo, publicaciones y contacto del vendedor | ✔ | ✔ | ✔ | ✔ |
-| Entrar a su perfil y editar sus datos | ✘ | ✔ | ✔ | ✔ |
-| Calificar y comentar | ✘ | ✔ | ✔ | ✔ |
-| Crear negocios | ✘ | ✔ (pasa a Vendedor) | ✔ | ✔ |
-| Crear, editar y eliminar publicaciones de su negocio | ✘ | ✘ | ✔ | ✔ |
-| Eliminar contenido, negocios o usuarios de otros | ✘ | ✘ | ✘ | ✔ |
-| Dar de baja a un administrador hijo | ✘ | ✘ | ✘ | ✔ |
-| Dar de baja al administrador maestro | ✘ | ✘ | ✘ | ✘ |
-| Ver reportes de sus negocios | ✘ | ✘ | ✔ | ✔ (de todos) |
-| Agregar, editar y eliminar categorías de negocio | ✘ | ✘ | ✘ | ✔ |
-| Agregar cuentas de administrador | ✘ | ✘ | ✘ | ✔ |
+| Ver catálogo, publicaciones y contacto del vendedor | Sí | Sí | Sí | Sí |
+| Entrar a su perfil y editar sus datos | No | Sí | Sí | Sí |
+| Calificar y comentar | No | Sí | Sí | Sí |
+| Crear negocios | No | Sí (pasa a Vendedor) | Sí | Sí |
+| Crear, editar y eliminar publicaciones de su negocio | No | No | Sí | Sí |
+| Eliminar contenido, negocios o usuarios de otros | No | No | No | Sí |
+| Dar de baja a un administrador hijo | No | No | No | Sí |
+| Dar de baja al administrador maestro | No | No | No | No |
+| Ver reportes de sus negocios | No | No | Sí | Sí (de todos) |
+| Agregar, editar y eliminar categorías de negocio | No | No | No | Sí |
+| Agregar cuentas de administrador | No | No | No | Sí |

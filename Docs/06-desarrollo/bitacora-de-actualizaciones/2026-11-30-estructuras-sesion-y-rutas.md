@@ -2,7 +2,7 @@
 
 **Persona:** A (Kevin Jesus Canul Coba) · **Rama:** `a-base` (se reutilizó la del día 1; ya estaba dentro de `main`) · **Guía que se siguió:** [02-persona-A-estructura-y-sesion.md](../plan-de-desarrollo-echo-por-ia/dia-02-sabado-28-noviembre/02-persona-A-estructura-y-sesion.md)
 
-**Qué se hizo:** se construyeron las estructuras de página, la ventana emergente, el contexto de sesión, las rutas protegidas y las páginas **Inicio de sesión** y **Registro**. Todo funciona con una base de datos simulada. **El registro contra Supabase real no se pudo completar** por un error 403 al guardar en la tabla `usuario`; está en el [reporte para S](../dia-02-sabado-28-noviembre/03-reporte-errores-y-pendientes-para-S.md).
+**Qué se hizo:** se construyeron las estructuras de página, la ventana emergente, el contexto de sesión, las rutas protegidas y las páginas **Inicio de sesión** y **Registro**. Todo funciona con una base de datos simulada. **El registro contra Supabase real no se pudo completar** por un error 403 al guardar en la tabla `usuario`; está en el reporte para S (ya no está en el repositorio).
 
 ---
 
@@ -96,7 +96,7 @@
 | 21 comprobaciones de flujo, a 375 px y a 1024 px, con una base de datos **simulada** | Todas correctas: registro que entra solo, salida, entrada con la cuenta creada, `ACC-01`, `ACC-02`, `FRM-01`, `/entrar` con sesión que redirige, `SIS-04`, `SIS-03` y recarga con sesión |
 | `Ventana` (Escape, velo, Cancelar, foco) | Correcta |
 | Desborde horizontal en 375 px | Sin desborde |
-| **Registro contra Supabase real** | **Falla:** `POST /rest/v1/usuario` devuelve 403. Ver [reporte para S](../dia-02-sabado-28-noviembre/03-reporte-errores-y-pendientes-para-S.md) |
+| **Registro contra Supabase real** | **Falla:** `POST /rest/v1/usuario` devuelve 403. Ver reporte para S (ya no está en el repositorio) |
 
 ---
 
