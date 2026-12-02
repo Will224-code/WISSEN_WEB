@@ -1,8 +1,24 @@
-// Primer enlace de cada red (Facebook, Instagram, Twitter), en ese orden.
+// Un enlace de red social solo es válido si empieza con https:// o http://.
+// Así se evita guardar o mostrar cosas como [javascript:...] o un enlace sin protocolo.
+export function esEnlaceSeguro(enlace) {
+    try {
+        const url = new URL(enlace)
+        return url.protocol === 'https:' || url.protocol === 'http:'
+    } catch {
+        return false
+    }
+}
+
+// Primer enlace válido de cada red (Facebook, Instagram, Twitter), en ese orden.
 export function primeraDeCadaRed(redes = []) {
     return ['facebook', 'instagram', 'twitter']
         .map((red) =>
-            (redes ?? []).find((redNegocio) => String(redNegocio.red).toLowerCase() === red && redNegocio.enlace),
+            (redes ?? []).find(
+                (redNegocio) =>
+                    String(redNegocio.red).toLowerCase() === red &&
+                    redNegocio.enlace &&
+                    esEnlaceSeguro(redNegocio.enlace),
+            ),
         )
         .filter(Boolean)
 }

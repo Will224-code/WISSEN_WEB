@@ -13,6 +13,7 @@ export const MENSAJES = {
     'NEG-01': 'Elige la categoría de tu negocio.',
     'NEG-02': 'Contraseña incorrecta. Inténtalo de nuevo.',
     'NEG-03': 'Solo puedes agregar hasta 3 enlaces por red social.',
+    'NEG-04': 'Los enlaces de redes sociales deben empezar con https://',
     'PUB-01': 'Solo puedes subir hasta 10 imágenes.',
     'PUB-02': 'Completa todos los campos y agrega al menos una imagen.',
     'PUB-03': 'Ese archivo no es una imagen. Elige una foto JPG, PNG o WebP.',
