@@ -79,10 +79,7 @@ export default function AppRutas() {
                     path="/mi-negocio/:id/configuracion/editar"
                     element={protegida(nivelUsuario, <PaginaEditarNegocio />)}
                 />
-                <Route
-                    path="/mi-negocio/:id/reportes"
-                    element={protegida(nivelVendedor, <PaginaReportesNegocio />)}
-                />
+                <Route path="/mi-negocio/:id/reportes" element={protegida(nivelVendedor, <PaginaReportesNegocio />)} />
                 <Route
                     path="/mi-negocio/:id/reportes/:pid"
                     element={protegida(nivelVendedor, <PaginaReportePublicacionNegocio />)}

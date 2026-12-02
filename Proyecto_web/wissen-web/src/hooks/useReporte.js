@@ -9,10 +9,7 @@ export function useReporte(pedirResumen, parametros = {}) {
     const [mes, setMes] = useState(obtenerMesActual)
 
     const clave = JSON.stringify(parametros)
-    const pedir = useCallback(
-        () => pedirResumen({ ...JSON.parse(clave), mes }),
-        [pedirResumen, clave, mes],
-    )
+    const pedir = useCallback(() => pedirResumen({ ...JSON.parse(clave), mes }), [pedirResumen, clave, mes])
     const { datos, cargando, error, recargar } = useCarga(pedir)
 
     return { filas: datos ?? [], cargando, error, recargar, mes, cambiarMes: setMes }

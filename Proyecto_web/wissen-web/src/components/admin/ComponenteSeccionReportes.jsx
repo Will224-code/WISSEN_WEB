@@ -21,9 +21,7 @@ export default function ComponenteSeccionReportes() {
     const negocios = useCarga(listarNegocios)
     const { filas, cargando, error, recargar, mes, cambiarMes } = useReporte(obtenerResumenGeneral)
 
-    const filasVisibles = idNegocioFiltro
-        ? filas.filter((fila) => String(fila.id_negocio) === idNegocioFiltro)
-        : filas
+    const filasVisibles = idNegocioFiltro ? filas.filter((fila) => String(fila.id_negocio) === idNegocioFiltro) : filas
 
     return (
         <>

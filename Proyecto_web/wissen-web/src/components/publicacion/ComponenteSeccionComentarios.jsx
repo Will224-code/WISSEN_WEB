@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
-import {
-    maximoCaracteresComentario,
-    ordenComentariosAntiguos,
-    ordenComentariosRecientes,
-} from '../../lib/constantes'
+import { maximoCaracteresComentario, ordenComentariosAntiguos, ordenComentariosRecientes } from '../../lib/constantes'
 import { obtenerMensaje } from '../../lib/mensajes'
 import ComponenteImagenAvatar from '../comunes/ComponenteImagenAvatar'
 import ComponenteSelectorEstrellas from './ComponenteSelectorEstrellas'
@@ -103,7 +99,11 @@ function ComponenteTarjetaComentario({
                     {(accion || (variante === 'propio' && alEditar)) && (
                         <span className="comentario__acciones">
                             {variante === 'propio' && alEditar && (
-                                <button type="button" className="comentario__editar" onClick={() => alEditar(comentario)}>
+                                <button
+                                    type="button"
+                                    className="comentario__editar"
+                                    onClick={() => alEditar(comentario)}
+                                >
                                     Editar
                                 </button>
                             )}

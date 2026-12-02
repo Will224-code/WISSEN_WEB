@@ -4,7 +4,7 @@ import { obtenerDiasDelMes } from './meses'
 // Cálculos de los reportes. Las filas vienen de las funciones resumen_* de la base de datos
 // con las columnas: vistas, clics_whatsapp, num_calificaciones, suma_estrellas y comentarios_nuevos.
 
-// Promedio de estrellas. Si nadie calificó devuelve null (la pantalla muestra «—»).
+// Promedio de estrellas. Si nadie calificó devuelve null (la pantalla muestra [—]).
 export function calcularPromedio(sumaEstrellas, cantidadCalificaciones) {
     if (!cantidadCalificaciones) return null
     return sumaEstrellas / cantidadCalificaciones

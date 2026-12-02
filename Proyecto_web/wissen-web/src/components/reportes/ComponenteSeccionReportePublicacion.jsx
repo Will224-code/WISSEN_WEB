@@ -27,7 +27,7 @@ function obtenerImagenPrincipal(imagenes) {
 
 // Reporte de una publicación en un mes, día por día. Lo usan el vendedor y el administrador.
 // pasosRuta son las migas de pan, alVolver regresa a la lista de reportes y textoVolver dice a dónde.
-// Con idNegocio, si la publicación es de otro negocio muestra «sin permiso».
+// Con idNegocio, si la publicación es de otro negocio muestra [sin permiso].
 export default function ComponenteSeccionReportePublicacion({
     idPublicacion,
     idNegocio,
@@ -62,14 +62,22 @@ export default function ComponenteSeccionReportePublicacion({
             <div className="reporte-publicacion__cabecera">
                 <div className="reporte-publicacion__identidad">
                     <span className="reporte-publicacion__imagen">
-                        {imagen ? <img src={imagen} alt="" /> : <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />}
+                        {imagen ? (
+                            <img src={imagen} alt="" />
+                        ) : (
+                            <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />
+                        )}
                     </span>
                     <div>
                         <h2 className="reporte-publicacion__titulo">{datos.nombre}</h2>
                         <div className="reporte-publicacion__datos">
                             {datos.negocio?.nombre && <span>{datos.negocio.nombre} · </span>}
-                            <ComponenteEtiquetaTexto variante="categoria">{datos.tipo || 'Producto'}</ComponenteEtiquetaTexto>
-                            {datos.fecha_creacion && <span> · Publicada el {formatearFecha(datos.fecha_creacion)}</span>}
+                            <ComponenteEtiquetaTexto variante="categoria">
+                                {datos.tipo || 'Producto'}
+                            </ComponenteEtiquetaTexto>
+                            {datos.fecha_creacion && (
+                                <span> · Publicada el {formatearFecha(datos.fecha_creacion)}</span>
+                            )}
                         </div>
                     </div>
                 </div>

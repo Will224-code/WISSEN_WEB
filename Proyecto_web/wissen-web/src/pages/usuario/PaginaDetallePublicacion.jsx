@@ -10,11 +10,7 @@ import ComponenteSeccionInformacionPublicacion from '../../components/publicacio
 import ComponenteSeccionCalificaciones from '../../components/publicacion/ComponenteSeccionCalificaciones'
 import ComponenteSeccionComentarios from '../../components/publicacion/ComponenteSeccionComentarios'
 import { useAuth } from '../../context/useAuth'
-import {
-    maximoCaracteresComentario,
-    varianteComentarioNormal,
-    varianteComentarioPropio,
-} from '../../lib/constantes'
+import { maximoCaracteresComentario, varianteComentarioNormal, varianteComentarioPropio } from '../../lib/constantes'
 import { useCarga } from '../../hooks/useCarga'
 import { useComentarios } from '../../hooks/useComentarios'
 import { crearComentario, eliminarComentario, modificarComentario } from '../../services/comentarios'

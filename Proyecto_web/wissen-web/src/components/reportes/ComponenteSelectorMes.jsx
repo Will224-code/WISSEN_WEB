@@ -6,11 +6,7 @@ export default function ComponenteSelectorMes({ mes, alCambiar, className = '' }
     return (
         <label className={['selector-mes', className].filter(Boolean).join(' ')}>
             Mes
-            <select
-                className="selector-mes__lista"
-                value={mes}
-                onChange={(evento) => alCambiar(evento.target.value)}
-            >
+            <select className="selector-mes__lista" value={mes} onChange={(evento) => alCambiar(evento.target.value)}>
                 {obtenerUltimosMeses().map((opcion) => (
                     <option key={opcion} value={opcion}>
                         {obtenerEtiquetaMes(opcion)}
