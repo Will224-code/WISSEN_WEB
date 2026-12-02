@@ -7,7 +7,12 @@ import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
 import ComponenteTarjetaBase from '../comunes/ComponenteTarjetaBase'
 import { useAuth } from '../../context/useAuth'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { armarRedesSociales, crearEnlacesIniciales, redesDisponibles } from '../../lib/formularios/redes'
+import {
+    armarRedesSociales,
+    crearEnlacesIniciales,
+    esEnlaceSeguro,
+    redesDisponibles,
+} from '../../lib/formularios/redes'
 import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import { useFoto } from '../../hooks/useFoto'
 import { modificarNegocio } from '../../services/negocios'
@@ -82,6 +87,11 @@ export default function ComponenteFormularioEdicionNegocio({ negocio, listaCateg
         if (!telefono.trim()) return marcarError(obtenerMensaje('FRM-01', { campo: 'Teléfono' }), 'telefono')
         if (!idCategoria) return marcarError(obtenerMensaje('NEG-01'), 'categoria')
 
+        const redesSociales = armarRedesSociales(enlacesPorRed)
+        if (redesSociales.some(({ enlace }) => !esEnlaceSeguro(enlace))) {
+            return marcarError(obtenerMensaje('NEG-04'), 'redes')
+        }
+
         setEnviando(true)
         // Primero la foto (si cambió), si falla no se guarda nada
         const { url: urlFoto, error: errorFoto } = await foto.guardar('negocio')
@@ -97,7 +107,7 @@ export default function ComponenteFormularioEdicionNegocio({ negocio, listaCateg
             descripcionNegocio: descripcion.trim() || null,
             idCategoria: Number(idCategoria),
             fotoNegocio: urlFoto,
-            redesSociales: armarRedesSociales(enlacesPorRed),
+            redesSociales,
         })
         setEnviando(false)
         if (errorModificarNegocio) return marcarError(errorModificarNegocio)

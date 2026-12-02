@@ -34,7 +34,14 @@ export function AuthProvider({ children }) {
         async (credenciales) => {
             const { error } = await entrarUsuario(credenciales)
             if (error) return { datos: null, error }
-            return refrescar()
+
+            // Si no se puede leer al usuario se cierra la sesión, para no dejarla abierta a medias
+            const respuestaUsuario = await refrescar()
+            if (respuestaUsuario.error) {
+                await salirUsuario()
+                return { datos: null, error: respuestaUsuario.error }
+            }
+            return respuestaUsuario
         },
         [refrescar],
     )
