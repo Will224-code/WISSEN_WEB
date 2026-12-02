@@ -8,25 +8,17 @@ import Sugerencia from '../../../components/admin/Sugerencia'
 import VentanaBaja from '../../../components/admin/VentanaBaja'
 import VentanaCampo from '../../../components/admin/VentanaCampo'
 import { useCarga } from '../../../lib/useCarga'
-import { crearCategoria, eliminarCategoria, listarCategorias, modificarCategoria } from '../../../services/categorias'
-import { listarNegocios } from '../../../services/negocios'
+import {
+    crearCategoria,
+    eliminarCategoria,
+    listarCategoriasConConteo,
+    modificarCategoria,
+} from '../../../services/categorias'
 import EstadoCarga from '../apoyo/EstadoCarga'
-
-// Categorías con cuántos negocios usan cada una (así lo muestra el boceto)
-async function cargarCategorias() {
-    const [categorias, negocios] = await Promise.all([listarCategorias(), listarNegocios()])
-    if (categorias.error) return { datos: null, error: categorias.error }
-
-    const conteo = {}
-    for (const negocio of negocios.datos ?? []) {
-        conteo[negocio.id_categoria] = (conteo[negocio.id_categoria] ?? 0) + 1
-    }
-    return { datos: { categorias: categorias.datos, conteo }, error: null }
-}
 
 // Pantalla 32 · sección «Categorías» · listar, crear, modificar y eliminar. «Otro» (es_especial) es la categoría base.
 export default function SeccionCategorias({ alAvisar, alContar }) {
-    const { datos, error, cargando, recargar } = useCarga(cargarCategorias)
+    const { datos, error, cargando, recargar } = useCarga(listarCategoriasConConteo)
     const categorias = datos?.categorias ?? []
     const conteo = datos?.conteo ?? {}
     // ventana: null | { tipo: 'agregar' } | { tipo: 'editar', categoria } | { tipo: 'eliminar', categoria }

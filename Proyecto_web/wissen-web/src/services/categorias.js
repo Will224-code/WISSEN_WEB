@@ -1,10 +1,8 @@
 /////// Importacion de archivos ///////
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
-
-/////// Configuraciones ///////
-const errorNombreExistente = '23505' // 23505 = el nombre ya existe (la columna nombre es unica)
-const errorNoSeEncontroFila =  'PGRST116' // PGRST116 = no se encontro ninguna fila que se pueda modificar (no existe, es "Otro" o no hay permiso)
+import { buscarCodigoMensaje, codigoSinFilaEncontrada, codigoValorRepetido } from '../lib/supabase/codigosError';
+import { listarNegocios } from './negocios';
 
 /////// Crear categoria (solo administrador) ///////
 export async function crearCategoria({ nombreCategoria }) {
@@ -24,7 +22,7 @@ export async function crearCategoria({ nombreCategoria }) {
         .single()
 
     if (errorCrearCategoria) {
-        if (errorCrearCategoria.code === errorNombreExistente) {
+        if (errorCrearCategoria.code === codigoValorRepetido) {
             return { datos: null, error: obtenerMensaje('CAT-02') }
         }
         return { datos: null, error: obtenerMensaje('SIS-05') }
@@ -70,11 +68,11 @@ export async function modificarCategoria({ idCategoria, nombreCategoria }) {
         .single()
 
     if (errorModificarCategoria) {
-        if (errorModificarCategoria.code === errorNombreExistente) {
+        if (errorModificarCategoria.code === codigoValorRepetido) {
             return { datos: null, error: obtenerMensaje('CAT-02') }
         }
         
-        if (errorModificarCategoria.code === errorNoSeEncontroFila) {
+        if (errorModificarCategoria.code === codigoSinFilaEncontrada) {
             return { datos: null, error: obtenerMensaje('SIS-04') }
         }
         return { datos: null, error: obtenerMensaje('SIS-06') }
@@ -96,11 +94,34 @@ export async function eliminarCategoria({ idCategoria }) {
         })
 
     if (errorEliminarCategoria) {
-        if (errorEliminarCategoria.message.includes('SIS-04')) {
-            return { datos: null, error: obtenerMensaje('SIS-04') }
+        const codigoMensaje = buscarCodigoMensaje(errorEliminarCategoria, ['SIS-04'])
+        if (codigoMensaje) {
+            return { datos: null, error: obtenerMensaje(codigoMensaje) }
         }
         return { datos: null, error: obtenerMensaje('SIS-06') }
     }
 
     return { datos: null, error: null }
+}
+
+
+/////// Listar las categorias con cuantos negocios usan cada una (solo administrador) ///////
+// Devuelve { categorias: [...], conteo: { [id_categoria]: cantidad de negocios } }.
+export async function listarCategoriasConConteo() {
+
+    const [respuestaCategorias, respuestaNegocios] = await Promise.all([listarCategorias(), listarNegocios()])
+
+    if (respuestaCategorias.error) {
+        return { datos: null, error: respuestaCategorias.error }
+    }
+
+    const conteoNegociosPorCategoria = {}
+    for (const negocio of respuestaNegocios.datos ?? []) {
+        conteoNegociosPorCategoria[negocio.id_categoria] = (conteoNegociosPorCategoria[negocio.id_categoria] ?? 0) + 1
+    }
+
+    return {
+        datos: { categorias: respuestaCategorias.datos, conteo: conteoNegociosPorCategoria },
+        error: null,
+    }
 }

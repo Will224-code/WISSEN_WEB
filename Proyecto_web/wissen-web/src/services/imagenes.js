@@ -84,3 +84,31 @@ export async function eliminarImagen({ urlImagen }) {
 
     return { datos: null, error: null }
 }
+
+
+/////// Subir las imagenes nuevas de una lista y devolver todas las URLs en orden ///////
+// Cada imagen es { archivo } (nueva, se sube) o { url } (ya estaba guardada, se conserva).
+// Si una falla se detiene todo y devuelve el error.
+export async function subirImagenesNuevas({ imagenes, destino }) {
+
+    const listaUrls = []
+
+    for (const imagen of imagenes) {
+        if (!imagen.archivo) {
+            listaUrls.push(imagen.url)
+            continue
+        }
+
+        const { datos: urlImagenSubida, error: errorSubirImagen } = await subirImagen({
+            archivo: imagen.archivo,
+            destino: destino,
+        })
+        if (errorSubirImagen) {
+            return { datos: null, error: errorSubirImagen }
+        }
+
+        listaUrls.push(urlImagenSubida)
+    }
+
+    return { datos: listaUrls, error: null }
+}

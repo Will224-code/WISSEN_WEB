@@ -2,9 +2,8 @@ import { useRef } from 'react'
 import { obtenerMensaje } from '../lib/mensajes'
 import { esImagenPermitida } from '../lib/imagenes/validarImagen'
 import Icono from './Icono'
+import { maximoImagenes } from '../services/publicaciones'
 import '../styles/piezas/selector-imagenes.css'
-
-export const MAXIMO_IMAGENES = 10
 
 // Elige hasta 10 imágenes. La primera es la principal.
 // imagenes: [{ clave, url, archivo? }]  (archivo existe solo en las nuevas; las ya guardadas solo traen url)
@@ -21,7 +20,7 @@ export default function SelectorImagenes({ imagenes, alCambiar, alError, invalid
             alError?.(obtenerMensaje('PUB-03'))
             return
         }
-        if (imagenes.length + archivos.length > MAXIMO_IMAGENES) {
+        if (imagenes.length + archivos.length > maximoImagenes) {
             alError?.(obtenerMensaje('PUB-01'))
             return
         }
@@ -46,7 +45,7 @@ export default function SelectorImagenes({ imagenes, alCambiar, alError, invalid
         alCambiar([elegida, ...imagenes.filter((i) => i.clave !== clave)])
     }
 
-    const lleno = imagenes.length >= MAXIMO_IMAGENES
+    const lleno = imagenes.length >= maximoImagenes
 
     return (
         <div className="selector-imagenes">
@@ -70,13 +69,13 @@ export default function SelectorImagenes({ imagenes, alCambiar, alError, invalid
                 >
                     <Icono nombre="imagen" tamano="grande" />
                     <strong>Añadir imágenes</strong>
-                    <span>Hasta {MAXIMO_IMAGENES} imágenes JPG, PNG o WebP</span>
+                    <span>Hasta {maximoImagenes} imágenes JPG, PNG o WebP</span>
                 </button>
             ) : (
                 <div className="selector-imagenes__principal">
                     <img src={imagenes[0].url} alt="Imagen principal" />
                     <span className="selector-imagenes__cuenta">
-                        {imagenes.length} / {MAXIMO_IMAGENES}
+                        {imagenes.length} / {maximoImagenes}
                     </span>
                 </div>
             )}
@@ -117,7 +116,7 @@ export default function SelectorImagenes({ imagenes, alCambiar, alError, invalid
             </ul>
 
             <p className="selector-imagenes__ayuda">
-                La primera imagen será la principal; toca otra para cambiarla. {imagenes.length}/{MAXIMO_IMAGENES} imágenes.
+                La primera imagen será la principal; toca otra para cambiarla. {imagenes.length}/{maximoImagenes} imágenes.
             </p>
         </div>
     )
