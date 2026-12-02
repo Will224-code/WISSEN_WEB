@@ -15,7 +15,19 @@ const formatoDecimal = new Intl.NumberFormat('es-MX', {
 })
 
 export function formatearPrecio(valor) {
+    // Sin valor no hay nada que mostrar (Number('') daría 0, por eso se revisa antes)
+    if (valor === null || valor === undefined || valor === '') {
+        return ''
+    }
+
     const numero = Number(valor)
-    if (valor === null || valor === undefined || valor === '' || !Number.isFinite(numero)) return ''
-    return Number.isInteger(numero) ? formatoEntero.format(numero) : formatoDecimal.format(numero)
+    if (!Number.isFinite(numero)) {
+        return ''
+    }
+
+    if (Number.isInteger(numero)) {
+        return formatoEntero.format(numero)
+    }
+
+    return formatoDecimal.format(numero)
 }

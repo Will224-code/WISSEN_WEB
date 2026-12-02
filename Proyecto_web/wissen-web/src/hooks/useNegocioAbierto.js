@@ -8,11 +8,23 @@ export function useNegocioAbierto() {
     const { id } = useParams()
     const { negocioAbierto } = useAuth()
     const navegar = useNavigate()
-    const coincide = Boolean(negocioAbierto) && String(negocioAbierto.id_negocio) === String(id)
+
+    // El negocio abierto coincide si existe y su id es el de la ruta (la ruta trae el id como texto)
+    let coincide = false
+    if (negocioAbierto && String(negocioAbierto.id_negocio) === String(id)) {
+        coincide = true
+    }
 
     useEffect(() => {
-        if (!coincide) navegar(`/mi-negocio/${id}/entrar`, { replace: true })
+        if (!coincide) {
+            navegar(`/mi-negocio/${id}/entrar`, { replace: true })
+        }
     }, [coincide, id, navegar])
 
-    return { id, negocio: coincide ? negocioAbierto : null }
+    let negocio = null
+    if (coincide) {
+        negocio = negocioAbierto
+    }
+
+    return { id, negocio }
 }

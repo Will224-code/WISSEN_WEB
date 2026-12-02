@@ -8,5 +8,12 @@ export function buscarLicenciatura(valor) {
     }
 
     const buscada = valor.trim().toLowerCase()
-    return LICENCIATURAS.find((licenciatura) => licenciatura.toLowerCase() === buscada) || ''
+
+    for (const licenciatura of LICENCIATURAS) {
+        if (licenciatura.toLowerCase() === buscada) {
+            return licenciatura
+        }
+    }
+
+    return ''
 }

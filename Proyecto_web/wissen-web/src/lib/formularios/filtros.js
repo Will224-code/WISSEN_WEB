@@ -3,5 +3,17 @@ export const FILTROS_VACIOS = { texto: '', idCategoria: '', tipo: '' }
 
 // ¿Hay algún filtro elegido?
 export function hayFiltrosActivos(filtros) {
-    return Boolean(filtros.texto.trim() || filtros.idCategoria || filtros.tipo)
+    if (filtros.texto.trim() !== '') {
+        return true
+    }
+
+    if (filtros.idCategoria) {
+        return true
+    }
+
+    if (filtros.tipo) {
+        return true
+    }
+
+    return false
 }

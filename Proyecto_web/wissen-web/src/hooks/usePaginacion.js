@@ -8,19 +8,39 @@ export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoP
     const cargarPrimeraPagina = useCallback(() => pedirPagina(1), [pedirPagina])
     const { datos: primeraPagina, error, cargando, recargar } = useCarga(cargarPrimeraPagina)
 
-    // Las páginas siguientes se descartan si cambia la primera (otros filtros o recarga)
+    // Las páginas siguientes se guardan junto con la primera página a la que pertenecen
     const [paginasSiguientes, setPaginasSiguientes] = useState({ base: null, lista: [], pagina: 1, hayMas: false })
     const [cargandoMas, setCargandoMas] = useState(false)
     const [errorMas, setErrorMas] = useState('')
 
+    // Si cambia la primera página (otros filtros o recarga), las siguientes ya no sirven y se descartan
     const siguientesVigentes = primeraPagina !== null && paginasSiguientes.base === primeraPagina
-    const lista = primeraPagina ? [...primeraPagina, ...(siguientesVigentes ? paginasSiguientes.lista : [])] : []
-    const paginaActual = siguientesVigentes ? paginasSiguientes.pagina : 1
-    const hayMas = primeraPagina
-        ? siguientesVigentes
-            ? paginasSiguientes.hayMas
-            : primeraPagina.length === tamanoPagina
-        : false
+
+    // Se arma la lista que se muestra: la primera página y, si las hay, las siguientes
+    let lista = []
+    let paginaActual = 1
+    let hayMas = false
+
+    if (primeraPagina && siguientesVigentes) {
+        lista = primeraPagina.concat(paginasSiguientes.lista)
+        paginaActual = paginasSiguientes.pagina
+        hayMas = paginasSiguientes.hayMas
+    } else if (primeraPagina) {
+        lista = primeraPagina
+        // Si la página llegó completa, puede haber más
+        hayMas = primeraPagina.length === tamanoPagina
+    }
+
+    // Revisa si una fila ya está en la lista, para no mostrarla dos veces
+    function yaEstaEnLaLista(filaNueva) {
+        for (const fila of lista) {
+            if (fila[campoId] === filaNueva[campoId]) {
+                return true
+            }
+        }
+
+        return false
+    }
 
     async function verMas() {
         setCargandoMas(true)
@@ -33,14 +53,23 @@ export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoP
             return
         }
 
-        // Sin repetir filas, por si algo cambió entre una página y otra
-        const idsCargados = new Set(lista.map((fila) => fila[campoId]))
+        // Solo las filas nuevas, por si algo cambió entre una página y otra
+        const filasNuevas = []
+        for (const fila of listaNueva) {
+            if (!yaEstaEnLaLista(fila)) {
+                filasNuevas.push(fila)
+            }
+        }
+
+        // Se suman a las que ya se habían pedido antes
+        let siguientesAnteriores = []
+        if (siguientesVigentes) {
+            siguientesAnteriores = paginasSiguientes.lista
+        }
+
         setPaginasSiguientes({
             base: primeraPagina,
-            lista: [
-                ...(siguientesVigentes ? paginasSiguientes.lista : []),
-                ...listaNueva.filter((fila) => !idsCargados.has(fila[campoId])),
-            ],
+            lista: siguientesAnteriores.concat(filasNuevas),
             pagina: paginaActual + 1,
             hayMas: listaNueva.length === tamanoPagina,
         })
