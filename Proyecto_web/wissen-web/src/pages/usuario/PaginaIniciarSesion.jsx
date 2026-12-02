@@ -7,7 +7,7 @@ import ComponenteImagenMarca from '../../components/estructura/ComponenteImagenM
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { useAuth } from '../../context/useAuth'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useErroresFormulario } from '../../lib/useErroresFormulario'
+import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import '../../styles/paginas/usuario/iniciar-sesion.css'
 
 // Pantalla 1 · /entrar · solo visitante

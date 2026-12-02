@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { eliminarImagen, subirImagen } from '../services/imagenes'
-import { obtenerMensaje } from './mensajes'
-import { esImagenPermitida } from './imagenes/validarImagen'
+import { obtenerMensaje } from '../lib/mensajes'
+import { esImagenPermitida } from '../lib/imagenes/validarImagen'
 
 // Maneja la foto de un formulario de edición (perfil o negocio) sin tocar Storage hasta guardar.
 // urlActual: la foto que ya tiene guardada (o null)

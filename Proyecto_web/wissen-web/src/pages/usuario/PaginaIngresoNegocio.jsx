@@ -10,7 +10,7 @@ import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEs
 import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBase'
 import { useAuth } from '../../context/useAuth'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { listarMisNegocios, obtenerNegocio, verificarContrasenaNegocio } from '../../services/negocios'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/usuario/ingreso-negocio.css'

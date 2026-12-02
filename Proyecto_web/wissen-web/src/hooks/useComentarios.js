@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { listarComentarios } from '../services/comentarios'
-import { ordenComentariosRecientes } from './constantes'
+import { ordenComentariosRecientes } from '../lib/constantes'
 import { useCarga } from './useCarga'
 
 // Comentarios de una publicacion con su orden elegido.

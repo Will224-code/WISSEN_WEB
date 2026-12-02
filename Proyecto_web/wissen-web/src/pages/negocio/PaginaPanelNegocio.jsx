@@ -8,8 +8,8 @@ import ComponenteIconoSimbolo from '../../components/comunes/ComponenteIconoSimb
 import ComponenteTarjetaPublicacion from '../../components/publicacion/ComponenteTarjetaPublicacion'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
-import { useNegocioAbierto } from '../../lib/useNegocioAbierto'
-import { usePaginacion } from '../../lib/usePaginacion'
+import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
+import { usePaginacion } from '../../hooks/usePaginacion'
 import { listarPublicaciones } from '../../services/publicaciones'
 import '../../styles/paginas/negocio/panel-negocio.css'
 

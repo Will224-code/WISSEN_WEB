@@ -4,7 +4,7 @@ import ComponenteMensajeAviso from '../../components/comunes/ComponenteMensajeAv
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { contarRegistrosAdministracion } from '../../services/administracion'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import ComponenteSeccionAdministradores from '../../components/admin/ComponenteSeccionAdministradores'

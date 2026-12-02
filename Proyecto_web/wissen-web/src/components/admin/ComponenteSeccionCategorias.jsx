@@ -7,7 +7,7 @@ import ComponenteFilaLista from './ComponenteFilaLista'
 import ComponenteMensajeSugerencia from './ComponenteMensajeSugerencia'
 import ComponenteVentanaBaja from './ComponenteVentanaBaja'
 import ComponenteVentanaCampo from './ComponenteVentanaCampo'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import {
     crearCategoria,
     eliminarCategoria,

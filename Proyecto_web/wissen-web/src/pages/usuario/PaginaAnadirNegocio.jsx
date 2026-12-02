@@ -7,10 +7,10 @@ import ComponenteIndicadorCargando from '../../components/comunes/ComponenteIndi
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBase'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { listarCategorias } from '../../services/categorias'
 import { crearNegocio } from '../../services/negocios'
-import { useErroresFormulario } from '../../lib/useErroresFormulario'
+import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import '../../styles/paginas/usuario/anadir-negocio.css'
 
 // Pantalla 6 · /negocio/nuevo · usuario con sesión

@@ -8,7 +8,7 @@ import ComponenteMensajeSugerencia from './ComponenteMensajeSugerencia'
 import ComponenteVentanaBaja from './ComponenteVentanaBaja'
 import { rolAdministrador } from '../../lib/constantes'
 import { obtenerNombreCompleto } from '../../lib/nombres'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { darBajaUsuario, listarUsuarios } from '../../services/usuarios'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 

@@ -3,7 +3,7 @@ import ComponenteCampoBuscador from '../formularios/ComponenteCampoBuscador'
 import ComponenteEncabezadoSeccion from '../estructura/ComponenteEncabezadoSeccion'
 import ComponenteMensajeVacio from '../comunes/ComponenteMensajeVacio'
 import ComponenteTarjetaBase from '../comunes/ComponenteTarjetaBase'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { listarBitacora } from '../../services/administracion'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 

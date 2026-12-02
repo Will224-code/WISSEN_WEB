@@ -10,7 +10,7 @@ import ComponenteVentanaBaja from './ComponenteVentanaBaja'
 import ComponenteVentanaCampo from './ComponenteVentanaCampo'
 import { matriculaAdministradorMaestro } from '../../lib/constantes'
 import { obtenerNombreCompleto } from '../../lib/nombres'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { agregarAdministrador, darBajaAdministrador, listarAdministradores } from '../../services/administracion'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 

@@ -8,7 +8,7 @@ import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBas
 import { useAuth } from '../../context/useAuth'
 import { LICENCIATURAS } from '../../lib/licenciaturas'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useErroresFormulario } from '../../lib/useErroresFormulario'
+import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
 import '../../styles/paginas/usuario/registro.css'
 

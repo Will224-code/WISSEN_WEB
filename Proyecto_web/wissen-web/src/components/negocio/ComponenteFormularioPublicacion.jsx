@@ -8,7 +8,7 @@ import ComponenteSelectorOpcion from '../formularios/ComponenteSelectorOpcion'
 import ComponenteSelectorImagenes from '../formularios/ComponenteSelectorImagenes'
 import ComponenteTarjetaBase from '../comunes/ComponenteTarjetaBase'
 import { obtenerMensaje } from '../../lib/mensajes'
-import { useErroresFormulario } from '../../lib/useErroresFormulario'
+import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import { subirImagenesNuevas } from '../../services/imagenes'
 import {
     crearPublicacion,

@@ -14,8 +14,8 @@ import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEs
 import { useAuth } from '../../context/useAuth'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { primeraDeCadaRed } from '../../lib/redes'
-import { useCarga } from '../../lib/useCarga'
-import { useNegocioAbierto } from '../../lib/useNegocioAbierto'
+import { useCarga } from '../../hooks/useCarga'
+import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { obtenerNegocio } from '../../services/negocios'
 import '../../styles/paginas/negocio/configuracion-negocio.css'
 

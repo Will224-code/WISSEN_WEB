@@ -10,7 +10,7 @@ import ComponenteImagenNegocio from '../../components/negocio/ComponenteImagenNe
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/filtros'
-import { useCarga } from '../../lib/useCarga'
+import { useCarga } from '../../hooks/useCarga'
 import { listarCategorias } from '../../services/categorias'
 import { listarNegocios } from '../../services/negocios'
 import '../../styles/componentes/negocio/tarjeta-negocio.css'
