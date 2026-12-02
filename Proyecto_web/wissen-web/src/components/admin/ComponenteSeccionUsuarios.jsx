@@ -12,9 +12,7 @@ import { useCarga } from '../../hooks/useCarga'
 import { darBajaUsuario, listarUsuarios } from '../../services/usuarios'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-// Pantalla 31 · sección «Usuarios» · listarUsuarios + darBajaUsuario.
-// Solo cuentas que no son administrador (los administradores tienen su propia pestaña).
-// La búsqueda se hace aquí, en el cliente.
+// /admin/usuarios · solo cuentas que no son administrador. La búsqueda se hace aquí, en el cliente.
 export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
     const [texto, setTexto] = useState('')
     const [aEliminar, setAEliminar] = useState(null)

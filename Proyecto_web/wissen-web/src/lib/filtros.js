@@ -1,5 +1,4 @@
-// Filtros sin nada elegido: los usan BarraFiltros y las páginas con filtros
-// (Catalogo, ListadoNegocios y el panel del administrador).
+// Filtros sin nada elegido, los usan el catálogo, el listado de negocios y el panel del administrador.
 export const FILTROS_VACIOS = { texto: '', idCategoria: '', tipo: '' }
 
 // ¿Hay algún filtro elegido?

@@ -9,10 +9,8 @@ function limitar(numero, minimo, maximo) {
     return Math.min(maximo, Math.max(minimo, numero))
 }
 
-// modo="lectura": pinta un valor; admite medias y decimales (por ejemplo 4.3).
-// modo="seleccion": el usuario elige de 1 a 5 (estrellas grandes).
-//   valor: la calificación actual · alElegir(n): se llama al elegir
-//   Teclado: flechas, Inicio y Fin · deshabilitado: no deja elegir
+// modo lectura pinta un valor (admite decimales como 4.3), modo seleccion deja elegir de 1 a 5.
+// Se maneja con flechas, Inicio y Fin.
 export default function ComponenteSelectorEstrellas({
     modo = 'lectura',
     valor = 0,

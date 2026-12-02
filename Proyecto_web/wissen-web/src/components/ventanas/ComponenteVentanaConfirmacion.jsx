@@ -2,9 +2,8 @@ import { useState } from 'react'
 import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
 
-// Ventana para confirmar una acción. La ventana no se cierra mientras se envía.
-// alConfirmar puede ser async: mientras espera, los botones quedan desactivados.
-// contenido: algo extra entre el texto y los botones (un Campo, una Alerta)
+// Ventana para confirmar una acción, no se cierra mientras se envía.
+// alConfirmar puede ser async, mientras espera los botones quedan desactivados.
 export default function ComponenteVentanaConfirmacion({
     icono = 'alerta',
     tono = 'rojo',

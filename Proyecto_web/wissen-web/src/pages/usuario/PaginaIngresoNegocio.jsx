@@ -15,7 +15,7 @@ import { listarMisNegocios, obtenerNegocio, verificarContrasenaNegocio } from '.
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/usuario/ingreso-negocio.css'
 
-// Pantalla 8 · /mi-negocio/:id/entrar · usuario con sesión (dueño del negocio)
+// /mi-negocio/:id/entrar · usuario con sesión, dueño del negocio
 export default function PaginaIngresoNegocio() {
     const { id } = useParams()
     const navegar = useNavigate()
@@ -25,7 +25,7 @@ export default function PaginaIngresoNegocio() {
     const [error, setError] = useState('')
     const [enviando, setEnviando] = useState(false)
 
-    // Trae el negocio y comprueba que sea de quien tiene la sesión abierta
+    // Trae el negocio y comprueba que sea de quien tiene la sesión
     const cargar = useCallback(async () => {
         const [{ datos: negocio, error: e1 }, { datos: misNegocios, error: e2 }] = await Promise.all([
             obtenerNegocio({ idNegocio: id }),

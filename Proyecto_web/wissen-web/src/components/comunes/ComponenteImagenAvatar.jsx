@@ -1,8 +1,7 @@
 import { User } from 'lucide-react'
 import '../../styles/componentes/comunes/avatar.css'
 
-// tamano: chico (32) | normal (40) | grande (112)
-// Si recibe alPulsar es un botón; si no, una figura sin acción.
+// tamano: chico (32), normal (40) o grande (112). Con alPulsar es un botón, si no una figura.
 export default function ComponenteImagenAvatar({
     foto,
     tamano = 'normal',

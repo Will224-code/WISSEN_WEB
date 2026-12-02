@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import '../../styles/componentes/comunes/dato-contacto.css'
 
-// Ícono en un cuadro + texto: «Vendido por», contacto del vendedor, contacto automático (.info del boceto).
-// icono: nombre del ícono · nota: texto pequeño de arriba · valor: el dato en negritas
-// enlace: si llega, el valor es un enlace externo (por ejemplo WhatsApp) · alPulsarEnlace: se llama al pulsarlo
-// a: ruta interna; con ella toda la fila se pulsa y muestra `textoIr ›` (variante boton)
-// variante: boton (toda la fila se pulsa) | resaltado (ícono en amarillo)
+// Ícono con un dato: [Vendido por], contacto del vendedor, etc.
+// enlace vuelve el valor un enlace externo (WhatsApp). a vuelve toda la fila un enlace interno.
 export default function ComponenteDatoContacto({
     icono = 'telefono',
     nota,

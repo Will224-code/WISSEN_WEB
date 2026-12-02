@@ -4,7 +4,6 @@ import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstru
 import ComponenteBarraSuperior from '../components/estructura/ComponenteBarraSuperior'
 import { obtenerMensaje } from '../lib/mensajes'
 
-// Versión mínima: se completa el domingo (con EstadoVacio).
 // codigo: SIS-03 (no existe la página) o SIS-04 (sin permiso)
 export default function PaginaNoEncontrada({ codigo = 'SIS-03' }) {
     const navegar = useNavigate()

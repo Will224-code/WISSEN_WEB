@@ -1,10 +1,5 @@
-/* Mensajes de error y exito para la aplicacion
- *  Este archivo contiene los mensaje usando este formato:
- *  codigo: mensaje
- *  Los codigos son los siguientes:
- */
+/* Textos de errores y avisos. Cada uno se pide por su código con obtenerMensaje. */
 
-// diccionario de mensajes
 export const MENSAJES = {
     // Errores de acceso y formularios
     'ACC-01': 'La matrícula o la contraseña son incorrectas.',
@@ -71,7 +66,7 @@ export const MENSAJES = {
     'VAC-14': 'Todavía no hay bajas registradas.',
 }
 
-// Función para obtener los mensajes de error y exito de la aplicación
+// Devuelve el texto de un código y reemplaza los {campos} con los datos recibidos
 export function obtenerMensaje(codigoMensaje, datoMensaje = {}) {
     let textoMensaje = MENSAJES[codigoMensaje]
 
@@ -79,7 +74,6 @@ export function obtenerMensaje(codigoMensaje, datoMensaje = {}) {
         textoMensaje = 'Ocurrió un error, intente de nuevo.'
     }
 
-    // Reemplaza los {campos} en el mensaje con los valores de datoMensaje
     for (const campo in datoMensaje) {
         textoMensaje = textoMensaje.replace(`{${campo}}`, datoMensaje[campo])
     }

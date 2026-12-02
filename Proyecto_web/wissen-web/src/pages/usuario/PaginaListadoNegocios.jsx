@@ -16,7 +16,7 @@ import { listarNegocios } from '../../services/negocios'
 import '../../styles/componentes/negocio/tarjeta-negocio.css'
 import '../../styles/paginas/usuario/catalogo.css'
 
-// Pantalla 27 · /negocios · todos. Orden: el de registro (lo da el servicio).
+// /negocios · todos, en el orden de registro
 export default function PaginaListadoNegocios() {
     const navegar = useNavigate()
     const [filtros, setFiltros] = useState(FILTROS_VACIOS)

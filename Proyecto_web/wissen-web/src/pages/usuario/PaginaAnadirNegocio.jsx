@@ -13,7 +13,7 @@ import { crearNegocio } from '../../services/negocios'
 import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import '../../styles/paginas/usuario/anadir-negocio.css'
 
-// Pantalla 6 · /negocio/nuevo · usuario con sesión
+// /negocio/nuevo · usuario con sesión
 export default function PaginaAnadirNegocio() {
     const navegar = useNavigate()
     const { datos: categorias, error: errorCategorias, cargando } = useCarga(listarCategorias)

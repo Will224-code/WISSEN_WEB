@@ -10,7 +10,7 @@ import { obtenerMensaje } from '../../lib/mensajes'
 import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import '../../styles/paginas/usuario/iniciar-sesion.css'
 
-// Pantalla 1 · /entrar · solo visitante
+// /entrar · solo visitante
 export default function PaginaIniciarSesion() {
     const navegar = useNavigate()
     const ubicacion = useLocation()

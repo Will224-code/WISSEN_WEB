@@ -14,8 +14,7 @@ import { useCarga } from '../../hooks/useCarga'
 import { agregarAdministrador, darBajaAdministrador, listarAdministradores } from '../../services/administracion'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-// Pantalla 33 · sección «Administradores» · listar, agregar por matrícula y dar de baja.
-// El maestro no se puede dar de baja («Protegido»); los demás son «Hijo».
+// /admin/administradores · el maestro no se puede dar de baja [Protegido], los demás son [Hijo].
 export default function ComponenteSeccionAdministradores({ alAvisar, alContar }) {
     const { datos: administradores, error, cargando, recargar } = useCarga(listarAdministradores)
     // ventana: null | { tipo: 'agregar' } | { tipo: 'baja', administrador }

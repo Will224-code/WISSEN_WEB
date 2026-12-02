@@ -28,8 +28,7 @@ const PaginaPerfilNegocio = lazy(() => import('../pages/usuario/PaginaPerfilNego
 const PaginaPerfilNegocioAdministrador = lazy(() => import('../pages/administrador/PaginaPerfilNegocioAdministrador'))
 const PaginaRegistro = lazy(() => import('../pages/usuario/PaginaRegistro'))
 
-// Rutas de la sección 3 del documento de desarrollo.
-// Las páginas que aún no existen usan <PaginaMarcador /> (temporal).
+// Rutas según quién puede entrar. Las que aún no existen usan PaginaMarcador (temporal).
 function protegida(nivel, elemento) {
     return <RutaProtegida nivel={nivel}>{elemento}</RutaProtegida>
 }
@@ -54,8 +53,7 @@ export default function AppRutas() {
                 <Route path="/negocio/nuevo" element={protegida(nivelUsuario, <PaginaAnadirNegocio />)} />
                 <Route path="/mi-negocio/:id/entrar" element={protegida(nivelUsuario, <PaginaIngresoNegocio />)} />
 
-                {/* Vendedor (negocio abierto). Nivel 'usuario': cada página comprueba el negocio abierto
-                        con useNegocioAbierto y, si no coincide (p. ej. al recargar), manda a /entrar del negocio. */}
+                {/* Vendedor: cada página comprueba el negocio abierto con useNegocioAbierto y, si no coincide, manda a entrar al negocio. */}
                 <Route path="/mi-negocio/:id" element={protegida(nivelUsuario, <PaginaPanelNegocio />)} />
                 <Route
                     path="/mi-negocio/:id/publicacion/:pid"

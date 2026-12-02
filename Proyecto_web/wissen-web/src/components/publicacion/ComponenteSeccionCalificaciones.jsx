@@ -6,11 +6,8 @@ import { useCarga } from '../../hooks/useCarga'
 import { calificarPublicacion, obtenerMiCalificacion, obtenerPromedioPublicacion } from '../../services/calificaciones'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 
-// Promedio de estrellas de la publicacion y, si puede opinar, la calificacion de quien la ve.
-// idUsuario: quien tiene la sesion (undefined si es visitante)
-// puedeOpinar: el administrador y el dueno solo ven el promedio
-// alPedirRegistro(): el visitante quiso calificar
-// children: se muestra debajo de las estrellas (el formulario de comentario)
+// Promedio de estrellas y, si puede opinar, la calificación de quien la ve.
+// El administrador y el dueño del negocio solo ven el promedio.
 export default function ComponenteSeccionCalificaciones({
     idPublicacion,
     idUsuario,

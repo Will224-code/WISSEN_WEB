@@ -5,9 +5,8 @@ import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { maximoImagenes } from '../../services/publicaciones'
 import '../../styles/componentes/formularios/selector-imagenes.css'
 
-// Elige hasta 10 imágenes. La primera es la principal.
-// imagenes: [{ clave, url, archivo? }]  (archivo existe solo en las nuevas; las ya guardadas solo traen url)
-// alCambiar(nuevaLista) · alError(texto)
+// Elige hasta 10 imágenes, la primera es la principal.
+// Las imágenes nuevas traen archivo, las ya guardadas solo url.
 export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alError, invalido = false }) {
     const entrada = useRef(null)
 

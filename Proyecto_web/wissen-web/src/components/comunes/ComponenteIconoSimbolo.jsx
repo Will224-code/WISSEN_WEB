@@ -31,7 +31,7 @@ import {
 } from 'lucide-react'
 import '../../styles/componentes/comunes/elementos-basicos.css'
 
-// Nombre en el boceto -> ícono de Lucide (ver bases del diseño, sección 7)
+// Nombre usado en el diseño y su ícono de Lucide
 const ICONOS = {
     libreta: NotebookPen,
     usuario: User,
@@ -64,7 +64,7 @@ const ICONOS = {
     puntos: Ellipsis,
 }
 
-// tamano: 'chico' (16) | 'normal' (20) | 'grande' (28)
+// tamano: chico (16), normal (20) o grande (28)
 export default function ComponenteIconoSimbolo({ nombre, tamano = 'normal', relleno = false, className = '' }) {
     const Componente = ICONOS[nombre]
     if (!Componente) return null

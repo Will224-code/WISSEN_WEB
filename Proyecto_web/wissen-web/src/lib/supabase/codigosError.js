@@ -1,15 +1,12 @@
-/////// Codigos de error de la base de datos ///////
-// Son los codigos que devuelve Supabase cuando una consulta falla.
+// Códigos que devuelve Supabase cuando una consulta falla
 
-// 23505 = el valor ya existe (una columna unica se repite)
+// 23505: el valor ya existe en una columna única
 export const codigoValorRepetido = '23505'
 
-// PGRST116 = la consulta no encontro ninguna fila que se pueda ver o modificar
-// (no existe, o no hay permiso)
+// PGRST116: no hay ninguna fila que se pueda ver o modificar (no existe o no hay permiso)
 export const codigoSinFilaEncontrada = 'PGRST116'
 
-/////// Buscar un codigo de mensaje dentro del error de una funcion de la base de datos ///////
-// Las funciones de Supabase  lanzan el codigo como mensaje: raise exception 'NEG-02'
+// Busca un código dentro del error de una función de la base, que lanza el código como mensaje (raise exception NEG-02).
 export function buscarCodigoMensaje(errorSupabase, codigosPosibles) {
     if (!errorSupabase || !errorSupabase.message) {
         return null

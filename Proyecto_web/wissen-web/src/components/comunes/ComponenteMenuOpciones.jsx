@@ -2,9 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import '../../styles/componentes/comunes/menu-opciones.css'
 
-// Botón ⋮ que abre un menú flotante. Se cierra al pulsar fuera o con Escape.
-// opciones: [{ etiqueta, alPulsar, peligro, icono? }]
-// disparador: contenido propio del botón (en vez del ⋮), por ejemplo la foto con la insignia de cámara
+// Botón ⋮ que abre un menú flotante, se cierra al pulsar fuera o con Escape.
+// disparador reemplaza al ⋮ (por ejemplo la foto con la cámara).
 export default function ComponenteMenuOpciones({ opciones, etiqueta = 'Más acciones', disparador }) {
     const [abierto, setAbierto] = useState(false)
     const contenedor = useRef(null)

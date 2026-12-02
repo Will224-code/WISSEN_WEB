@@ -11,7 +11,7 @@ import { listarCategorias } from '../../services/categorias'
 import { obtenerNegocio } from '../../services/negocios'
 import '../../styles/paginas/negocio/editar-negocio.css'
 
-// Pantalla 17 · /mi-negocio/:id/configuracion/editar · vendedor con el negocio abierto
+// /mi-negocio/:id/configuracion/editar · vendedor con el negocio abierto
 export default function PaginaEditarNegocio() {
     const { id: idNegocio, negocio: negocioAbierto } = useNegocioAbierto()
 

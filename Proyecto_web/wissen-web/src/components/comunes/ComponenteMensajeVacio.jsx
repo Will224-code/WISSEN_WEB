@@ -3,8 +3,7 @@ import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import '../../styles/componentes/comunes/mensajes.css'
 
-// Estado vacío: ícono, texto y un botón opcional.
-// mensaje: código VAC-xx · texto: texto suelto · accion: { etiqueta, alPulsar }
+// Estado vacío: ícono, texto y un botón opcional. mensaje es un código VAC.
 export default function ComponenteMensajeVacio({ mensaje, texto, accion }) {
     return (
         <div className="estado-vacio">

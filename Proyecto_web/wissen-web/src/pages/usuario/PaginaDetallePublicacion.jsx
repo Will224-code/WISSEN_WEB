@@ -26,9 +26,8 @@ import '../../styles/componentes/publicacion/formulario-comentario.css'
 
 const maximoCaracteres = 200
 
-// Cuadro para escribir un comentario.
-// alEnviar(texto): async; devuelve { error } (texto del error) o { error: null }
-// bloqueado: visitante; el cuadro no se puede usar y al tocarlo llama a alPulsarBloqueado
+// Cuadro para escribir un comentario. Si está bloqueado (visitante) al tocarlo avisa con alPulsarBloqueado.
+// alEnviar es async y devuelve { error }.
 function ComponenteFormularioComentario({ alEnviar, bloqueado = false, alPulsarBloqueado }) {
     const [texto, setTexto] = useState('')
     const [error, setError] = useState('')
@@ -95,8 +94,7 @@ function ComponenteFormularioComentario({ alEnviar, bloqueado = false, alPulsarB
     )
 }
 
-// Pantallas 20 y 21 · /publicacion/:id · todos
-// El administrador usa DetallePublicacionAdministrador (pantalla 38).
+// /publicacion/:id · todos. El administrador usa PaginaDetallePublicacionAdministrador.
 export default function PaginaDetallePublicacion() {
     const { id: idPublicacionRuta } = useParams()
     const navegar = useNavigate()
@@ -106,7 +104,7 @@ export default function PaginaDetallePublicacion() {
     const [verAvisoRegistro, setVerAvisoRegistro] = useState(false)
     const [errorEliminarComentario, setErrorEliminarComentario] = useState('')
 
-    // ---- Datos ----
+    // Datos
     const pedirPublicacion = useCallback(
         () => obtenerPublicacion({ idPublicacion: idPublicacionRuta }),
         [idPublicacionRuta],
@@ -119,7 +117,7 @@ export default function PaginaDetallePublicacion() {
 
     const { comentarios, orden, cambiarOrden, recargar: recargarComentarios } = useComentarios(idPublicacionRuta)
 
-    // Una vista por publicacion abierta
+    // Cuenta una vista por publicación abierta
     const idVistaContada = useRef(null)
     useEffect(() => {
         if (idVistaContada.current === idPublicacionRuta) return
@@ -127,7 +125,7 @@ export default function PaginaDetallePublicacion() {
         registrarVistaPublicacion({ idPublicacion: idPublicacionRuta })
     }, [idPublicacionRuta])
 
-    // ---- Estados de la pagina ----
+    // Estados de la página
     if (cargandoPublicacion) {
         return (
             <>
@@ -147,7 +145,7 @@ export default function PaginaDetallePublicacion() {
 
     const esDueno = Boolean(usuario) && publicacion.negocio?.id_usuario === idUsuario
 
-    // ---- Acciones ----
+    // Acciones
     async function comentar(textoComentario) {
         const { error: errorCrearComentario } = await crearComentario({
             idPublicacion: publicacion.id_publicacion,

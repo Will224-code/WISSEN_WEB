@@ -3,15 +3,9 @@ import { eliminarImagen, subirImagen } from '../services/imagenes'
 import { obtenerMensaje } from '../lib/mensajes'
 import { esImagenPermitida } from '../lib/imagenes/validarImagen'
 
-// Maneja la foto de un formulario de edición (perfil o negocio) sin tocar Storage hasta guardar.
-// urlActual: la foto que ya tiene guardada (o null)
-// Devuelve:
-//   mostrada  → lo que debe verse ahora (vista previa de la nueva, nada si se quitó, o la actual)
-//   elegir(archivo) → prepara una foto nueva; devuelve el texto de error (PUB-03) o '' si sirve
-//   quitar() → marca la foto para quitarla
-//   guardar(destino) → sube lo pendiente. Devuelve { url, error }: url es el valor para guardar en la base
-//        (undefined = sin cambios, null = quitar, texto = URL nueva)
-//   limpiarAnterior() → borra de Storage la foto vieja si fue reemplazada o quitada (llamar después de guardar bien)
+// Maneja la foto de un formulario de edición sin tocar Storage hasta guardar.
+// guardar devuelve la url nueva, null si se quitó o undefined si no hubo cambios.
+// limpiarAnterior borra la foto vieja, se llama después de guardar bien.
 export function useFoto(urlActual) {
     const [estado, setEstado] = useState({ archivo: null, vista: null, quitada: false })
     const vistaActual = useRef(null)
@@ -52,7 +46,7 @@ export function useFoto(urlActual) {
         return { url: undefined, error: '' }
     }
 
-    // La foto vieja ya no sirve si se cambió o se quitó. Si no se puede borrar, solo queda un archivo sin usar.
+    // Si no se puede borrar la foto vieja solo queda un archivo sin usar
     async function limpiarAnterior() {
         if (urlActual && (estado.archivo || estado.quitada)) await eliminarImagen({ urlImagen: urlActual })
     }

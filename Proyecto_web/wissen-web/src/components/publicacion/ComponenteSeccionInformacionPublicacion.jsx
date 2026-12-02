@@ -12,8 +12,7 @@ import '../../styles/componentes/estructura/hoja.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/galeria.css'
 
-// Foto instantánea con cinta, contador «1 / 3», flechas y miniaturas (.galeria del boceto).
-// imagenes: [{ url_imagen, orden }] (se ordenan por orden)
+// Galería con contador, flechas y miniaturas. Se ordena por el campo orden.
 function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
     const [posicion, setPosicion] = useState(0)
     const lista = [...imagenes].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
@@ -83,11 +82,8 @@ function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
     )
 }
 
-// Hoja con la galeria, los datos de la publicacion y la tarjeta del vendedor.
-// publicacion: fila de obtenerPublicacion (con su negocio e imagenes)
-// rutaBaseNegocio: ruta a la que se agrega el id del negocio ("/negocio" o "/admin/negocio")
-// mostrarFechaPublicacion: el administrador ve cuando se publico
-// alPulsarContacto: se llama al abrir el WhatsApp del vendedor (para contar el clic)
+// Hoja con la galería, los datos de la publicación y la tarjeta del vendedor.
+// rutaBaseNegocio es /negocio o /admin/negocio. alPulsarContacto sirve para contar el clic en WhatsApp.
 export default function ComponenteSeccionInformacionPublicacion({
     publicacion,
     rutaBaseNegocio,

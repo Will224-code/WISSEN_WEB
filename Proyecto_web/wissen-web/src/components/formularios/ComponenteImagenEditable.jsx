@@ -10,11 +10,8 @@ import '../../styles/componentes/formularios/selector-imagenes.css'
 
 const TIPOS_ACEPTADOS = 'image/jpeg,image/png,image/webp'
 
-// Foto con insignia de cámara que abre el menú de foto (pantallas 17 y 24):
-// Ver foto (ventana 25) · Tomar foto (ventana 26) · Subir foto · Quitar foto.
-// foto: URL actual (o vista previa) · para: 'usuario' | 'negocio' (cambia el dibujo y el título)
-// alElegir(archivo): se elige o se toma una foto nueva · alQuitar(): se quita la foto
-// Esta pieza no sube nada: quien la usa decide cuándo guardar.
+// Foto con insignia de cámara que abre el menú: ver, tomar, subir o quitar foto.
+// No sube nada, quien la usa decide cuándo guardar.
 export default function ComponenteImagenEditable({
     foto,
     para = 'usuario',

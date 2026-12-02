@@ -10,12 +10,7 @@ import '../../styles/componentes/formularios/campo.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/comentario.css'
 
-// Un comentario (.cmt del boceto).
-// comentario: fila de listarComentarios (texto, fecha y autor o null)
-// variante: normal | propio | administrador
-// alEliminar(comentario): «Eliminar» del autor (variante propio)
-// alDarBaja(comentario): «Eliminar» del administrador (variante administrador)
-// calificacion: opcional; si llega, se muestran las estrellas del autor
+// Un comentario. Con variante propio el autor puede eliminarlo, con administrador puede darlo de baja.
 function ComponenteTarjetaComentario({
     comentario,
     variante = 'normal',
@@ -62,14 +57,7 @@ function ComponenteTarjetaComentario({
     )
 }
 
-// Lista de comentarios de una publicacion.
-// comentarios: resultado de useComentarios ({ datos, error, cargando })
-// orden / alCambiarOrden: orden elegido
-// errorAccion: error al eliminar un comentario (se muestra arriba de la lista)
-// mensajeSinComentarios: texto cuando no hay comentarios
-// obtenerVariante(comentario): 'normal' | 'propio' | 'administrador'
-// alEliminar / alDarBaja: acciones de cada comentario segun su variante
-// alReintentar(): vuelve a pedir los comentarios
+// Lista de comentarios de una publicación. obtenerVariante decide si cada uno es normal, propio o administrador.
 export default function ComponenteSeccionComentarios({
     comentarios,
     orden,

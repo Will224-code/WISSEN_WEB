@@ -4,9 +4,8 @@ import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
 import ComponenteEstructuraPagina from './ComponenteEstructuraPagina'
 import { obtenerMensaje } from '../../lib/mensajes'
 
-// Atrapa los errores al dibujar cualquier pantalla y muestra un aviso en lugar de dejar la página en blanco.
+// Atrapa los errores al dibujar y muestra un aviso en vez de dejar la página en blanco.
 // React solo permite hacerlo con una clase.
-// children: la aplicación completa
 export default class ComponenteLimiteError extends Component {
     state = { huboError: false }
 

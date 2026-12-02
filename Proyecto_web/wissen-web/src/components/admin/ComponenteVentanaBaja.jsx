@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
 import ComponenteVentanaConfirmacion from '../ventanas/ComponenteVentanaConfirmacion'
 
-// Lo que se borra junto con cada tipo de baja (ventana 35 del boceto)
+// Qué se borra junto con cada tipo de baja
 const TIPOS = {
     publicación: { det: 'esta', dep: 'Se borrarán también sus imágenes, calificaciones y comentarios.' },
     comentario: { det: 'este', dep: '' },
@@ -18,11 +18,8 @@ function textoCategoria(negociosAfectados) {
     return `${negociosAfectados} ${negociosAfectados === 1 ? 'negocio pasará' : 'negocios pasarán'} a la categoría «Otro».`
 }
 
-// Confirmación de una baja del administrador (ventana 35). Siempre en tono rojo.
-// tipo: publicación | comentario | categoría | negocio | usuario | administrador
-// nombre: qué se da de baja (se muestra en negritas) · negociosAfectados: solo para categoría
-// ejecutar() es async y devuelve { error }. Si falla, el error sale dentro de la ventana;
-// si sale bien, se llama alTerminar() (quien la usa cierra, recarga y muestra el aviso).
+// Confirma una baja del administrador, siempre en rojo.
+// ejecutar es async y devuelve { error }. Si falla el error sale en la ventana, si no se llama alTerminar.
 export default function ComponenteVentanaBaja({ tipo, nombre, negociosAfectados, ejecutar, alTerminar, alCancelar }) {
     const [error, setError] = useState('')
     const { det, dep } = TIPOS[tipo]

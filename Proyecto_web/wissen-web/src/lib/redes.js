@@ -1,5 +1,4 @@
-// Solo el primer enlace de cada red (decisión 9.1), en orden Facebook, Instagram, Twitter.
-// redes: lista de red_social_negocio ({ red, enlace })
+// Primer enlace de cada red (Facebook, Instagram, Twitter), en ese orden.
 export function primeraDeCadaRed(redes = []) {
     return ['facebook', 'instagram', 'twitter']
         .map((red) =>
@@ -8,15 +7,14 @@ export function primeraDeCadaRed(redes = []) {
         .filter(Boolean)
 }
 
-/////// Redes sociales que se pueden editar en un negocio ///////
+// Redes que se pueden editar en un negocio
 export const redesDisponibles = [
     { red: 'facebook', nombre: 'Facebook' },
     { red: 'instagram', nombre: 'Instagram' },
     { red: 'twitter', nombre: 'Twitter' },
 ]
 
-// Los enlaces que ya tiene cada red; si no tiene ninguno, queda un campo vacio para escribir.
-// Devuelve { facebook: [...], instagram: [...], twitter: [...] }
+// Enlaces de cada red. Si no tiene ninguno deja un campo vacío para escribir.
 export function crearEnlacesIniciales(redesGuardadas = []) {
     const enlacesPorRed = {}
     for (const { red } of redesDisponibles) {
@@ -28,7 +26,7 @@ export function crearEnlacesIniciales(redesGuardadas = []) {
     return enlacesPorRed
 }
 
-// Solo los enlaces escritos; cada uno es una fila de red social: [{ red, enlace }]
+// Solo los enlaces escritos, uno por fila de red social
 export function armarRedesSociales(enlacesPorRed) {
     return redesDisponibles.flatMap(({ red }) =>
         enlacesPorRed[red]

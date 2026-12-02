@@ -1,16 +1,12 @@
 import { obtenerMensaje } from './mensajes'
 
-/////// Validacion de los campos de los formularios de perfil ///////
+// Validación de los campos de los formularios de perfil
 
-// Campos que solo aceptan numeros enteros
+// Campos que solo aceptan números enteros
 const idsCamposEnteros = ['edad', 'semestre']
 
-// Revisa los campos en el orden de la lista y devuelve el primer problema, o null si todo esta bien.
-// listaCampos: [{ id, nombre }] en el orden del formulario
-// valores: { [id]: texto escrito }
-// Devuelve { textoError, idCampo }:
-//   FRM-01  el primer campo que falte
-//   FRM-02  edad y semestre deben ser numeros enteros (no 18.5 ni -3)
+// Revisa los campos en orden y devuelve el primer problema, o null si todo está bien.
+// Falta un campo (FRM-01) o edad y semestre no son enteros (FRM-02).
 export function buscarErrorCamposPerfil(listaCampos, valores) {
     const campoFaltante = listaCampos.find((campo) => !String(valores[campo.id]).trim())
     if (campoFaltante) {

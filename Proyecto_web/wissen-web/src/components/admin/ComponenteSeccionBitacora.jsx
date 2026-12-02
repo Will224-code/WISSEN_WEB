@@ -14,12 +14,12 @@ function formatearFechaHora(fecha) {
         : fechaComoDato.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
 }
 
-// «Qué se eliminó»: el tipo de baja y el dato que la identifica
+// Qué se eliminó: el tipo de baja y el dato que la identifica
 function queSeElimino(baja) {
     return [baja.tipo_baja, baja.dato_identificador && `«${baja.dato_identificador}»`].filter(Boolean).join(' ')
 }
 
-// Pantalla 34 · sección «Bitácora de bajas» · solo lectura, con buscador
+// /admin/bitacora · solo lectura, con buscador
 export default function ComponenteSeccionBitacora({ alContar }) {
     const [texto, setTexto] = useState('')
     const { datos: bajas, error, cargando, recargar } = useCarga(listarBitacora)

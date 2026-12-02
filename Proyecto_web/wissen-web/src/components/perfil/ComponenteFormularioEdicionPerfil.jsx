@@ -13,7 +13,7 @@ import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
 import { modificarUsuario } from '../../services/usuarios'
 import '../../styles/paginas/usuario/editar-perfil.css'
 
-// Campos que se revisan, en el orden del formulario (FRM-01 avisa del primero que falte)
+// Campos en el orden del formulario, FRM-01 avisa del primero que falte
 const CAMPOS = [
     { id: 'nombre', nombre: 'Nombre(s)' },
     { id: 'apellidoPaterno', nombre: 'Apellido paterno' },
@@ -23,7 +23,7 @@ const CAMPOS = [
     { id: 'semestre', nombre: 'Semestre' },
 ]
 
-// Formulario para editar los datos y la foto del usuario con sesion.
+// Formulario para editar los datos y la foto del usuario con sesión.
 export default function ComponenteFormularioEdicionPerfil() {
     const navegar = useNavigate()
     const { usuario, refrescar } = useAuth()
@@ -57,7 +57,7 @@ export default function ComponenteFormularioEdicionPerfil() {
         }
 
         setEnviando(true)
-        // Primero la foto (si cambió); si falla, no se guarda nada
+        // Primero la foto (si cambió), si falla no se guarda nada
         const { url, error: errorFoto } = await foto.guardar('perfil')
         if (errorFoto) {
             setEnviando(false)
@@ -65,7 +65,7 @@ export default function ComponenteFormularioEdicionPerfil() {
             return
         }
 
-        // El servicio pide «licenciatura»; en pantalla se llama «Carrera» y se guarda en minúsculas
+        // El servicio pide [licenciatura], en pantalla se llama [Carrera] y se guarda en minúsculas
         const { error: errorGuardar } = await modificarUsuario({
             idUsuario: usuario.id_usuario,
             nombre: datosFormulario.nombre.trim(),

@@ -16,15 +16,15 @@ import { listarCategorias } from '../../services/categorias'
 import { listarPublicaciones } from '../../services/publicaciones'
 import '../../styles/paginas/usuario/catalogo.css'
 
-// Pantallas 2 y 4 · / · todos (visitante y usuario)
+// / · todos
 export default function PaginaCatalogo() {
     const navegar = useNavigate()
     const [filtros, setFiltros] = useState(FILTROS_VACIOS)
 
-    // Categorias para el filtro (si fallan, el filtro queda solo con «Todas»)
+    // Categorías del filtro, si fallan queda solo [Todas]
     const { datos: listaCategorias } = useCarga(listarCategorias)
 
-    // Los filtros vacios no se mandan al servicio
+    // Los filtros vacíos no se mandan al servicio
     const pedirPaginaPublicaciones = useCallback(
         (numeroPagina) =>
             listarPublicaciones({

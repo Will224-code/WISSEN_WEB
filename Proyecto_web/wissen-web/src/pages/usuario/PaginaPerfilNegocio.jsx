@@ -11,8 +11,7 @@ import { listarPublicaciones } from '../../services/publicaciones'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/usuario/perfil-negocio.css'
 
-// Pantalla 28 · /negocio/:id · todos
-// El administrador usa PerfilNegocioAdministrador (pantalla 39).
+// /negocio/:id · todos. El administrador usa PaginaPerfilNegocioAdministrador.
 export default function PaginaPerfilNegocio() {
     const { id: idNegocioRuta } = useParams()
     const navegar = useNavigate()
@@ -27,7 +26,7 @@ export default function PaginaPerfilNegocio() {
     )
     const publicaciones = usePaginacion(pedirPaginaPublicaciones)
 
-    // «Volver»: a la pagina anterior; si se abrio directo, al listado
+    // [Volver] va a la página anterior, o al listado si se abrió directo
     function volver() {
         if (ubicacion.key === 'default') navegar('/negocios')
         else navegar(-1)

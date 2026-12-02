@@ -16,8 +16,7 @@ import { listarCategorias } from '../../services/categorias'
 import { listarPublicaciones } from '../../services/publicaciones'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-// Pantalla 29 · sección «Publicaciones» · listarPublicaciones + darBajaPublicacion
-// La baja se hace desde el detalle (pantalla 38); las filas solo abren el detalle.
+// /admin/publicaciones · la baja se hace desde el detalle, las filas solo lo abren.
 export default function ComponenteSeccionPublicaciones() {
     const navegar = useNavigate()
     const [filtros, setFiltros] = useState(FILTROS_VACIOS)

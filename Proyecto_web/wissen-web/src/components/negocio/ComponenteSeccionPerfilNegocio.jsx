@@ -13,13 +13,12 @@ import ComponenteImagenNegocio from './ComponenteImagenNegocio'
 import '../../styles/paginas/usuario/perfil-negocio.css'
 import '../../styles/componentes/negocio/credencial.css'
 
-// Cabecera del negocio con forma de credencial (.credencial del boceto).
-// negocio: fila de obtenerNegocio (con categoria y red_social_negocio)
+// Cabecera del negocio con forma de credencial.
 function ComponenteTarjetaCredencial({ negocio }) {
     if (!negocio) return null
 
     const enlace = enlaceWhatsApp(negocio.telefono)
-    // Solo el primer enlace de cada red (decisión 9.1)
+    // Solo el primer enlace de cada red
     const redes = primeraDeCadaRed(negocio.red_social_negocio)
 
     return (
@@ -77,13 +76,8 @@ function ComponenteTarjetaCredencial({ negocio }) {
     )
 }
 
-// Credencial del negocio y su lista de publicaciones con «Ver más».
-// negocio: fila de obtenerNegocio
-// publicaciones: resultado de usePaginacion ({ lista, cargando, error, hayMas, cargandoMas, errorMas, verMas, recargar })
-// rutaListado: a donde lleva «Negocios» en la ruta de migas ("/negocios" o "/admin/negocios")
-// alVolver(): boton «Volver»
-// alPulsarPublicacion(publicacion): abre el detalle de la publicacion
-// children: se muestra al final (la zona de baja del administrador)
+// Credencial del negocio y su lista de publicaciones con [Ver más].
+// rutaListado es a donde lleva [Negocios] en las migas. children va al final (la zona de baja del administrador).
 export default function ComponenteSeccionPerfilNegocio({
     negocio,
     publicaciones,

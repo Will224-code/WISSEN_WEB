@@ -2,17 +2,13 @@ import { useCallback, useState } from 'react'
 import { publicacionesPorPagina } from '../services/publicaciones'
 import { useCarga } from './useCarga'
 
-// Lista paginada con boton "Ver mas".
-// pedirPagina(numeroPagina): funcion async que devuelve { datos, error } (como los servicios).
-// IMPORTANTE: pedirPagina debe ser estable (useCallback); cuando cambia (otros filtros) se vuelve a la pagina 1.
-// campoId: campo que identifica cada fila, para no repetir filas entre paginas.
-// Devuelve { lista, cargando, error, hayMas, cargandoMas, errorMas, verMas, recargar }.
+// Lista con botón [Ver más]: pide la página 1 y va sumando las siguientes.
+// Si cambia pedirPagina (otros filtros) vuelve a la página 1, por eso debe ser estable.
 export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoPagina = publicacionesPorPagina } = {}) {
     const cargarPrimeraPagina = useCallback(() => pedirPagina(1), [pedirPagina])
     const { datos: primeraPagina, error, cargando, recargar } = useCarga(cargarPrimeraPagina)
 
-    // Paginas siguientes, ligadas a la primera con la que se pidieron:
-    // si la primera cambia (otros filtros o recarga), lo acumulado se descarta solo.
+    // Las páginas siguientes se descartan si cambia la primera (otros filtros o recarga)
     const [paginasSiguientes, setPaginasSiguientes] = useState({ base: null, lista: [], pagina: 1, hayMas: false })
     const [cargandoMas, setCargandoMas] = useState(false)
     const [errorMas, setErrorMas] = useState('')
@@ -37,7 +33,7 @@ export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoP
             return
         }
 
-        // Sin duplicados, por si algo cambio entre una pagina y otra
+        // Sin repetir filas, por si algo cambió entre una página y otra
         const idsCargados = new Set(lista.map((fila) => fila[campoId]))
         setPaginasSiguientes({
             base: primeraPagina,

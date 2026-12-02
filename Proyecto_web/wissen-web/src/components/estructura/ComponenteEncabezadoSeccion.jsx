@@ -1,7 +1,6 @@
 import '../../styles/componentes/estructura/encabezado-seccion.css'
 
-// Título con marcatextos amarillo (h2.t del boceto), texto de apoyo
-// y una acción opcional a la derecha (por ejemplo un <Boton>).
+// Título con marcatextos amarillo, texto de apoyo y una acción opcional a la derecha.
 export default function ComponenteEncabezadoSeccion({ titulo, apoyo, accion, className = '' }) {
     const clases = ['encabezado-seccion', className].filter(Boolean).join(' ')
 

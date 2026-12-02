@@ -4,8 +4,8 @@ import { useAuth } from '../context/useAuth'
 import PaginaNoEncontrada from '../pages/PaginaNoEncontrada'
 import { nivelAdministrador, nivelUsuario, nivelVendedor, nivelVisitante, rolAdministrador } from '../lib/constantes'
 
-// nivel: 'visitante' (solo sin sesión) | 'usuario' | 'vendedor' (negocio abierto) | 'administrador'
-// Sin sesión -> /entrar · con sesión pero sin permiso -> aviso SIS-04
+// nivel: visitante (solo sin sesión), usuario, vendedor (negocio abierto) o administrador.
+// Sin sesión manda a entrar; con sesión pero sin permiso muestra el aviso SIS-04.
 export default function RutaProtegida({ nivel, children }) {
     const { usuario, rol, cargando, negocioAbierto } = useAuth()
     const ubicacion = useLocation()

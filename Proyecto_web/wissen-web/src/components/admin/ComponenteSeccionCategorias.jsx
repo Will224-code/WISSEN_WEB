@@ -16,7 +16,7 @@ import {
 } from '../../services/categorias'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-// Pantalla 32 · sección «Categorías» · listar, crear, modificar y eliminar. «Otro» (es_especial) es la categoría base.
+// /admin/categorias · listar, crear, modificar y eliminar. [Otro] es la categoría base.
 export default function ComponenteSeccionCategorias({ alAvisar, alContar }) {
     const { datos, error, cargando, recargar } = useCarga(listarCategoriasConConteo)
     const categorias = datos?.categorias ?? []
@@ -32,7 +32,7 @@ export default function ComponenteSeccionCategorias({ alAvisar, alContar }) {
         setVentana(null)
     }
 
-    // Si el servicio devuelve error se queda abierta (con la Alerta); si no, cierra, avisa y recarga
+    // Si el servicio falla la ventana sigue abierta con el error, si no cierra, avisa y recarga
     async function guardar(servicio, codigoAviso) {
         const resultado = await servicio
         if (resultado.error) return resultado

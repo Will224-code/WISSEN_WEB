@@ -1,12 +1,11 @@
-/////// Formato de fechas ///////
+// Formato de fechas
 const formatoFechaLarga = new Intl.DateTimeFormat('es-MX', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
 })
 
-// Da formato a una fecha: "1 de diciembre de 2026".
-// Si no hay fecha o no es valida, devuelve texto vacio.
+// Da formato a una fecha, por ejemplo [1 de diciembre de 2026]. Devuelve texto vacío si no es válida.
 export function formatearFecha(fecha) {
     if (!fecha) return ''
     const fechaComoDato = new Date(fecha)

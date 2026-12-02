@@ -21,13 +21,13 @@ import { darBajaPublicacion, obtenerPublicacion } from '../../services/publicaci
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 
-// Pantalla 38 · /admin/publicacion/:id · solo administrador
-// Barra morada, sin calificar ni comentar, «Eliminar» en cada comentario y zona de baja de la publicación.
+// /admin/publicacion/:id · administrador
+// Sin calificar ni comentar, con [Eliminar] en cada comentario y zona de baja de la publicación.
 export default function PaginaDetallePublicacionAdministrador() {
     const { id: idPublicacionRuta } = useParams()
     const navegar = useNavigate()
 
-    // Bajas pendientes de confirmar y aviso de exito
+    // Bajas pendientes de confirmar y aviso de éxito
     const [bajaPublicacionPendiente, setBajaPublicacionPendiente] = useState(false)
     const [comentarioPorDarDeBaja, setComentarioPorDarDeBaja] = useState(null)
     const [textoAviso, setTextoAviso] = useState('')

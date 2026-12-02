@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/estructura/encabezado-seccion.css'
 
-// Migas de pan: Catálogo › Brownies.
-// pasos: [{ etiqueta, a }] · el último (sin `a`) es la página actual
+// Migas de pan: Catálogo › Brownies. El último paso no lleva enlace.
 export default function ComponenteMenuRuta({ pasos = [], className = '' }) {
     return (
         <nav className={['ruta', className].filter(Boolean).join(' ')} aria-label="Ruta">

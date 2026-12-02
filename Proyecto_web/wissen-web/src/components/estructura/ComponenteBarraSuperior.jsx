@@ -20,8 +20,7 @@ const PESTANAS_NEGOCIO = [
     { id: 'configuracion', etiqueta: 'Configuración' },
 ]
 
-// variante: separador (cuelgan de la barra azul) | administrador (sobre la barra morada)
-// pestanas: [{ id, etiqueta, contador? }] · activa: id · alElegir(id)
+// Pestañas de la barra. variante: separador (cuelgan de la barra azul) o administrador (sobre la morada).
 function ComponenteMenuPestanas({
     variante = 'separador',
     pestanas,
@@ -58,15 +57,8 @@ function ComponenteMenuPestanas({
     )
 }
 
-// Barra superior de toda la aplicación.
-// variante:
-//   catalogo (marca + pestañas + sesión) | detalle (Volver + logo + sesión) | perfil (logo + «Mi perfil» + avatar)
-//   negocio (foto y nombre del negocio + pestañas «Panel inicial» y «Configuración»)
-//   administrador (morada: «Modo administrador», pestañas con contador y «Salir del panel»)
-//   administrador-detalle (morada: Volver + «Modo administrador» + «Salir del panel»)
-// activa: catalogo → 'catalogo' | 'negocios' · negocio → 'panel' | 'configuracion' · administrador → id de la pestaña
-// negocio: fila del negocio abierto (solo variante negocio)
-// pestanas, alElegir: pestañas del panel (solo variante administrador) · alVolver: solo administrador-detalle
+// Barra superior de toda la aplicación. variante: catalogo, detalle, perfil, negocio, administrador o administrador-detalle.
+// activa marca la pestaña elegida. Cada variante usa solo las props que le tocan.
 export default function ComponenteBarraSuperior({
     variante = 'catalogo',
     activa,
@@ -79,7 +71,7 @@ export default function ComponenteBarraSuperior({
     const { usuario, rol } = useAuth()
     const fotoUsuario = usuario?.foto_perfil || undefined
 
-    // ---------- Negocio ----------
+    // Variante negocio
     if (variante === 'negocio') {
         const base = `/mi-negocio/${negocio.id_negocio}`
         return (
@@ -100,7 +92,7 @@ export default function ComponenteBarraSuperior({
         )
     }
 
-    // ---------- Administrador ----------
+    // Variante administrador
     if (variante === 'administrador' || variante === 'administrador-detalle') {
         const salir = (
             <ComponenteBotonGeneral
@@ -151,7 +143,7 @@ export default function ComponenteBarraSuperior({
         )
     }
 
-    // ---------- Catálogo, detalle y perfil ----------
+    // Variantes catalogo, detalle y perfil
     const sesion = usuario ? (
         <div className="barra-superior__sesion">
             {rol === rolAdministrador && variante === 'catalogo' && (

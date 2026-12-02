@@ -1,7 +1,6 @@
 import '../../styles/componentes/formularios/boton.css'
 
-// variante: primario | confirmar | peligro | opciones | secundario | suave |
-//           contorno | contorno-peligro | texto
+// variante: primario, confirmar, peligro, opciones, secundario, suave, contorno, contorno-peligro o texto
 export default function ComponenteBotonGeneral({
     variante = 'primario',
     chico = false,

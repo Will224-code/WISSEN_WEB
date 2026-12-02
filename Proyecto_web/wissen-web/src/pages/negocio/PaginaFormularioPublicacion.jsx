@@ -13,8 +13,8 @@ import { obtenerPublicacion } from '../../services/publicaciones'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/negocio/formulario-publicacion.css'
 
-// Pantallas 10 y 15 · crear (/mi-negocio/:id/publicar) y modificar (/mi-negocio/:id/publicacion/:pid/editar)
-// Al modificar, primero se lee la publicacion y despues se muestra el formulario ya relleno.
+// /mi-negocio/:id/publicar y /mi-negocio/:id/publicacion/:pid/editar · vendedor
+// Al modificar primero lee la publicación y luego muestra el formulario relleno.
 export default function PaginaFormularioPublicacion({ modo = 'crear' }) {
     const editando = modo === 'editar'
     const { pid: idPublicacionRuta } = useParams()
@@ -37,7 +37,7 @@ export default function PaginaFormularioPublicacion({ modo = 'crear' }) {
 
     if (!negocio) return null
 
-    // Solo se puede modificar una publicacion del negocio abierto
+    // Solo se puede modificar una publicación del negocio abierto
     if (publicacionCargada && String(publicacionCargada.id_negocio) !== String(idNegocio)) {
         return <PaginaNoEncontrada codigo="SIS-04" />
     }

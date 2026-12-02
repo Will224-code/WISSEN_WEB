@@ -13,8 +13,7 @@ import { subirImagenesNuevas } from '../../services/imagenes'
 import { crearPublicacion, maximoImagenes, modificarPublicacion, tiposPublicacion } from '../../services/publicaciones'
 import '../../styles/paginas/negocio/formulario-publicacion.css'
 
-// Revisa los campos en el orden del formulario y devuelve el primero con problema
-// ({ campo, codigoMensaje }), o null si todo esta bien (PUB-02: falta algo, PUB-01: demasiadas imagenes).
+// Devuelve el primer campo con problema, o null. PUB-02 si falta algo, PUB-01 si hay demasiadas imágenes.
 function buscarCampoInvalido({ nombre, precio, descripcion, imagenes }) {
     const precioNumero = Number(precio)
     if (!nombre.trim()) return { campo: 'nombre', codigoMensaje: 'PUB-02' }
@@ -26,7 +25,7 @@ function buscarCampoInvalido({ nombre, precio, descripcion, imagenes }) {
     return null
 }
 
-// Convierte las imagenes guardadas de una publicacion en la lista que usa el selector
+// Imágenes guardadas de la publicación, en el formato del selector
 function crearImagenesIniciales(publicacion) {
     const imagenesGuardadas = [...(publicacion?.imagen_publicacion ?? [])].sort(
         (imagenA, imagenB) => imagenA.orden - imagenB.orden,
@@ -34,9 +33,8 @@ function crearImagenesIniciales(publicacion) {
     return imagenesGuardadas.map((imagen) => ({ clave: `g-${imagen.url_imagen}`, url: imagen.url_imagen }))
 }
 
-// Formulario para crear o modificar una publicacion del negocio abierto.
-// negocio: negocio abierto (de ahi sale el telefono de contacto)
-// publicacionInicial: publicacion que se modifica, o null para crear una nueva
+// Formulario para crear o modificar una publicación del negocio abierto.
+// Con publicacionInicial modifica esa publicación, sin ella crea una nueva.
 export default function ComponenteFormularioPublicacion({ negocio, publicacionInicial = null }) {
     const editando = Boolean(publicacionInicial)
     const idNegocio = negocio.id_negocio
@@ -64,7 +62,7 @@ export default function ComponenteFormularioPublicacion({ negocio, publicacionIn
 
         setEnviando(true)
 
-        // Se suben solo las imagenes nuevas, en orden; si una falla se detiene todo
+        // Solo se suben las imágenes nuevas, en orden. Si una falla se detiene todo
         const { datos: listaUrlsImagenes, error: errorSubirImagenes } = await subirImagenesNuevas({
             imagenes,
             destino: 'producto',

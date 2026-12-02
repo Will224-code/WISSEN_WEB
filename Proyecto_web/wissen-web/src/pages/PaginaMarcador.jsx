@@ -4,8 +4,7 @@ import ComponenteBarraSuperior from '../components/estructura/ComponenteBarraSup
 import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstructuraPagina'
 import { useAuth } from '../context/useAuth'
 
-// TEMPORAL: sustituye a las páginas que todavía no existen. Se borra cuando estén todas.
-// conSalir: muestra «Cerrar sesión» (mientras no exista MiPerfil).
+// Temporal: ocupa el lugar de las páginas que aún no existen. Se borra cuando estén todas.
 export default function PaginaMarcador({ titulo, conSalir = false }) {
     const navegar = useNavigate()
     const { usuario, salir } = useAuth()

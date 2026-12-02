@@ -19,12 +19,11 @@ import '../../styles/componentes/negocio/fila-negocio.css'
 import '../../styles/paginas/usuario/mi-perfil.css'
 import '../../styles/componentes/ventanas/ventana.css'
 
-// Pasos del flujo de eliminar un negocio: sin flujo → elegir el negocio → confirmar con su contrasena
+// Pasos al eliminar un negocio: elegir cuál y confirmar con su contraseña
 const pasoElegirNegocio = 'elegir'
 const pasoConfirmarEliminacion = 'confirmar'
 
 // Ventana para elegir una opción de una lista y continuar.
-// opciones: [{ valor, etiqueta }] · alContinuar(valor) · alCancelar()
 function ComponenteVentanaEleccion({
     icono = 'tienda',
     tono = 'azul',
@@ -71,7 +70,7 @@ function ComponenteVentanaEleccion({
     )
 }
 
-// Lista de los negocios del usuario con el menu para anadir uno o eliminar uno.
+// Negocios del usuario con el menú para añadir uno o eliminar uno.
 export default function ComponenteSeccionMisNegocios() {
     const navegar = useNavigate()
     const { datos: misNegocios, error, cargando, recargar } = useCarga(listarMisNegocios)

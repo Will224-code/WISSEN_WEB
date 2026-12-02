@@ -4,9 +4,8 @@ import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
 import ComponenteCampoFormulario from '../formularios/ComponenteCampoFormulario'
 import ComponenteVentanaBase from '../ventanas/ComponenteVentanaBase'
 
-// Ventana con un solo campo de texto: agregar o editar categoría, agregar administrador (ventanas 36, 37 y 40).
-// alEnviar(valor) es async y devuelve { error }: si hay error se muestra dentro de la ventana;
-// si no, quien la usa decide cerrarla (dentro de alEnviar o después).
+// Ventana con un campo de texto: agregar o editar categoría, agregar administrador.
+// alEnviar es async y devuelve { error }. Si hay error sale en la ventana.
 export default function ComponenteVentanaCampo({
     titulo,
     texto,

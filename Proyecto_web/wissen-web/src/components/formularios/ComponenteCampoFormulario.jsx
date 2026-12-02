@@ -7,9 +7,8 @@ const TIPOS_HTML = {
     numero: 'number',
 }
 
-// tipo: texto | contrasena | numero | area | lista
+// tipo: texto, contrasena, numero, area o lista. Con error el campo se marca como inválido.
 // opciones (solo lista): ['Software', ...] o [{ valor, etiqueta }]
-// error: texto del error; si existe el campo se marca como inválido
 export default function ComponenteCampoFormulario({
     etiqueta,
     tipo = 'texto',

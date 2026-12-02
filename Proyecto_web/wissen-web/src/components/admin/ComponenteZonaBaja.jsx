@@ -2,8 +2,7 @@ import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/admin/bloques-admin.css'
 
-// Recuadro rojo punteado «Zona de baja» con el botón de eliminar (.danger del boceto).
-// texto: lo que se borra junto con el elemento · textoBoton: «Eliminar publicación», «Eliminar negocio»…
+// Recuadro rojo punteado con el botón de eliminar. texto dice qué más se borra.
 export default function ComponenteZonaBaja({ texto, textoBoton, alPulsar }) {
     return (
         <section className="zona-baja">

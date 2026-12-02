@@ -15,9 +15,7 @@ import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/paginas/negocio/editar-negocio.css'
 import '../../styles/componentes/negocio/redes.css'
 
-// Grupo de hasta `maximo` enlaces de una red social (pantalla 17).
-// nombre: «Facebook» · enlaces: lista de textos (puede haber campos vacíos)
-// alCambiar(lista): lista nueva · alLlegarAlMaximo(): se intentó agregar el enlace número maximo + 1 (NEG-03)
+// Grupo de hasta 3 enlaces de una red social. alLlegarAlMaximo avisa NEG-03 al querer agregar otro.
 function ComponenteBloqueRed({ nombre, enlaces, alCambiar, alLlegarAlMaximo, maximo = 3 }) {
     function cambiarEnlace(posicion, valor) {
         alCambiar(enlaces.map((enlace, i) => (i === posicion ? valor : enlace)))
@@ -57,10 +55,7 @@ function ComponenteBloqueRed({ nombre, enlaces, alCambiar, alLlegarAlMaximo, max
     )
 }
 
-// Formulario para modificar el negocio abierto. Recibe los datos ya cargados,
-// asi el estado empieza con los valores del negocio.
-// negocio: fila de obtenerNegocio (con sus redes sociales)
-// listaCategorias: filas de listarCategorias
+// Formulario para modificar el negocio abierto, recibe los datos ya cargados.
 export default function ComponenteFormularioEdicionNegocio({ negocio, listaCategorias }) {
     const navegar = useNavigate()
     const { abrirNegocio } = useAuth()
@@ -88,7 +83,7 @@ export default function ComponenteFormularioEdicionNegocio({ negocio, listaCateg
         if (!idCategoria) return marcarError(obtenerMensaje('NEG-01'), 'categoria')
 
         setEnviando(true)
-        // Primero la foto (si cambio); si falla, no se guarda nada
+        // Primero la foto (si cambió), si falla no se guarda nada
         const { url: urlFoto, error: errorFoto } = await foto.guardar('negocio')
         if (errorFoto) {
             setEnviando(false)
@@ -108,7 +103,7 @@ export default function ComponenteFormularioEdicionNegocio({ negocio, listaCateg
         if (errorModificarNegocio) return marcarError(errorModificarNegocio)
 
         await foto.limpiarAnterior()
-        // La barra del negocio usa el negocio abierto: se actualiza con los datos nuevos
+        // La barra usa el negocio abierto, se actualiza con los datos nuevos
         abrirNegocio(negocioModificado)
         navegar(rutaConfiguracion)
     }

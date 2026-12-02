@@ -13,8 +13,7 @@ import { listarCategorias } from '../../services/categorias'
 import { listarNegocios } from '../../services/negocios'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-// Pantalla 30 · sección «Negocios» · listarNegocios
-// La baja se hace desde el perfil del negocio (pantalla 39); las filas solo lo abren.
+// /admin/negocios · la baja se hace desde el perfil del negocio, las filas solo lo abren.
 export default function ComponenteSeccionNegocios({ alContar }) {
     const navegar = useNavigate()
     const [filtros, setFiltros] = useState(FILTROS_VACIOS)
@@ -26,7 +25,7 @@ export default function ComponenteSeccionNegocios({ alContar }) {
     )
     const { datos: negocios, error, cargando, recargar } = useCarga(cargar)
 
-    // El contador de la pestaña solo cuenta la lista completa (sin filtros)
+    // El contador de la pestaña cuenta la lista completa, sin filtros
     useEffect(() => {
         if (negocios && !hayFiltrosActivos(filtros)) alContar(negocios.length)
     }, [negocios, filtros, alContar])

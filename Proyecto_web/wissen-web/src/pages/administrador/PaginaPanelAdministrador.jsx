@@ -15,8 +15,7 @@ import ComponenteSeccionPublicaciones from '../../components/admin/ComponenteSec
 import ComponenteSeccionUsuarios from '../../components/admin/ComponenteSeccionUsuarios'
 import '../../styles/paginas/administrador/panel-administrador.css'
 
-// Secciones del panel (sin «Reportes», recortada). `contador`: solo donde la lista se carga completa
-// (las publicaciones se cargan de 10 en 10, así que no llevan contador).
+// Secciones del panel. El contador solo va donde la lista se carga completa (las publicaciones se cargan de 10 en 10).
 const SECCIONES = [
     { id: 'publicaciones', etiqueta: 'Publicaciones', Componente: ComponenteSeccionPublicaciones, contador: false },
     { id: 'negocios', etiqueta: 'Negocios', Componente: ComponenteSeccionNegocios, contador: true },
@@ -31,7 +30,7 @@ const SECCIONES = [
     { id: 'bitacora', etiqueta: 'Bitácora', Componente: ComponenteSeccionBitacora, contador: true },
 ]
 
-// Pantallas 29–34 · /admin/:seccion · solo administrador (RutaProtegida)
+// /admin/:seccion · administrador
 export default function PaginaPanelAdministrador() {
     const navegar = useNavigate()
     const { seccion } = useParams()

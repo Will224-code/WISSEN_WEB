@@ -19,8 +19,8 @@ import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { obtenerNegocio } from '../../services/negocios'
 import '../../styles/paginas/negocio/configuracion-negocio.css'
 
-// Pantalla 16 · /mi-negocio/:id/configuracion · vendedor con el negocio abierto
-// «Modificar» (pantalla 17) está recortada: el botón no se muestra.
+// /mi-negocio/:id/configuracion · vendedor con el negocio abierto
+// El botón [Modificar] no se muestra por ahora.
 export default function PaginaConfiguracionNegocio() {
     const navegar = useNavigate()
     const { usuario, cerrarNegocio } = useAuth()
@@ -33,14 +33,13 @@ export default function PaginaConfiguracionNegocio() {
     if (!negocio) return null
 
     function salirDelNegocio() {
-        // Primero cambia de página y luego cierra el negocio, para que el guardia
-        // de /mi-negocio no mande a «Ingreso al negocio».
+        // Primero cambia de página y luego cierra el negocio, para que el guardia no mande a entrar al negocio.
         navegar('/perfil')
         cerrarNegocio()
     }
 
     const dueno = [usuario?.nombre, usuario?.apellido_paterno, usuario?.apellido_materno].filter(Boolean).join(' ')
-    // Solo el primer enlace de cada red (decisión 9.1)
+    // Solo el primer enlace de cada red
     const redes = primeraDeCadaRed(datos?.red_social_negocio)
 
     return (

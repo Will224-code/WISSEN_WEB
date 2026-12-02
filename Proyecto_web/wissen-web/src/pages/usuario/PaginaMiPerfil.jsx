@@ -11,8 +11,7 @@ import ComponenteTarjetaBase from '../../components/comunes/ComponenteTarjetaBas
 import { obtenerNombreCompleto } from '../../lib/nombres'
 import '../../styles/paginas/usuario/mi-perfil.css'
 
-// Tarjeta con la foto y los datos del usuario, y los botones «Editar información» y «Cerrar sesión».
-// usuario: fila de la tabla usuario de quien tiene la sesion
+// Tarjeta con la foto y los datos del usuario, con [Editar información] y [Cerrar sesión].
 function ComponenteSeccionDatosPerfil({ usuario }) {
     const navegar = useNavigate()
     const { salir } = useAuth()
@@ -59,11 +58,11 @@ function ComponenteSeccionDatosPerfil({ usuario }) {
     )
 }
 
-// Pantalla 5 · /perfil · usuario con sesión
+// /perfil · usuario con sesión
 export default function PaginaMiPerfil() {
     const { usuario, cerrarNegocio } = useAuth()
 
-    // Estar en «Mi perfil» significa estar fuera de cualquier negocio
+    // Estar en [Mi perfil] significa estar fuera de cualquier negocio
     useEffect(() => {
         cerrarNegocio()
     }, [cerrarNegocio])

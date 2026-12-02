@@ -13,7 +13,7 @@ import { usePaginacion } from '../../hooks/usePaginacion'
 import { listarPublicaciones } from '../../services/publicaciones'
 import '../../styles/paginas/negocio/panel-negocio.css'
 
-// Pantalla 9 · /mi-negocio/:id · vendedor con el negocio abierto
+// /mi-negocio/:id · vendedor con el negocio abierto
 export default function PaginaPanelNegocio() {
     const navegar = useNavigate()
     const { id: idNegocio, negocio } = useNegocioAbierto()

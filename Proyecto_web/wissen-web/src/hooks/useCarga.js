@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-// Carga datos al abrir la página y cada vez que cambia `cargar` o se llama `recargar`.
-// cargar: función async que devuelve { datos, error } (como los servicios).
-// IMPORTANTE: `cargar` debe ser estable (función de módulo o useCallback).
-// Devuelve { datos, error, cargando, recargar }.
+// Pide datos al abrir la página y cada vez que cambia cargar o se llama recargar.
+// cargar debe ser estable (una función fuera del componente o con useCallback).
 export function useCarga(cargar) {
     const [version, setVersion] = useState(0)
     const [resultado, setResultado] = useState({ solicitud: null, datos: null, error: '' })

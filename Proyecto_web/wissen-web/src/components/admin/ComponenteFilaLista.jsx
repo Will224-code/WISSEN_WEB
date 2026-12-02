@@ -3,11 +3,9 @@ import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import ComponenteMenuOpciones from '../comunes/ComponenteMenuOpciones'
 import '../../styles/componentes/admin/fila-lista.css'
 
-// Fila de las listas del administrador (.arow del boceto). Se pone dentro de un <ul>.
-// forma (la imagen del inicio): circulo (foto o ícono) | avatar (persona) | miniatura (imagen rectangular)
-// alPulsar: la fila entera se pulsa (variante --abre) y al pasar el cursor muestra `textoAbre ›`
-// etiquetas: nodos (por ejemplo <Etiqueta>) a la derecha del texto
-// derecha: contenido extra al final (botones, «Protegido»…) · opciones: menú ⋮ [{ etiqueta, alPulsar, peligro, icono }]
+// Fila de las listas del administrador, va dentro de un <ul>.
+// forma: circulo, avatar o miniatura. Con alPulsar toda la fila se pulsa.
+// opciones es el menú ⋮ de la fila: [{ etiqueta, alPulsar, peligro, icono }]
 export default function ComponenteFilaLista({
     forma = 'circulo',
     foto,

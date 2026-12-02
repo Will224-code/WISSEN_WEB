@@ -18,7 +18,7 @@ import '../../styles/paginas/negocio/detalle-publicacion-negocio.css'
 
 const formatoPrecio = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 2 })
 
-// Pantalla 12 · /mi-negocio/:id/publicacion/:pid · vendedor con el negocio abierto
+// /mi-negocio/:id/publicacion/:pid · vendedor con el negocio abierto
 export default function PaginaDetallePublicacionNegocio() {
     const navegar = useNavigate()
     const { pid } = useParams()

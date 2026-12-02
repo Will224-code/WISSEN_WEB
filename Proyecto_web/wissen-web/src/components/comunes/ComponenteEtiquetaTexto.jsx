@@ -1,10 +1,7 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import '../../styles/componentes/comunes/etiqueta.css'
 
-// Dato corto, como el «chip» del boceto.
-// variante: categoria (con ícono de etiqueta) | tipo (Producto / Servicio) | rol (píldora: Maestro, Hijo)
-// menta: fondo menta (la categoría en la credencial del negocio)
-// morado: píldora morada (variante rol, administrador hijo)
+// Dato corto en forma de chip. variante: categoria, tipo (Producto o Servicio) o rol (Maestro, Hijo).
 export default function ComponenteEtiquetaTexto({
     variante = 'tipo',
     menta = false,

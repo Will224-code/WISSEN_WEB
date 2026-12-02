@@ -12,7 +12,7 @@ import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
 import '../../styles/paginas/usuario/registro.css'
 
-// Orden de los campos = orden en que se revisa cuál falta (FRM-01)
+// Campos en el orden en que se revisa cuál falta (FRM-01)
 const CAMPOS = [
     { id: 'nombre', nombre: 'Nombre(s)' },
     { id: 'apellidoPaterno', nombre: 'Apellido paterno' },
@@ -26,7 +26,7 @@ const CAMPOS = [
 
 const VACIO = Object.fromEntries(CAMPOS.map((campo) => [campo.id, '']))
 
-// Pantalla 3 · /registro · solo visitante
+// /registro · solo visitante
 export default function PaginaRegistro() {
     const navegar = useNavigate()
     const ubicacion = useLocation()
@@ -52,7 +52,7 @@ export default function PaginaRegistro() {
         }
 
         setEnviando(true)
-        // El servicio pide «licenciatura»; en pantalla se llama «Carrera»
+        // El servicio pide [licenciatura], en pantalla se llama [Carrera]
         const { error: errorRegistro } = await registrar({
             nombre: datosFormulario.nombre.trim(),
             apellidoPaterno: datosFormulario.apellidoPaterno.trim(),
@@ -66,7 +66,7 @@ export default function PaginaRegistro() {
         setEnviando(false)
 
         if (errorRegistro) {
-            // ACC-02 (matrícula repetida) marca la matrícula; el resto no señala un campo
+            // ACC-02 (matrícula repetida) marca la matrícula, los demás errores no señalan un campo
             marcarError(errorRegistro, errorRegistro === obtenerMensaje('ACC-02') ? 'matricula' : '')
             return
         }

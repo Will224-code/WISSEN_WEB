@@ -6,9 +6,8 @@ import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
 import '../../styles/componentes/ventanas/ventana-camara.css'
 
-// Ventana 26 «Tomar foto»: muestra la cámara, toma una foto cuadrada y la entrega como archivo.
-// alUsar(archivo): se llama con la foto elegida · alCancelar: cierra la ventana
-// Si no se puede usar la cámara (permiso negado o sin cámara) muestra FOT-01.
+// Ventana para tomar una foto cuadrada con la cámara y entregarla como archivo.
+// Si no se puede usar la cámara muestra FOT-01.
 export default function ComponenteVentanaCamara({ alUsar, alCancelar }) {
     const video = useRef(null)
     const flujo = useRef(null)

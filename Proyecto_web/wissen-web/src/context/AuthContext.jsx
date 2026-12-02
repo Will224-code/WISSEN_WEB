@@ -3,15 +3,14 @@ import { AuthContext } from './contexto.js'
 import { entrarUsuario, registrarUsuario, salirUsuario, usuarioActual } from '../services/auth'
 import { rolVisitante } from '../lib/constantes'
 
-// Guarda quién tiene la sesión abierta (la fila de la tabla usuario), su rol,
-// si todavía se está comprobando la sesión y el «negocio abierto» del vendedor.
-// El negocio abierto vive solo en memoria: al recargar la página se pierde (a propósito).
+// Guarda quién tiene la sesión, su rol y el [negocio abierto] del vendedor.
+// El negocio abierto solo vive en memoria, al recargar la página se pierde a propósito.
 export function AuthProvider({ children }) {
     const [usuario, setUsuario] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [negocioAbierto, setNegocioAbierto] = useState(null)
 
-    // Al abrir la app: recuperar la sesión, si existe
+    // Recupera la sesión al abrir la app, si hay una
     useEffect(() => {
         let activo = true
         usuarioActual().then(({ datos }) => {
@@ -24,7 +23,7 @@ export function AuthProvider({ children }) {
         }
     }, [])
 
-    // Vuelve a leer la fila del usuario después de entrar o registrarse
+    // Vuelve a leer al usuario después de entrar o registrarse
     const refrescar = useCallback(async () => {
         const { datos, error } = await usuarioActual()
         setUsuario(datos)
@@ -44,7 +43,7 @@ export function AuthProvider({ children }) {
         async (formulario) => {
             const { error } = await registrarUsuario(formulario)
             if (error) return { datos: null, error }
-            // Después de registrarse se inicia sesión solo
+            // Después de registrarse entra solo
             return entrar({ matricula: formulario.matricula, contrasena: formulario.contrasena })
         },
         [entrar],

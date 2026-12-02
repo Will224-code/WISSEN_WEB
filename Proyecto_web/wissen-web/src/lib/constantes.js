@@ -1,8 +1,6 @@
-/////// Constantes compartidas por las paginas y los componentes ///////
-// Los valores que tambien usan los servicios (por ejemplo publicacionesPorPagina)
-// se exportan desde el servicio correspondiente.
+// Constantes que comparten páginas y componentes. Las de los servicios se exportan desde ellos.
 
-// Roles que guarda la tabla usuario (y rol de quien no ha entrado)
+// Roles de la tabla usuario, y el de quien no ha entrado
 export const rolAdministrador = 'administrador'
 export const rolVisitante = 'visitante'
 
@@ -16,10 +14,10 @@ export const nivelAdministrador = 'administrador'
 export const ordenComentariosRecientes = 'recientes'
 export const ordenComentariosAntiguos = 'antiguos'
 
-// Variantes de un comentario segun quien lo ve
+// Variantes de un comentario según quien lo ve
 export const varianteComentarioNormal = 'normal'
 export const varianteComentarioPropio = 'propio'
 export const varianteComentarioAdministrador = 'administrador'
 
-// Matricula del administrador maestro: no se puede dar de baja (SUG-05)
+// Matrícula del administrador maestro, no se puede dar de baja (SUG-05)
 export const matriculaAdministradorMaestro = '00000001'

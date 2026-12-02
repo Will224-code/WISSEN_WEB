@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/formularios/buscador.css'
 
-// Cuadro de búsqueda con lupa.
-// valor: el texto que ya se está buscando (lo controla la página).
-// alBuscar(texto): se llama cuando el usuario deja de escribir `espera` milisegundos,
-//   para no pedirle datos a Supabase por cada tecla.
+// Cuadro de búsqueda con lupa. alBuscar se llama cuando se deja de escribir,
+// para no consultar a Supabase en cada tecla.
 export default function ComponenteCampoBuscador({
     valor = '',
     alBuscar,
@@ -17,7 +15,7 @@ export default function ComponenteCampoBuscador({
     // Lo que se ve en el cuadro (cambia con cada tecla)
     const [texto, setTexto] = useState(valor)
 
-    // Si la página cambia el valor desde fuera (por ejemplo «Limpiar filtros»), el cuadro lo copia
+    // Si la página cambia el valor desde fuera (por ejemplo [Limpiar filtros]), el cuadro lo copia
     const [valorAnterior, setValorAnterior] = useState(valor)
     if (valor !== valorAnterior) {
         setValorAnterior(valor)

@@ -9,10 +9,7 @@ function obtenerImagenPrincipal(imagenes) {
     return ordenadas[0].url_imagen || null
 }
 
-// Ficha de publicación con cinta (como .pcard del boceto).
-// publicacion: fila de listarPublicaciones / obtenerPublicacion
-// alPulsar(publicacion): opcional; si llega, la tarjeta es un botón
-// nueva: fondo amarillo claro y la marca «Nueva»
+// Ficha de publicación. Con alPulsar es un botón, con nueva lleva fondo amarillo y la marca [Nueva].
 export default function ComponenteTarjetaPublicacion({ publicacion, alPulsar, nueva = false, className = '' }) {
     if (!publicacion) return null
 
@@ -28,7 +25,7 @@ export default function ComponenteTarjetaPublicacion({ publicacion, alPulsar, nu
         .filter(Boolean)
         .join(' ')
 
-    // Solo <span>: un <button> no puede llevar <div> ni <h3> dentro
+    // Solo <span>, un <button> no puede llevar <div> ni <h3> dentro
     const contenido = (
         <>
             {nueva && <span className="tarjeta-publicacion__marca">Nueva</span>}

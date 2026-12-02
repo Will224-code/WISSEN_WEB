@@ -1,5 +1,4 @@
-// Papel cuadriculado con ancho máximo. portada: fondo azul de Inicio de sesión.
-// Los estilos viven en styles/02-estructura.css.
+// Papel cuadriculado con ancho máximo. Con portada lleva el fondo azul del inicio de sesión.
 export default function ComponenteEstructuraPagina({
     portada = false,
     sinContenedor = false,

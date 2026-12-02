@@ -13,8 +13,8 @@ import { listarPublicaciones } from '../../services/publicaciones'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
 import '../../styles/paginas/usuario/perfil-negocio.css'
 
-// Pantalla 39 · /admin/negocio/:id · solo administrador
-// Barra morada, publicaciones que abren su detalle de administrador y zona de baja del negocio.
+// /admin/negocio/:id · administrador
+// Publicaciones que abren su detalle de administrador y zona de baja del negocio.
 export default function PaginaPerfilNegocioAdministrador() {
     const { id: idNegocioRuta } = useParams()
     const navegar = useNavigate()
@@ -32,7 +32,7 @@ export default function PaginaPerfilNegocioAdministrador() {
     )
     const publicaciones = usePaginacion(pedirPaginaPublicaciones)
 
-    // «Volver»: a la pagina anterior; si se abrio directo, al listado
+    // [Volver] va a la página anterior, o al listado si se abrió directo
     function volver() {
         if (ubicacion.key === 'default') navegar('/admin/negocios')
         else navegar(-1)
@@ -59,7 +59,7 @@ export default function PaginaPerfilNegocioAdministrador() {
         return <PaginaNoEncontrada codigo="SIS-03" />
     }
 
-    // Si todavia hay publicaciones por cargar no se sabe cuantas son
+    // Si faltan publicaciones por cargar no se sabe cuántas son
     const cantidadSinCerrar = publicaciones.hayMas || publicaciones.cargando || publicaciones.error
     const textoZonaBaja = cantidadSinCerrar
         ? 'Se borrarán también sus publicaciones.'

@@ -9,11 +9,8 @@ const TIPOS = [
     { valor: 'Servicio', etiqueta: 'Servicios' },
 ]
 
-// Buscador + categoría + tipo + contador + «Limpiar filtros» (.bfbar del boceto).
-// filtros: { texto, idCategoria, tipo } · alCambiar(filtrosNuevos)
-// categorias: lista de listarCategorias ({ id_categoria, nombre })
-// conTipo: muestra Todos / Productos / Servicios (en ListadoNegocios va en false)
-// total: cuántos resultados hay cargados (si no llega, no se muestra el contador)
+// Buscador, categoría, tipo, contador y [Limpiar filtros].
+// Con conTipo en false oculta Todos, Productos y Servicios (el listado de negocios no los usa).
 export default function ComponenteBarraFiltros({
     filtros = FILTROS_VACIOS,
     alCambiar,
