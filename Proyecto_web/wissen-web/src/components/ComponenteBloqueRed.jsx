@@ -1,7 +1,7 @@
 import ComponenteBotonGeneral from './ComponenteBotonGeneral'
 import ComponenteCampoFormulario from './ComponenteCampoFormulario'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/bloque-red.css'
+import '../styles/componentes/negocio/redes.css'
 
 // Grupo de hasta `maximo` enlaces de una red social (pantalla 17).
 // nombre: «Facebook» · enlaces: lista de textos (puede haber campos vacíos)

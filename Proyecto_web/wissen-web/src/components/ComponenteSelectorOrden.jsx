@@ -1,4 +1,4 @@
-import '../styles/piezas/ordenar.css'
+import '../styles/componentes/formularios/campo.css'
 
 // «Ordenar por: Más recientes / Más antiguos».
 // valor: 'recientes' | 'antiguos' · alCambiar(valor)

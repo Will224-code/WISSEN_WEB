@@ -1,5 +1,5 @@
 import ComponenteImagenNegocio from './ComponenteImagenNegocio'
-import '../styles/piezas/tarjeta-negocio.css'
+import '../styles/componentes/negocio/tarjeta-negocio.css'
 
 // Tarjeta de un negocio en el listado (.bcard del boceto): foto o tienda, nombre y categoría.
 // negocio: fila de listarNegocios · alPulsar(negocio)

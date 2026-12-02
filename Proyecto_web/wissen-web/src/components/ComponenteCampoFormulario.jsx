@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import '../styles/piezas/campo.css'
+import '../styles/componentes/formularios/campo.css'
 
 const TIPOS_HTML = {
     texto: 'text',

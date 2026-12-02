@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/buscador.css'
+import '../styles/componentes/formularios/buscador.css'
 
 // Cuadro de búsqueda con lupa.
 // valor: el texto que ya se está buscando (lo controla la página).

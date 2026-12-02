@@ -6,7 +6,7 @@ import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import ComponenteMenuOpciones from './ComponenteMenuOpciones'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
 import ComponenteVentanaCamara from './ComponenteVentanaCamara'
-import '../styles/piezas/foto-editable.css'
+import '../styles/componentes/formularios/selector-imagenes.css'
 
 const TIPOS_ACEPTADOS = 'image/jpeg,image/png,image/webp'
 

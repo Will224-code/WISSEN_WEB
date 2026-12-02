@@ -4,7 +4,7 @@ import ComponenteBotonRed from './ComponenteBotonRed'
 import ComponenteEtiquetaTexto from './ComponenteEtiquetaTexto'
 import ComponenteImagenNegocio from './ComponenteImagenNegocio'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/credencial.css'
+import '../styles/componentes/negocio/credencial.css'
 
 // Cabecera del negocio con forma de credencial (.credencial del boceto).
 // negocio: fila de obtenerNegocio (con categoria y red_social_negocio)

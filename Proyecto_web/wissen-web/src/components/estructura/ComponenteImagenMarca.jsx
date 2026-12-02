@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import '../../styles/piezas/marca.css'
+import '../../styles/componentes/estructura/marca.css'
 
 // Logo de libreta + «Wissen». tinta: versión para fondo de papel.
 export default function ComponenteImagenMarca({ tinta = false, className = '' }) {

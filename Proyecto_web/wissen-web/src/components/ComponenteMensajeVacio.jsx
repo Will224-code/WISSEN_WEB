@@ -1,7 +1,7 @@
 import { obtenerMensaje } from '../lib/mensajes'
 import ComponenteBotonGeneral from './ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/estado-vacio.css'
+import '../styles/componentes/comunes/mensajes.css'
 
 // Estado vacío: ícono, texto y un botón opcional.
 // mensaje: código VAC-xx · texto: texto suelto · accion: { etiqueta, alPulsar }

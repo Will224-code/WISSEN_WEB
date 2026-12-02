@@ -3,7 +3,7 @@ import { obtenerMensaje } from '../lib/mensajes'
 import ComponenteMensajeAlerta from './ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from './ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/formulario-comentario.css'
+import '../styles/componentes/publicacion/formulario-comentario.css'
 
 const MAXIMO = 200
 

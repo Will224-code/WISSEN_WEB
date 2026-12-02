@@ -1,4 +1,4 @@
-import '../../styles/piezas/pestanas.css'
+import '../../styles/componentes/estructura/pestanas.css'
 
 // variante: separador (cuelgan de la barra azul) | administrador (sobre la barra morada)
 // pestanas: [{ id, etiqueta, contador? }] · activa: id · alElegir(id)

@@ -1,6 +1,6 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
 import { formatearPrecio } from '../lib/formatoPrecio'
-import '../styles/piezas/tarjeta-publicacion.css'
+import '../styles/componentes/publicacion/tarjeta-publicacion.css'
 
 // La imagen principal es la de orden menor.
 function obtenerImagenPrincipal(imagenes) {

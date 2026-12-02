@@ -1,5 +1,5 @@
 import { formatearPrecio } from '../lib/formatoPrecio'
-import '../styles/piezas/precio.css'
+import '../styles/componentes/comunes/dato-contacto.css'
 
 // Precio encerrado en un círculo rojo (como en el detalle del boceto).
 // tamano: normal | chico

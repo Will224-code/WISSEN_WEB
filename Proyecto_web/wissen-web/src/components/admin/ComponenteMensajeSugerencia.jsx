@@ -1,6 +1,6 @@
 import { obtenerMensaje } from '../../lib/mensajes'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import '../../styles/piezas/admin/sugerencia.css'
+import '../../styles/componentes/admin/bloques-admin.css'
 
 // Recuadro morado con una idea o consejo para el administrador.
 // mensaje: código SUG-xx

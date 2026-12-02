@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/aviso.css'
+import '../styles/componentes/comunes/mensajes.css'
 
 // Aviso de éxito: aparece abajo y desaparece solo a los ~4 segundos.
 export default function ComponenteMensajeAviso({ mensaje, alCerrar, duracion = 4000 }) {

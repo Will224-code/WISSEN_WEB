@@ -2,7 +2,7 @@ import ComponenteImagenAvatar from './ComponenteImagenAvatar'
 import ComponenteSelectorEstrellas from './ComponenteSelectorEstrellas'
 import { formatearFecha } from '../lib/formatoFecha'
 import { obtenerNombreCorto } from '../lib/nombres'
-import '../styles/piezas/comentario.css'
+import '../styles/componentes/publicacion/comentario.css'
 
 // Un comentario (.cmt del boceto).
 // comentario: fila de listarComentarios (texto, fecha y autor o null)

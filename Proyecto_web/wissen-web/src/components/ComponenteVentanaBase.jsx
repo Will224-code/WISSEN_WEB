@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/ventana.css'
+import '../styles/componentes/ventanas/ventana.css'
 
 // Ventana emergente sobre un velo oscuro. Se cierra con Escape o pulsando el velo.
 // variante: confirmacion (ícono + título + texto + botones). Las demás se agregan después.

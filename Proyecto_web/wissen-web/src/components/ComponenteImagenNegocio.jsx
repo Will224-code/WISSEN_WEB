@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/foto-negocio.css'
+import '../styles/componentes/negocio/foto-negocio.css'
 
 // Foto del negocio (o ícono de tienda si no tiene). tamano: chico (40) | normal (64) | grande (96)
 export default function ComponenteImagenNegocio({ foto, tamano = 'normal', className = '' }) {

@@ -1,4 +1,4 @@
-import '../../styles/piezas/encabezado-seccion.css'
+import '../../styles/componentes/estructura/encabezado-seccion.css'
 
 // Título con marcatextos amarillo (h2.t del boceto), texto de apoyo
 // y una acción opcional a la derecha (por ejemplo un <Boton>).

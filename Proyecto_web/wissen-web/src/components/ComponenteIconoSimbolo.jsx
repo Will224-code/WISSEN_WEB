@@ -29,7 +29,7 @@ import {
     User,
     X,
 } from 'lucide-react'
-import '../styles/piezas/icono.css'
+import '../styles/componentes/comunes/elementos-basicos.css'
 
 // Nombre en el boceto -> ícono de Lucide (ver bases del diseño, sección 7)
 const ICONOS = {

@@ -1,4 +1,4 @@
-import '../../styles/piezas/hoja.css'
+import '../../styles/componentes/estructura/hoja.css'
 
 // Hoja de cuaderno cuadriculada con margen rojo (.hoja del boceto).
 export default function ComponenteEstructuraHoja({ className = '', children }) {

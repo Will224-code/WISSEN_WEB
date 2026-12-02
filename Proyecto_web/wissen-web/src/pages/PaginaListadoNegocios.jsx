@@ -13,7 +13,7 @@ import { FILTROS_VACIOS, hayFiltrosActivos } from '../lib/filtros'
 import { useCarga } from '../lib/useCarga'
 import { listarCategorias } from '../services/categorias'
 import { listarNegocios } from '../services/negocios'
-import '../styles/paginas/listado-negocios.css'
+import '../styles/paginas/catalogo.css'
 
 // Pantalla 27 · /negocios · todos. Orden: el de registro (lo da el servicio).
 export default function PaginaListadoNegocios() {

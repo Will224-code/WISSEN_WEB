@@ -1,7 +1,7 @@
 import ComponenteImagenAvatar from '../ComponenteImagenAvatar'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
 import ComponenteMenuOpciones from '../ComponenteMenuOpciones'
-import '../../styles/piezas/admin/fila-lista.css'
+import '../../styles/componentes/admin/fila-lista.css'
 
 // Fila de las listas del administrador (.arow del boceto). Se pone dentro de un <ul>.
 // forma (la imagen del inicio): circulo (foto o ícono) | avatar (persona) | miniatura (imagen rectangular)

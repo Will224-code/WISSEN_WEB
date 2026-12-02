@@ -1,3 +1,4 @@
+/* ========== dato-contacto ========== */
 /* Pieza: DatoContacto (.info del boceto) · variantes: boton (toda la fila se pulsa), resaltado (ícono amarillo) */
 .dato-contacto {
   display: flex;
@@ -63,4 +64,24 @@
   gap: var(--esp-1);
   color: var(--c-azul);
   font-weight: var(--peso-fuerte);
+}
+
+
+/* ========== precio ========== */
+/* Pieza: Precio · círculo rojo de contorno · tamaños: normal, chico */
+.precio {
+  display: inline-block;
+  padding: 0 var(--esp-3);
+  border: 3px solid var(--c-rojo);
+  border-radius: 50%;
+  color: var(--c-rojo);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+  white-space: nowrap;
+}
+
+.precio--chico {
+  font-size: var(--tam-subtitulo);
 }

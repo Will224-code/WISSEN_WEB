@@ -1,5 +1,5 @@
 import { User } from 'lucide-react'
-import '../styles/piezas/avatar.css'
+import '../styles/componentes/comunes/avatar.css'
 
 // tamano: chico (32) | normal (40) | grande (112)
 // Si recibe alPulsar es un botón; si no, una figura sin acción.

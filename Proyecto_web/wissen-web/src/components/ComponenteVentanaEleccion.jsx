@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ComponenteBotonGeneral from './ComponenteBotonGeneral'
 import ComponenteSelectorOpcion from './ComponenteSelectorOpcion'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
-import '../styles/piezas/ventana-eleccion.css'
+import '../styles/componentes/ventanas/ventana.css'
 
 // Ventana para elegir una opción de una lista y continuar.
 // opciones: [{ valor, etiqueta }] · alContinuar(valor) · alCancelar()

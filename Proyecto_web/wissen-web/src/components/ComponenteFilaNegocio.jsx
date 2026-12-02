@@ -1,6 +1,6 @@
 import ComponenteImagenNegocio from './ComponenteImagenNegocio'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/fila-negocio.css'
+import '../styles/componentes/negocio/fila-negocio.css'
 
 // Una fila de la lista «Mis negocios». Si recibe alPulsar es un botón.
 export default function ComponenteFilaNegocio({ negocio, alPulsar }) {

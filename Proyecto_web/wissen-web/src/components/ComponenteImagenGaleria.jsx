@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/galeria.css'
+import '../styles/componentes/publicacion/galeria.css'
 
 // Foto instantánea con cinta, contador «1 / 3», flechas y miniaturas (.galeria del boceto).
 // imagenes: [{ url_imagen, orden }] (se ordenan por orden)

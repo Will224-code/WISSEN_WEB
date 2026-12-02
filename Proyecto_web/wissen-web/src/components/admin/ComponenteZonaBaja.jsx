@@ -1,6 +1,6 @@
 import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import '../../styles/piezas/admin/zona-baja.css'
+import '../../styles/componentes/admin/bloques-admin.css'
 
 // Recuadro rojo punteado «Zona de baja» con el botón de eliminar (.danger del boceto).
 // texto: lo que se borra junto con el elemento · textoBoton: «Eliminar publicación», «Eliminar negocio»…

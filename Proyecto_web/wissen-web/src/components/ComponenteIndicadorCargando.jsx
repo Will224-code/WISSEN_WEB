@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/piezas/cargando.css'
+import '../styles/componentes/comunes/cargando.css'
 
 // Cubre el contenido de su contenedor (que debe tener position: relative).
 // pantalla: cubre toda la ventana del navegador.

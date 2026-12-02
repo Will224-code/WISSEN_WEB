@@ -7,7 +7,7 @@ import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
 import ComponenteImagenMarca from './ComponenteImagenMarca.jsx'
 import ComponenteMenuPestanas from './ComponenteMenuPestanas.jsx'
 import { rolAdministrador } from '../../lib/constantes'
-import '../../styles/piezas/barra-superior.css'
+import '../../styles/componentes/estructura/barra-superior.css'
 
 const PESTANAS_CATALOGO = [
     { id: 'catalogo', etiqueta: 'Catálogo' },

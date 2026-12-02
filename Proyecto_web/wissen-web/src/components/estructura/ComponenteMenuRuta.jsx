@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import '../../styles/piezas/ruta.css'
+import '../../styles/componentes/estructura/encabezado-seccion.css'
 
 // Migas de pan: Catálogo › Brownies.
 // pasos: [{ etiqueta, a }] · el último (sin `a`) es la página actual
