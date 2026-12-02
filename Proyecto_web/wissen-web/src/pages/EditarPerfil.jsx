@@ -11,6 +11,7 @@ import { buscarLicenciatura, LICENCIATURAS } from '../lib/licenciaturas'
 import { obtenerMensaje } from '../lib/mensajes'
 import { useFoto } from '../lib/useFoto'
 import { modificarUsuario } from '../services/usuarios'
+import { useErroresFormulario } from '../lib/useErroresFormulario'
 import '../styles/paginas/editar-perfil.css'
 
 // Campos que se revisan, en el orden del formulario (FRM-01 avisa del primero que falte)
@@ -37,28 +38,23 @@ export default function EditarPerfil() {
         carrera: buscarLicenciatura(usuario.licenciatura),
         semestre: String(usuario.semestre ?? ''),
     })
-    const [error, setError] = useState('')
-    const [campoConError, setCampoConError] = useState('')
+    const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
     const cambiar = (id) => (evento) => setDatos((previo) => ({ ...previo, [id]: evento.target.value }))
-    const invalido = (id) => (campoConError === id ? 'true' : undefined)
 
     function elegirFoto(archivo) {
-        setError(foto.elegir(archivo))
-        setCampoConError('')
+        marcarError(foto.elegir(archivo), '')
     }
 
     async function alEnviar(evento) {
         evento.preventDefault()
-        setError('')
-        setCampoConError('')
+        limpiarErrores()
 
         // FRM-01: el primer campo que falte
         const faltante = CAMPOS.find((c) => !String(datos[c.id]).trim())
         if (faltante) {
-            setError(obtenerMensaje('FRM-01', { campo: faltante.nombre }))
-            setCampoConError(faltante.id)
+            marcarError(obtenerMensaje('FRM-01', { campo: faltante.nombre }), faltante.id)
             return
         }
 
@@ -67,8 +63,7 @@ export default function EditarPerfil() {
             (c) => (c.id === 'edad' || c.id === 'semestre') && !/^\d+$/.test(String(datos[c.id]).trim()),
         )
         if (noEntero) {
-            setError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }))
-            setCampoConError(noEntero.id)
+            marcarError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }), noEntero.id)
             return
         }
 
@@ -77,7 +72,7 @@ export default function EditarPerfil() {
         const { url, error: errorFoto } = await foto.guardar('perfil')
         if (errorFoto) {
             setEnviando(false)
-            setError(errorFoto)
+            marcarError(errorFoto)
             return
         }
 
@@ -95,7 +90,7 @@ export default function EditarPerfil() {
 
         if (errorGuardar) {
             setEnviando(false)
-            setError(errorGuardar)
+            marcarError(errorGuardar)
             return
         }
 
@@ -122,20 +117,20 @@ export default function EditarPerfil() {
                     etiqueta="Nombre(s)"
                     value={datos.nombre}
                     onChange={cambiar('nombre')}
-                    aria-invalid={invalido('nombre')}
+                    aria-invalid={obtenerAriaInvalido('nombre')}
                 />
                 <div className="fila-campos">
                     <Campo
                         etiqueta="Apellido paterno"
                         value={datos.apellidoPaterno}
                         onChange={cambiar('apellidoPaterno')}
-                        aria-invalid={invalido('apellidoPaterno')}
+                        aria-invalid={obtenerAriaInvalido('apellidoPaterno')}
                     />
                     <Campo
                         etiqueta="Apellido materno"
                         value={datos.apellidoMaterno}
                         onChange={cambiar('apellidoMaterno')}
-                        aria-invalid={invalido('apellidoMaterno')}
+                        aria-invalid={obtenerAriaInvalido('apellidoMaterno')}
                     />
                 </div>
                 <div className="fila-campos">
@@ -153,7 +148,7 @@ export default function EditarPerfil() {
                         step="1"
                         value={datos.edad}
                         onChange={cambiar('edad')}
-                        aria-invalid={invalido('edad')}
+                        aria-invalid={obtenerAriaInvalido('edad')}
                     />
                 </div>
                 <div className="fila-campos">
@@ -165,7 +160,7 @@ export default function EditarPerfil() {
                         opciones={LICENCIATURAS}
                         value={datos.carrera}
                         onChange={cambiar('carrera')}
-                        aria-invalid={invalido('carrera')}
+                        aria-invalid={obtenerAriaInvalido('carrera')}
                     />
                     <Campo
                         etiqueta="Semestre"
@@ -174,10 +169,10 @@ export default function EditarPerfil() {
                         step="1"
                         value={datos.semestre}
                         onChange={cambiar('semestre')}
-                        aria-invalid={invalido('semestre')}
+                        aria-invalid={obtenerAriaInvalido('semestre')}
                     />
                 </div>
-                <Alerta mensaje={error} />
+                <Alerta mensaje={mensajeError} />
 
                 <div className="editar-perfil__acciones">
                     <Boton type="submit" variante="confirmar" disabled={enviando}>

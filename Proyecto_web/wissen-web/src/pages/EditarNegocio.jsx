@@ -16,6 +16,7 @@ import { useFoto } from '../lib/useFoto'
 import { useNegocioAbierto } from '../lib/useNegocioAbierto'
 import { listarCategorias } from '../services/categorias'
 import { modificarNegocio, obtenerNegocio } from '../services/negocios'
+import { useErroresFormulario } from '../lib/useErroresFormulario'
 import '../styles/paginas/editar-negocio.css'
 
 const REDES = [
@@ -46,35 +47,27 @@ function FormularioNegocio({ negocio, categorias }) {
     const [idCategoria, setIdCategoria] = useState(String(negocio.id_categoria ?? ''))
     const [descripcion, setDescripcion] = useState(negocio.descripcion ?? '')
     const [redes, setRedes] = useState(() => enlacesIniciales(negocio.red_social_negocio))
-    const [error, setError] = useState('')
-    const [campoConError, setCampoConError] = useState('')
+    const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
-    const marca = (campo) => (campoConError === campo ? 'true' : undefined)
-
-    function fallar(texto, campo = '') {
-        setError(texto)
-        setCampoConError(campo)
-    }
-
     function elegirFoto(archivo) {
-        fallar(foto.elegir(archivo))
+        marcarError(foto.elegir(archivo))
     }
 
     async function alEnviar(evento) {
         evento.preventDefault()
-        fallar('')
+        limpiarErrores()
 
-        if (!nombre.trim()) return fallar(obtenerMensaje('FRM-01', { campo: 'Nombre del negocio' }), 'nombre')
-        if (!telefono.trim()) return fallar(obtenerMensaje('FRM-01', { campo: 'Teléfono' }), 'telefono')
-        if (!idCategoria) return fallar(obtenerMensaje('NEG-01'), 'categoria')
+        if (!nombre.trim()) return marcarError(obtenerMensaje('FRM-01', { campo: 'Nombre del negocio' }), 'nombre')
+        if (!telefono.trim()) return marcarError(obtenerMensaje('FRM-01', { campo: 'Teléfono' }), 'telefono')
+        if (!idCategoria) return marcarError(obtenerMensaje('NEG-01'), 'categoria')
 
         setEnviando(true)
         // Primero la foto (si cambió); si falla, no se guarda nada
         const { url, error: errorFoto } = await foto.guardar('negocio')
         if (errorFoto) {
             setEnviando(false)
-            return fallar(errorFoto)
+            return marcarError(errorFoto)
         }
 
         // Solo los enlaces escritos; cada uno es una fila de red social
@@ -92,7 +85,7 @@ function FormularioNegocio({ negocio, categorias }) {
             redesSociales,
         })
         setEnviando(false)
-        if (errorGuardar) return fallar(errorGuardar)
+        if (errorGuardar) return marcarError(errorGuardar)
 
         await foto.limpiarAnterior()
         // La barra del negocio usa el negocio abierto: se actualiza con los datos nuevos
@@ -121,7 +114,7 @@ function FormularioNegocio({ negocio, categorias }) {
                         etiqueta="Nombre del negocio"
                         value={nombre}
                         onChange={(e) => setNombre(e.target.value)}
-                        aria-invalid={marca('nombre')}
+                        aria-invalid={obtenerAriaInvalido('nombre')}
                     />
                     <Campo
                         etiqueta="Teléfono"
@@ -129,7 +122,7 @@ function FormularioNegocio({ negocio, categorias }) {
                         autoComplete="tel"
                         value={telefono}
                         onChange={(e) => setTelefono(e.target.value)}
-                        aria-invalid={marca('telefono')}
+                        aria-invalid={obtenerAriaInvalido('telefono')}
                     />
                     <Campo
                         etiqueta="Categoría"
@@ -137,7 +130,7 @@ function FormularioNegocio({ negocio, categorias }) {
                         opciones={opciones}
                         value={idCategoria}
                         onChange={(e) => setIdCategoria(e.target.value)}
-                        aria-invalid={marca('categoria')}
+                        aria-invalid={obtenerAriaInvalido('categoria')}
                     />
                     <Campo
                         etiqueta="Descripción"
@@ -157,12 +150,12 @@ function FormularioNegocio({ negocio, categorias }) {
                             nombre={nombreRed}
                             enlaces={redes[red]}
                             alCambiar={(enlaces) => setRedes((previo) => ({ ...previo, [red]: enlaces }))}
-                            alLlegarAlMaximo={() => fallar(obtenerMensaje('NEG-03'))}
+                            alLlegarAlMaximo={() => marcarError(obtenerMensaje('NEG-03'))}
                         />
                     ))}
                 </div>
             </div>
-            <Alerta mensaje={error} />
+            <Alerta mensaje={mensajeError} />
 
             <div className="editar-negocio__acciones">
                 <Boton type="submit" variante="confirmar" disabled={enviando}>

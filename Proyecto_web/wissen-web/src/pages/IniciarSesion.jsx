@@ -7,6 +7,7 @@ import Marca from '../components/estructura/Marca'
 import Pagina from '../components/estructura/Pagina'
 import { useAuth } from '../context/useAuth'
 import { obtenerMensaje } from '../lib/mensajes'
+import { useErroresFormulario } from '../lib/useErroresFormulario'
 import '../styles/paginas/iniciar-sesion.css'
 
 // Pantalla 1 · /entrar · solo visitante
@@ -17,24 +18,20 @@ export default function IniciarSesion() {
 
     const [matricula, setMatricula] = useState('')
     const [contrasena, setContrasena] = useState('')
-    const [error, setError] = useState('')
-    const [campoConError, setCampoConError] = useState('')
+    const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
     async function alEnviar(evento) {
         evento.preventDefault()
-        setError('')
-        setCampoConError('')
+        limpiarErrores()
 
         // FRM-01: el primer campo vacío
         if (!matricula.trim()) {
-            setError(obtenerMensaje('FRM-01', { campo: 'Matrícula' }))
-            setCampoConError('matricula')
+            marcarError(obtenerMensaje('FRM-01', { campo: 'Matrícula' }), 'matricula')
             return
         }
         if (!contrasena) {
-            setError(obtenerMensaje('FRM-01', { campo: 'Contraseña' }))
-            setCampoConError('contrasena')
+            marcarError(obtenerMensaje('FRM-01', { campo: 'Contraseña' }), 'contrasena')
             return
         }
 
@@ -43,8 +40,7 @@ export default function IniciarSesion() {
         setEnviando(false)
 
         if (errorEntrar) {
-            setError(errorEntrar)
-            setCampoConError('contrasena')
+            marcarError(errorEntrar, 'contrasena')
             return
         }
         navegar(ubicacion.state?.desde ?? '/', { replace: true })
@@ -80,7 +76,7 @@ export default function IniciarSesion() {
                         autoComplete="username"
                         value={matricula}
                         onChange={(e) => setMatricula(e.target.value)}
-                        aria-invalid={campoConError === 'matricula' ? 'true' : undefined}
+                        aria-invalid={obtenerAriaInvalido('matricula')}
                     />
                     <Campo
                         etiqueta="Contraseña"
@@ -89,9 +85,9 @@ export default function IniciarSesion() {
                         autoComplete="current-password"
                         value={contrasena}
                         onChange={(e) => setContrasena(e.target.value)}
-                        aria-invalid={campoConError === 'contrasena' ? 'true' : undefined}
+                        aria-invalid={obtenerAriaInvalido('contrasena')}
                     />
-                    <Alerta mensaje={error} />
+                    <Alerta mensaje={mensajeError} />
 
                     <div className="libreta__acciones">
                         <Boton type="submit" disabled={enviando}>

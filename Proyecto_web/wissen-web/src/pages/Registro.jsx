@@ -8,6 +8,7 @@ import Tarjeta from '../components/Tarjeta'
 import { useAuth } from '../context/useAuth'
 import { LICENCIATURAS } from '../lib/licenciaturas'
 import { obtenerMensaje } from '../lib/mensajes'
+import { useErroresFormulario } from '../lib/useErroresFormulario'
 import '../styles/paginas/registro.css'
 
 // Orden de los campos = orden en que se revisa cuál falta (FRM-01)
@@ -31,26 +32,22 @@ export default function Registro() {
     const { registrar } = useAuth()
 
     const [datos, setDatos] = useState(VACIO)
-    const [error, setError] = useState('')
-    const [campoConError, setCampoConError] = useState('')
+    const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
     const cambiar = (id) => (evento) => setDatos((previo) => ({ ...previo, [id]: evento.target.value }))
     // La matrícula solo lleva números: se quita cualquier otro carácter al escribir o pegar
     const cambiarMatricula = (evento) =>
         setDatos((previo) => ({ ...previo, matricula: evento.target.value.replace(/\D/g, '') }))
-    const invalido = (id) => (campoConError === id ? 'true' : undefined)
 
     async function alEnviar(evento) {
         evento.preventDefault()
-        setError('')
-        setCampoConError('')
+        limpiarErrores()
 
         // FRM-01: el primer campo que falte
         const faltante = CAMPOS.find((c) => !String(datos[c.id]).trim())
         if (faltante) {
-            setError(obtenerMensaje('FRM-01', { campo: faltante.nombre }))
-            setCampoConError(faltante.id)
+            marcarError(obtenerMensaje('FRM-01', { campo: faltante.nombre }), faltante.id)
             return
         }
 
@@ -59,8 +56,7 @@ export default function Registro() {
             (c) => (c.id === 'edad' || c.id === 'semestre') && !/^\d+$/.test(String(datos[c.id]).trim()),
         )
         if (noEntero) {
-            setError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }))
-            setCampoConError(noEntero.id)
+            marcarError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }), noEntero.id)
             return
         }
 
@@ -79,9 +75,8 @@ export default function Registro() {
         setEnviando(false)
 
         if (errorRegistro) {
-            setError(errorRegistro)
             // ACC-02 (matrícula repetida) marca la matrícula; el resto no señala un campo
-            if (errorRegistro === obtenerMensaje('ACC-02')) setCampoConError('matricula')
+            marcarError(errorRegistro, errorRegistro === obtenerMensaje('ACC-02') ? 'matricula' : '')
             return
         }
         navegar('/', { replace: true })
@@ -98,7 +93,7 @@ export default function Registro() {
                     autoComplete="given-name"
                     value={datos.nombre}
                     onChange={cambiar('nombre')}
-                    aria-invalid={invalido('nombre')}
+                    aria-invalid={obtenerAriaInvalido('nombre')}
                 />
                 <div className="fila-campos">
                     <Campo
@@ -106,14 +101,14 @@ export default function Registro() {
                         placeholder="Apellido paterno"
                         value={datos.apellidoPaterno}
                         onChange={cambiar('apellidoPaterno')}
-                        aria-invalid={invalido('apellidoPaterno')}
+                        aria-invalid={obtenerAriaInvalido('apellidoPaterno')}
                     />
                     <Campo
                         etiqueta="Apellido materno"
                         placeholder="Apellido materno"
                         value={datos.apellidoMaterno}
                         onChange={cambiar('apellidoMaterno')}
-                        aria-invalid={invalido('apellidoMaterno')}
+                        aria-invalid={obtenerAriaInvalido('apellidoMaterno')}
                     />
                 </div>
                 <div className="fila-campos">
@@ -125,7 +120,7 @@ export default function Registro() {
                         inputMode="numeric"
                         value={datos.matricula}
                         onChange={cambiarMatricula}
-                        aria-invalid={invalido('matricula')}
+                        aria-invalid={obtenerAriaInvalido('matricula')}
                     />
                     <Campo
                         etiqueta="Edad"
@@ -135,7 +130,7 @@ export default function Registro() {
                         step="1"
                         value={datos.edad}
                         onChange={cambiar('edad')}
-                        aria-invalid={invalido('edad')}
+                        aria-invalid={obtenerAriaInvalido('edad')}
                     />
                 </div>
                 <div className="fila-campos">
@@ -147,7 +142,7 @@ export default function Registro() {
                         opciones={LICENCIATURAS}
                         value={datos.carrera}
                         onChange={cambiar('carrera')}
-                        aria-invalid={invalido('carrera')}
+                        aria-invalid={obtenerAriaInvalido('carrera')}
                     />
                     <Campo
                         etiqueta="Semestre"
@@ -157,7 +152,7 @@ export default function Registro() {
                         step="1"
                         value={datos.semestre}
                         onChange={cambiar('semestre')}
-                        aria-invalid={invalido('semestre')}
+                        aria-invalid={obtenerAriaInvalido('semestre')}
                     />
                 </div>
                 <Campo
@@ -167,9 +162,9 @@ export default function Registro() {
                     autoComplete="new-password"
                     value={datos.contrasena}
                     onChange={cambiar('contrasena')}
-                    aria-invalid={invalido('contrasena')}
+                    aria-invalid={obtenerAriaInvalido('contrasena')}
                 />
-                <Alerta mensaje={error} />
+                <Alerta mensaje={mensajeError} />
 
                 <div className="registro__acciones">
                     <Boton type="submit" disabled={enviando}>

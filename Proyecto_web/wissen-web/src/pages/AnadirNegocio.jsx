@@ -10,6 +10,7 @@ import { obtenerMensaje } from '../lib/mensajes'
 import { useCarga } from '../lib/useCarga'
 import { listarCategorias } from '../services/categorias'
 import { crearNegocio } from '../services/negocios'
+import { useErroresFormulario } from '../lib/useErroresFormulario'
 import '../styles/paginas/anadir-negocio.css'
 
 // Pantalla 6 · /negocio/nuevo · usuario con sesión
@@ -21,25 +22,18 @@ export default function AnadirNegocio() {
     const [telefono, setTelefono] = useState('')
     const [idCategoria, setIdCategoria] = useState('')
     const [contrasena, setContrasena] = useState('')
-    const [error, setError] = useState('')
-    const [campoConError, setCampoConError] = useState('')
+    const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
-
-    function fallar(texto, campo) {
-        setError(texto)
-        setCampoConError(campo)
-    }
 
     async function alEnviar(evento) {
         evento.preventDefault()
-        setError('')
-        setCampoConError('')
+        limpiarErrores()
 
         // FRM-01: el primer campo obligatorio vacío, en el orden del formulario
-        if (!nombre.trim()) return fallar(obtenerMensaje('FRM-01', { campo: 'Nombre del negocio' }), 'nombre')
-        if (!telefono.trim()) return fallar(obtenerMensaje('FRM-01', { campo: 'Teléfono' }), 'telefono')
-        if (!contrasena) return fallar(obtenerMensaje('FRM-01', { campo: 'Contraseña' }), 'contrasena')
-        if (!idCategoria) return fallar(obtenerMensaje('NEG-01'), 'categoria')
+        if (!nombre.trim()) return marcarError(obtenerMensaje('FRM-01', { campo: 'Nombre del negocio' }), 'nombre')
+        if (!telefono.trim()) return marcarError(obtenerMensaje('FRM-01', { campo: 'Teléfono' }), 'telefono')
+        if (!contrasena) return marcarError(obtenerMensaje('FRM-01', { campo: 'Contraseña' }), 'contrasena')
+        if (!idCategoria) return marcarError(obtenerMensaje('NEG-01'), 'categoria')
 
         setEnviando(true)
         const { error: errorCrear } = await crearNegocio({
@@ -52,12 +46,11 @@ export default function AnadirNegocio() {
         })
         setEnviando(false)
 
-        if (errorCrear) return fallar(errorCrear, '')
+        if (errorCrear) return marcarError(errorCrear, '')
         navegar('/perfil')
     }
 
     const opciones = (categorias ?? []).map((c) => ({ valor: String(c.id_categoria), etiqueta: c.nombre }))
-    const marca = (campo) => (campoConError === campo ? 'true' : undefined)
 
     return (
         <>
@@ -71,7 +64,7 @@ export default function AnadirNegocio() {
                             placeholder="Nombre de tu negocio"
                             value={nombre}
                             onChange={(e) => setNombre(e.target.value)}
-                            aria-invalid={marca('nombre')}
+                            aria-invalid={obtenerAriaInvalido('nombre')}
                         />
                         <Campo
                             etiqueta="Teléfono"
@@ -80,7 +73,7 @@ export default function AnadirNegocio() {
                             autoComplete="tel"
                             value={telefono}
                             onChange={(e) => setTelefono(e.target.value)}
-                            aria-invalid={marca('telefono')}
+                            aria-invalid={obtenerAriaInvalido('telefono')}
                         />
                         <Campo
                             etiqueta="Contraseña"
@@ -89,7 +82,7 @@ export default function AnadirNegocio() {
                             autoComplete="new-password"
                             value={contrasena}
                             onChange={(e) => setContrasena(e.target.value)}
-                            aria-invalid={marca('contrasena')}
+                            aria-invalid={obtenerAriaInvalido('contrasena')}
                         />
                         <Campo
                             etiqueta="Categoría"
@@ -99,9 +92,9 @@ export default function AnadirNegocio() {
                             value={idCategoria}
                             onChange={(e) => setIdCategoria(e.target.value)}
                             disabled={Boolean(errorCategorias)}
-                            aria-invalid={marca('categoria')}
+                            aria-invalid={obtenerAriaInvalido('categoria')}
                         />
-                        <Alerta mensaje={errorCategorias || error} />
+                        <Alerta mensaje={errorCategorias || mensajeError} />
 
                         <div className="anadir-negocio__acciones">
                             <Boton type="submit" disabled={enviando || cargando || Boolean(errorCategorias)}>
