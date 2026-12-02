@@ -58,8 +58,11 @@ Las media queries no aceptan variables, así que estos dos números se escriben 
 
 | Regla | Ejemplo |
 |---|---|
-| Español, minúsculas, palabras separadas con guion; sin acentos ni ñ | `tarjeta-publicacion`, `pestanas`, `boton` |
-| El nombre de la pieza es el del archivo y el del componente | `tarjeta-publicacion.css` ↔ `TarjetaPublicacion.jsx` |
+| Piezas CSS: español, minúsculas, palabras separadas con guion; sin acentos ni ñ | `tarjeta-publicacion`, `pestanas`, `boton` |
+| El archivo CSS lleva el nombre de la pieza y va en la carpeta de su tema | `styles/componentes/publicacion/tarjeta-publicacion.css` |
+| Componentes: `PascalCase` con el prefijo `Componente`, en `components/<tema>/`. El nombre puede decir además el tipo de pieza | `ComponenteTarjetaPublicacion.jsx`, `ComponenteBotonGeneral.jsx` (usa `boton.css`) |
+| Páginas: `PascalCase` con el prefijo `Pagina` | `PaginaCatalogo.jsx` |
+| Hooks: `camelCase` con el prefijo `use`, en `hooks/` | `useCarga.js`, `usePaginacion.js` |
 | Parte interna de la pieza: `pieza__parte` | `tarjeta-publicacion__precio`, `ventana__acciones` |
 | Variante: `pieza--variante` (se agrega a la clase base, no la reemplaza) | `boton boton--peligro`, `tarjeta-publicacion--nueva` |
 | Estado: atributos o pseudoclases antes que clases | `:hover`, `:focus-visible`, `:disabled`, `[aria-invalid="true"]`, `[aria-selected="true"]` |
