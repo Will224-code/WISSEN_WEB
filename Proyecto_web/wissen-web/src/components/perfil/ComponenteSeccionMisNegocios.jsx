@@ -1,0 +1,151 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
+import ComponenteCampoFormulario from '../ComponenteCampoFormulario'
+import ComponenteFilaNegocio from '../ComponenteFilaNegocio'
+import ComponenteIndicadorCargando from '../ComponenteIndicadorCargando'
+import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
+import ComponenteMensajeAviso from '../ComponenteMensajeAviso'
+import ComponenteMensajeVacio from '../ComponenteMensajeVacio'
+import ComponenteMenuOpciones from '../ComponenteMenuOpciones'
+import ComponenteVentanaConfirmacion from '../ComponenteVentanaConfirmacion'
+import ComponenteVentanaEleccion from '../ComponenteVentanaEleccion'
+import { obtenerMensaje } from '../../lib/mensajes'
+import { useCarga } from '../../lib/useCarga'
+import { eliminarNegocio, listarMisNegocios } from '../../services/negocios'
+import '../../styles/paginas/mi-perfil.css'
+
+// Pasos del flujo de eliminar un negocio: sin flujo → elegir el negocio → confirmar con su contrasena
+const pasoElegirNegocio = 'elegir'
+const pasoConfirmarEliminacion = 'confirmar'
+
+// Lista de los negocios del usuario con el menu para anadir uno o eliminar uno.
+export default function ComponenteSeccionMisNegocios() {
+    const navegar = useNavigate()
+    const { datos: misNegocios, error, cargando, recargar } = useCarga(listarMisNegocios)
+
+    const [pasoEliminar, setPasoEliminar] = useState(null)
+    const [idNegocioElegido, setIdNegocioElegido] = useState('')
+    const [contrasenaNegocio, setContrasenaNegocio] = useState('')
+    const [errorEliminar, setErrorEliminar] = useState('')
+    const [textoAviso, setTextoAviso] = useState('')
+
+    const listaNegocios = misNegocios ?? []
+    const negocioElegido = listaNegocios.find((negocio) => String(negocio.id_negocio) === idNegocioElegido)
+
+    function cerrarFlujoEliminar() {
+        setPasoEliminar(null)
+        setIdNegocioElegido('')
+        setContrasenaNegocio('')
+        setErrorEliminar('')
+    }
+
+    async function confirmarEliminar() {
+        setErrorEliminar('')
+        if (!contrasenaNegocio) {
+            setErrorEliminar(obtenerMensaje('FRM-01', { campo: 'Contraseña' }))
+            return
+        }
+        const { error: errorEliminarNegocio } = await eliminarNegocio({
+            idNegocio: negocioElegido.id_negocio,
+            contrasenaNegocio: contrasenaNegocio,
+        })
+        if (errorEliminarNegocio) {
+            setErrorEliminar(errorEliminarNegocio)
+            return
+        }
+        cerrarFlujoEliminar()
+        setTextoAviso(obtenerMensaje('AVI-01'))
+        recargar()
+    }
+
+    const opcionesMenu = [{ etiqueta: 'Añadir un negocio', alPulsar: () => navegar('/negocio/nuevo') }]
+    if (listaNegocios.length > 0) {
+        opcionesMenu.push({
+            etiqueta: 'Eliminar un negocio',
+            alPulsar: () => setPasoEliminar(pasoElegirNegocio),
+            peligro: true,
+        })
+    }
+
+    return (
+        <>
+            <section className="mi-perfil__negocios" aria-labelledby="titulo-negocios">
+                <div className="mi-perfil__cabecera">
+                    <h2 id="titulo-negocios" className="mi-perfil__subtitulo">
+                        Mis negocios
+                    </h2>
+                    <ComponenteMenuOpciones opciones={opcionesMenu} etiqueta="Opciones de negocios" />
+                </div>
+
+                <div className="mi-perfil__zona">
+                    {cargando && <ComponenteIndicadorCargando />}
+                    {error && (
+                        <div className="mi-perfil__error">
+                            <ComponenteMensajeAlerta mensaje={error} />
+                            <ComponenteBotonGeneral onClick={recargar}>Reintentar</ComponenteBotonGeneral>
+                        </div>
+                    )}
+                    {!cargando && !error && listaNegocios.length === 0 && (
+                        <ComponenteMensajeVacio
+                            mensaje="VAC-04"
+                            accion={{ etiqueta: 'Añadir un negocio', alPulsar: () => navegar('/negocio/nuevo') }}
+                        />
+                    )}
+                    {listaNegocios.length > 0 && (
+                        <ul className="mi-perfil__filas">
+                            {listaNegocios.map((negocio) => (
+                                <li key={negocio.id_negocio}>
+                                    <ComponenteFilaNegocio
+                                        negocio={negocio}
+                                        alPulsar={() => navegar(`/mi-negocio/${negocio.id_negocio}/entrar`)}
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </section>
+
+            {pasoEliminar === pasoElegirNegocio && (
+                <ComponenteVentanaEleccion
+                    titulo="¿Qué negocio quieres eliminar?"
+                    texto="Elige el negocio que se va a eliminar."
+                    opciones={listaNegocios.map((negocio) => ({ valor: negocio.id_negocio, etiqueta: negocio.nombre }))}
+                    alContinuar={(valor) => {
+                        setIdNegocioElegido(valor)
+                        setPasoEliminar(pasoConfirmarEliminacion)
+                    }}
+                    alCancelar={cerrarFlujoEliminar}
+                />
+            )}
+
+            {pasoEliminar === pasoConfirmarEliminacion && negocioElegido && (
+                <ComponenteVentanaConfirmacion
+                    titulo={`Eliminar «${negocioElegido.nombre}»`}
+                    texto="Se borrarán el negocio y todas sus publicaciones. Esta acción no se puede deshacer. Escribe la contraseña del negocio para confirmar."
+                    textoConfirmar="Eliminar negocio"
+                    peligro
+                    contenido={
+                        <>
+                            <ComponenteCampoFormulario
+                                etiqueta="Contraseña del negocio"
+                                tipo="contrasena"
+                                placeholder="••••••••"
+                                autoComplete="off"
+                                value={contrasenaNegocio}
+                                onChange={(evento) => setContrasenaNegocio(evento.target.value)}
+                                aria-invalid={errorEliminar ? 'true' : undefined}
+                            />
+                            <ComponenteMensajeAlerta mensaje={errorEliminar} />
+                        </>
+                    }
+                    alConfirmar={confirmarEliminar}
+                    alCancelar={cerrarFlujoEliminar}
+                />
+            )}
+
+            <ComponenteMensajeAviso mensaje={textoAviso} alCerrar={() => setTextoAviso('')} />
+        </>
+    )
+}
