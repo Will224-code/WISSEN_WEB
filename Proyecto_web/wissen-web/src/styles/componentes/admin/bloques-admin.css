@@ -1,0 +1,42 @@
+/* ========== sugerencia ========== */
+/* Pieza: Sugerencia · recuadro morado con una idea (.adm-hint del boceto) */
+.sugerencia {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-4);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--rad-control);
+  background: var(--c-morado-claro);
+  color: var(--c-morado);
+  font-size: var(--tam-apoyo);
+}
+
+.sugerencia .icono {
+  flex: none;
+}
+
+
+/* ========== zona-baja ========== */
+/* Pieza: ZonaBaja · recuadro rojo punteado con el botón de eliminar (.danger del boceto) */
+.zona-baja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  border: var(--borde) dashed var(--c-rojo);
+  border-radius: var(--rad-tarjeta);
+  background: var(--c-rojo-claro);
+}
+
+.zona-baja__titulo {
+  color: var(--c-rojo);
+}
+
+.zona-baja__texto {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}

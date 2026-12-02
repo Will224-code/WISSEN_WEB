@@ -9,13 +9,13 @@ import { eliminarImagen } from './imagenes';
 /////// Configuraciones ///////
 
 // El catálogo pide 10 publicaciones por vez y trae más cuando el usuario baja
-const publicacionesPorPagina = 10
+export const publicacionesPorPagina = 10
 
 // Máximo de imágenes por publicación 
-const maximoImagenes = 10
+export const maximoImagenes = 10
 
 // Una publicación solo puede ser de uno de estos dos tipos
-const tiposPublicacion = ['Producto', 'Servicio']
+export const tiposPublicacion = ['Producto', 'Servicio']
 
 // Función de la base de datos que usa el administrador para dar de baja una publicación:
 // la borra junto con sus imágenes y comentarios, y deja la baja anotada en la bitácora.

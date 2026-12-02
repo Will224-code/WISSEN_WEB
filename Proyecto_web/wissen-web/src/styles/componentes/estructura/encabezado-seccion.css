@@ -1,0 +1,50 @@
+/* ========== encabezado-seccion ========== */
+/* Pieza: EncabezadoSeccion · título con marcatextos, apoyo y acción */
+.encabezado-seccion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.encabezado-seccion__titulo {
+  display: inline-block;
+  margin: 0;
+  padding: 0 var(--esp-2);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+  background: linear-gradient(transparent 58%, var(--c-amarillo) 58%);
+}
+
+.encabezado-seccion__apoyo {
+  margin: var(--esp-1) 0 0;
+  color: var(--c-suave);
+}
+
+
+/* ========== ruta ========== */
+/* Pieza: Ruta · migas de pan */
+.ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1);
+  margin-bottom: var(--esp-4);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.ruta__paso {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.ruta__enlace {
+  color: var(--c-azul);
+  font-weight: var(--peso-fuerte);
+}

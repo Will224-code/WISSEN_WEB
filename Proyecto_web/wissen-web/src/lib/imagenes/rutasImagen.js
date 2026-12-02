@@ -1,26 +1,16 @@
-/////// Configuraciones ///////
+// Configuración
 
-// URL publica de Storage tiene esta forma:
-//   https://xxx.supabase.co/storage/v1/object/public/<bucket>/<ruta del archivo>
+// La URL pública de Storage tiene la forma https://xxx.supabase.co/storage/v1/object/public/<bucket>/<ruta>
 const separadorUrlPublica = '/object/public/'
 
-
-/////// Crear la ruta donde se guardara una imagen ///////
-// Forma: <id del usuario>/<nombre unico>.webp
-// La carpeta lleva el id del usuario para que la politica de Storage
-// compruebe que cada quien solo escribe en la suya.
+// Ruta donde se guarda una imagen: <id del usuario>/<nombre único>.webp
+// La carpeta lleva el id del usuario para que Storage deje escribir a cada quien solo en la suya.
 export function crearRutaImagen(idUsuario) {
     return `${idUsuario}/${crypto.randomUUID()}.webp`
 }
 
-
-/////// Separar una URL publica en bucket y ruta ///////
-// Ejemplo:
-//   separarUrlImagen('https://x.supabase.co/storage/v1/object/public/fotos_perfil/abc/foto.webp')
-//   → { bucket: 'fotos_perfil', ruta: 'abc/foto.webp' }
-// Devuelve null si la URL no tiene la forma esperada.
+// Separa una URL pública en bucket y ruta. Devuelve null si no tiene la forma esperada.
 export function separarUrlImagen(urlImagen) {
-
     if (!urlImagen) {
         return null
     }
@@ -30,7 +20,7 @@ export function separarUrlImagen(urlImagen) {
         return null
     }
 
-    // Lo que queda despues del separador es "<bucket>/<ruta>"
+    // Lo que queda después del separador es <bucket>/<ruta>
     const bucketYRuta = urlImagen.slice(posicion + separadorUrlPublica.length)
     const primeraDiagonal = bucketYRuta.indexOf('/')
     if (primeraDiagonal === -1) {

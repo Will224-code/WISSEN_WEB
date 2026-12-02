@@ -1,9 +1,0 @@
-/* Pieza: VentanaEleccion · lista de opciones dentro de una Ventana */
-.ventana-eleccion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-2);
-  max-height: 40vh;
-  overflow-y: auto;
-  padding: var(--esp-1);
-}

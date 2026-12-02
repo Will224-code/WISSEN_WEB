@@ -2,12 +2,13 @@
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
 import { buscarCodigoMensaje } from '../lib/supabase/codigosError';
+import { rolAdministrador } from '../lib/constantes';
+import { listarCategorias } from './categorias';
+import { listarNegocios } from './negocios';
+import { listarUsuarios } from './usuarios';
 
 
 /////// Configuraciones ///////
-
-// Rol que tienen los administradores en la tabla usuario
-const rolAdministrador = 'administrador'
 
 // Funciones de la base de datos (rpc) que se llaman desde este archivo.
 // Si en Supabase se llaman distinto, solo hay que cambiar estos nombres.
@@ -116,4 +117,31 @@ export async function listarBitacora() {
     }
 
     return { datos: listaBitacora, error: null }
+}
+
+
+/////// Contar los registros de cada seccion del panel (solo administrador) ///////
+// Sirve para mostrar el numero en las pestañas del panel. Si una lista no se pudo pedir,
+// su cantidad queda en undefined (la pestaña se muestra sin numero).
+export async function contarRegistrosAdministracion() {
+
+    const [respuestaNegocios, respuestaUsuarios, respuestaCategorias, respuestaAdministradores, respuestaBitacora] =
+        await Promise.all([
+            listarNegocios(),
+            listarUsuarios(),
+            listarCategorias(),
+            listarAdministradores(),
+            listarBitacora(),
+        ])
+
+    return {
+        datos: {
+            negocios: respuestaNegocios.datos?.length,
+            usuarios: respuestaUsuarios.datos?.filter((usuario) => usuario.rol !== rolAdministrador).length,
+            categorias: respuestaCategorias.datos?.length,
+            administradores: respuestaAdministradores.datos?.length,
+            bitacora: respuestaBitacora.datos?.length,
+        },
+        error: null,
+    }
 }

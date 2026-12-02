@@ -1,4 +1,4 @@
 import { createContext } from 'react'
 
-// Objeto de contexto de la sesión. Se usa con useAuth() (ver useAuth.js).
+// Contexto de la sesión, se usa con useAuth.
 export const AuthContext = createContext(null)

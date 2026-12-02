@@ -1,0 +1,5 @@
+dist
+node_modules
+src/services
+src/styles
+package-lock.json
