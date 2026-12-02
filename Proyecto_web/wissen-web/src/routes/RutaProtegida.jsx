@@ -1,7 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom'
-import Cargando from '../components/Cargando'
+import ComponenteIndicadorCargando from '../components/ComponenteIndicadorCargando'
 import { useAuth } from '../context/useAuth'
-import NoEncontrada from '../pages/NoEncontrada'
+import PaginaNoEncontrada from '../pages/PaginaNoEncontrada'
 import { nivelAdministrador, nivelUsuario, nivelVendedor, nivelVisitante, rolAdministrador } from '../lib/constantes'
 
 // nivel: 'visitante' (solo sin sesión) | 'usuario' | 'vendedor' (negocio abierto) | 'administrador'
@@ -10,7 +10,7 @@ export default function RutaProtegida({ nivel, children }) {
     const { usuario, rol, cargando, negocioAbierto } = useAuth()
     const ubicacion = useLocation()
 
-    if (cargando) return <Cargando pantalla />
+    if (cargando) return <ComponenteIndicadorCargando pantalla />
 
     if (nivel === nivelVisitante) {
         return usuario ? <Navigate to="/" replace /> : children
@@ -25,5 +25,5 @@ export default function RutaProtegida({ nivel, children }) {
         (nivel === nivelVendedor && Boolean(negocioAbierto)) ||
         (nivel === nivelAdministrador && rol === rolAdministrador)
 
-    return permitido ? children : <NoEncontrada codigo="SIS-04" />
+    return permitido ? children : <PaginaNoEncontrada codigo="SIS-04" />
 }
