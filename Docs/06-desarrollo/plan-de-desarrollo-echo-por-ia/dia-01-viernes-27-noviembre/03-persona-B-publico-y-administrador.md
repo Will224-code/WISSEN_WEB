@@ -1,7 +1,7 @@
 # Día 1 · Persona B · Público y administrador
 
 **Hoy:** crear los **servicios simulados** de todo el contrato y las primeras piezas del catálogo con datos fijos.
-**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md), el [contrato (sección 4 del plan)](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase) y el [ADR-002](../../03-arquitectura/decisiones/ADR-002-organizacion-del-frontend.md). Abre el [boceto refinado](../../boceto-refinado.html): de ahí salen los datos de prueba.
+**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md), el [contrato (sección 4 del plan)](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase) y el [ADR-002](../../../03-arquitectura/decisiones/ADR-002-organizacion-del-frontend.md). Abre el [boceto refinado](../../../boceto-refinado.html): de ahí salen los datos de prueba.
 
 > Tu meta del día: que a las **12:00** estén subidos los servicios simulados. Con eso A y S ven qué debe devolver cada función, y mañana tú ya trabajas con datos.
 

@@ -1,7 +1,7 @@
 # Día 5 · Plan detallado · Persona B (público y negocio)
 
 > Precisa y **manda sobre** [03-persona-B](03-persona-B-publico-y-negocio.md) si hay diferencias. Antes lee [07-cobertura-y-pruebas](07-cobertura-y-pruebas.md).
-> Rama: `b-publico`. Plantilla de página: `src/pages/IniciarSesion.jsx` (estados, `obtenerMensaje`, `Alerta`). Referencia visual: el [boceto](../../boceto-refinado.html).
+> Rama: `b-publico`. Plantilla de página: `src/pages/IniciarSesion.jsx` (estados, `obtenerMensaje`, `Alerta`). Referencia visual: el [boceto](../../../boceto-refinado.html).
 
 **Nombres de campo reales** (vienen de la base; úsalos tal cual):
 - `publicacion`: `id_publicacion`, `nombre`, `precio`, `tipo`, `descripcion`, `fecha_creacion`, `imagen_publicacion[{ url_imagen, orden }]`, `negocio{ id_negocio, id_usuario, nombre, telefono, foto_negocio, categoria{ nombre }, red_social_negocio[{ red, enlace }] }` (el detalle trae todo; la lista trae el negocio sin teléfono ni redes).

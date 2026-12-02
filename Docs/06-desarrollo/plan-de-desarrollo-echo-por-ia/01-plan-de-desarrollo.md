@@ -2,7 +2,7 @@
 
 **Entrega:** miércoles 2 de diciembre de 2026 · **Inicio del plan:** viernes 27 de noviembre · **Días de trabajo:** 6 (27, 28, 29, 30, 1 y 2)
 **Equipo:** 1 persona en Supabase (base de datos, permisos e imágenes) y el resto en el frontend (React). El plan se reparte en **tres pistas de frontend (A, B y C)**; si son dos personas, la pista C se reparte entre A y B (ver 3.4).
-**Se basa en:** [documento de desarrollo](00-documento-de-desarrollo.md) (qué construir), [reglas de CSS](../05-vista/04-reglas-css.md) y los [ADR](../03-arquitectura/decisiones/ADR-001-estilo-de-arquitectura.md).
+**Se basa en:** [documento de desarrollo](00-documento-de-desarrollo.md) (qué construir), [reglas de CSS](../../05-vista/04-reglas-css.md) y los [ADR](../../03-arquitectura/decisiones/ADR-001-estilo-de-arquitectura.md).
 
 Este plan fija **en qué orden** se construye, quién hace qué cada día y qué se recorta si el tiempo no alcanza.
 
@@ -53,8 +53,8 @@ Ya están **omitidos** por decisión del equipo: recuperar contraseñas, estado 
 |---|---|---|
 | **Vie 27** | Crear el proyecto (plan gratuito). Crear las tablas según el análisis de base de datos: usuarios (con rol), negocios, categorías, publicaciones, imágenes, calificaciones, comentarios, contadores y bitácora. Pasar a todos `URL` y `anon key` para el `.env` (ADR-007) | Las tablas existen y el equipo puede conectarse |
 | **Sáb 28** | Activar autenticación. **Definir cómo se inicia sesión con matrícula** (ver 5). Crear el administrador maestro. Cargar categorías (incluida «Otro») y datos de prueba iguales a los del boceto | Se puede registrar y entrar desde el cliente de Supabase |
-| **Dom 29** | **RLS** en cada tabla según el [ADR-003](../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md): visitante solo lee; usuario califica y comenta lo suyo; vendedor edita solo su negocio; administrador da de baja. Bucket de imágenes público para leer y restringido para escribir ([ADR-004](../03-arquitectura/decisiones/ADR-004-almacenamiento-de-imagenes.md)) | Una cuenta de cada rol prueba que no puede hacer lo que no le toca |
-| **Lun 30** | Contadores por publicación, tipo y día ([ADR-006](../03-arquitectura/decisiones/ADR-006-reportes-con-contadores.md)). Bitácora de bajas. Contraseña del negocio. Dar de baja en cascada (publicación → imágenes y comentarios). Categoría eliminada → negocios pasan a «Otro» | Cada operación del administrador funciona y deja registro |
+| **Dom 29** | **RLS** en cada tabla según el [ADR-003](../../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md): visitante solo lee; usuario califica y comenta lo suyo; vendedor edita solo su negocio; administrador da de baja. Bucket de imágenes público para leer y restringido para escribir ([ADR-004](../../03-arquitectura/decisiones/ADR-004-almacenamiento-de-imagenes.md)) | Una cuenta de cada rol prueba que no puede hacer lo que no le toca |
+| **Lun 30** | Contadores por publicación, tipo y día ([ADR-006](../../03-arquitectura/decisiones/ADR-006-reportes-con-contadores.md)). Bitácora de bajas. Contraseña del negocio. Dar de baja en cascada (publicación → imágenes y comentarios). Categoría eliminada → negocios pasan a «Otro» | Cada operación del administrador funciona y deja registro |
 | **Mar 1** | Ayuda a probar los servicios con Supabase real. Prueba de permisos con cuentas reales | Ningún rol puede saltarse la interfaz |
 | **Mié 2** | Solo correcciones | — |
 
@@ -85,7 +85,7 @@ Quitar la pista C y repartirla: **A** toma `PanelNegocio`, `FormularioPublicacio
 
 ## 4. Contrato entre frontend y Supabase
 
-Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/` (ADR-002). **Los nombres de esta tabla son los que están en el código** (actualizada el 30 de noviembre; el detalle de lo que se hizo está en la [bitácora](bitacora-de-actualizaciones/2026-11-30-lib-y-services.md)). Lo que cada servicio necesita de Supabase está en [03 · Lo que ya llaman los servicios](03-lo-que-llaman-los-servicios.md).
+Se acuerda **hoy** y no cambia sin avisar. Cada función vive en `src/services/` (ADR-002). **Los nombres de esta tabla son los que están en el código** (actualizada el 30 de noviembre; el detalle de lo que se hizo está en la [bitácora](../bitacora-de-actualizaciones/2026-11-30-lib-y-services.md)). Lo que cada servicio necesita de Supabase está en [03 · Lo que ya llaman los servicios](03-lo-que-llaman-los-servicios.md).
 
 | Servicio | Funciones (lo que reciben) | Quién la consume |
 |---|---|---|

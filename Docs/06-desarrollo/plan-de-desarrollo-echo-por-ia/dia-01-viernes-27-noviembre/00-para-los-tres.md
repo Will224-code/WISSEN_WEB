@@ -40,7 +40,7 @@ S (nombres de campo)    ──▶ B los usa en los datos simulados (mismos nombr
 ```
 
 - **B no espera a A:** empieza por los servicios (no usan CSS) y después sigue con las piezas.
-- **A no espera a nadie:** el CSS base sale del [boceto](../../boceto-refinado.html) y las [reglas de CSS](../../05-vista/04-reglas-css.md).
+- **A no espera a nadie:** el CSS base sale del [boceto](../../../boceto-refinado.html) y las [reglas de CSS](../../../05-vista/04-reglas-css.md).
 - **S no espera a nadie:** el diseño de tablas ya está en el manual.
 
 ## 4. Reglas de Git (desde hoy)

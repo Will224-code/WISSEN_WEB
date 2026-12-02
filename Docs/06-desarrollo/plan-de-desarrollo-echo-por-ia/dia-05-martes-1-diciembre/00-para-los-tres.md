@@ -40,7 +40,7 @@ Los **contadores de vistas y clics** (`registrarVistaPublicacion`, `registrarCli
 2. **Cada quien toca solo sus archivos.** Cada persona tiene sus páginas y piezas (en su archivo). **Si necesitas algo de otro, pídelo en el grupo; no lo copies ni lo cambies.**
 3. **El único archivo compartido es `src/routes/AppRutas.jsx`** (todos cambian líneas distintas). Para evitar choques: cambia **solo la línea de tu página**, y haz `git pull` justo antes de subir.
 4. **Ramas:** una por persona (`s-admin`, `a-cuenta`, `b-publico`). **Se une a `main` varias veces al día**, no una sola al final: cada página terminada → Pull Request pequeño. `main` siempre compila (`npm run build`).
-5. **Los servicios no se cambian.** Si a alguien le falta una función o devuelve algo raro, avisa a S, que conoce la base. Los nombres y parámetros están en [la bitácora de servicios](../bitacora-de-actualizaciones/2026-11-30-lib-y-services.md); todos devuelven `{ datos, error }`, con `error` ya como texto listo para mostrar.
+5. **Los servicios no se cambian.** Si a alguien le falta una función o devuelve algo raro, avisa a S, que conoce la base. Los nombres y parámetros están en [la bitácora de servicios](../../bitacora-de-actualizaciones/2026-11-30-lib-y-services.md); todos devuelven `{ datos, error }`, con `error` ya como texto listo para mostrar.
 6. **Los textos salen de `src/lib/mensajes.js`** (por código). No escribas mensajes a mano.
 7. **Los estilos:** un `.css` por pieza en `styles/piezas/` y uno por página en `styles/paginas/`. Colores y tamaños siempre con las variables de `00-variables.css`.
 

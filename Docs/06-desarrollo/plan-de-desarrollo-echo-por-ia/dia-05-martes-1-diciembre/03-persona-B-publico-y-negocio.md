@@ -1,7 +1,7 @@
 # Día 5 · Persona B · Lo público y el negocio
 
 **Hoy:** todo lo que ve el visitante y el usuario: el catálogo, el detalle con calificaciones y comentarios, los negocios, y después la vista de la publicación y configuración dentro del negocio.
-**Antes:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu rama: `b-publico`. Referencia visual: el [boceto](../../boceto-refinado.html). Páginas y piezas: [documento de desarrollo, secciones 3 y 7](../00-documento-de-desarrollo.md).
+**Antes:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu rama: `b-publico`. Referencia visual: el [boceto](../../../boceto-refinado.html). Páginas y piezas: [documento de desarrollo, secciones 3 y 7](../00-documento-de-desarrollo.md).
 
 ---
 

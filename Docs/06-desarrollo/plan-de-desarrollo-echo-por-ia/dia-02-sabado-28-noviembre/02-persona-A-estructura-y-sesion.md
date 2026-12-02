@@ -1,7 +1,7 @@
 # Día 2 · Persona A · Estructura de página y sesión
 
 **Hoy:** las estructuras de página, el contexto de sesión, las rutas protegidas y las páginas **Inicio de sesión** y **Registro**.
-**Antes de empezar:** `git pull` (ya están en `main` `lib/mensajes.js`, `lib/supabaseClient.js` y `services/auth.js`). Lee el [documento de desarrollo](../00-documento-de-desarrollo.md) (secciones 3, 4, 5, 6 y 7), las [reglas de CSS](../../05-vista/04-reglas-css.md) y el [contrato del plan](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase). Referencia visual: [boceto refinado](../../boceto-refinado.html) (pantallas 1 y 3).
+**Antes de empezar:** `git pull` (ya están en `main` `lib/mensajes.js`, `lib/supabaseClient.js` y `services/auth.js`). Lee el [documento de desarrollo](../00-documento-de-desarrollo.md) (secciones 3, 4, 5, 6 y 7), las [reglas de CSS](../../../05-vista/04-reglas-css.md) y el [contrato del plan](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase). Referencia visual: [boceto refinado](../../../boceto-refinado.html) (pantallas 1 y 3).
 
 > Meta del día: que se pueda **registrar, entrar y salir** desde la interfaz, y que las rutas se protejan según el rol.
 

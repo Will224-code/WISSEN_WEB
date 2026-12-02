@@ -1,7 +1,7 @@
 # Día 1 · Persona S · Supabase
 
 **Hoy:** crear el proyecto, **las 11 tablas** y pasar las claves al equipo.
-**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu base es el [manual de diseño de base de datos](../../04-analisis%20de%20base%20de%20datos/04-indicaciones/00-manual-de-diseno-de-base-de-datos.md) (secciones 5 y 6) y el [ADR-003](../../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md).
+**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu base es el [manual de diseño de base de datos](../../04-analisis%20de%20base%20de%20datos/04-indicaciones/00-manual-de-diseno-de-base-de-datos.md) (secciones 5 y 6) y el [ADR-003](../../../03-arquitectura/decisiones/ADR-003-seguridad-y-permisos.md).
 
 > Hoy **no** haces autenticación ni permisos (RLS). Eso es mañana y el domingo. Hoy solo estructura.
 

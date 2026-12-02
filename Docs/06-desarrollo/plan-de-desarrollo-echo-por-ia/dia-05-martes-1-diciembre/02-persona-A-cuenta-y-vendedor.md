@@ -1,7 +1,7 @@
 # Día 5 · Persona A · Cuenta y vendedor
 
 **Hoy:** el camino completo de quien **vende**: ver su perfil, añadir un negocio, entrar con su contraseña, crear y modificar publicaciones.
-**Antes:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu rama: `a-cuenta`. Referencia visual: el [boceto](../../boceto-refinado.html). Páginas y piezas de cada una: [documento de desarrollo, sección 3](../00-documento-de-desarrollo.md).
+**Antes:** lee [00-para-los-tres.md](00-para-los-tres.md). Tu rama: `a-cuenta`. Referencia visual: el [boceto](../../../boceto-refinado.html). Páginas y piezas de cada una: [documento de desarrollo, sección 3](../00-documento-de-desarrollo.md).
 
 ---
 

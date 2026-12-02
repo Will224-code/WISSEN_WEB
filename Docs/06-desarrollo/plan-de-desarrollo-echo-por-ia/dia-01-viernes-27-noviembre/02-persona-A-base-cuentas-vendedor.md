@@ -1,7 +1,7 @@
 # Día 1 · Persona A · Base, cuentas y vendedor
 
 **Hoy:** dejar el proyecto ordenado y los **estilos base + piezas básicas** listos. Tu trabajo es lo primero que B necesita para no frenarse.
-**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md), las [reglas de CSS](../../05-vista/04-reglas-css.md), las [bases del diseño](../../05-vista/03-bases-del-diseno.md) y el [ADR-002](../../03-arquitectura/decisiones/ADR-002-organizacion-del-frontend.md). Abre el [boceto refinado](../../boceto-refinado.html) en el navegador: es tu referencia visual.
+**Antes de empezar:** lee [00-para-los-tres.md](00-para-los-tres.md), las [reglas de CSS](../../../05-vista/04-reglas-css.md), las [bases del diseño](../../../05-vista/03-bases-del-diseno.md) y el [ADR-002](../../../03-arquitectura/decisiones/ADR-002-organizacion-del-frontend.md). Abre el [boceto refinado](../../../boceto-refinado.html) en el navegador: es tu referencia visual.
 
 > Tu meta del día: que a las **13:00** estén subidos `00-variables.css`, `01-base.css` y la estructura de carpetas, para que B pueda construir encima.
 

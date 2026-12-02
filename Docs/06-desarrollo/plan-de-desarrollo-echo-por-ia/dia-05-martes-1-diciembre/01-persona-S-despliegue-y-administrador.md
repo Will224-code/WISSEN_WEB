@@ -10,7 +10,7 @@
 Se hace primero porque todos prueban sobre la versión publicada y porque, si falla, hay que enterarse hoy, no mañana.
 
 - [ ] En Vercel: importar el repositorio. **Directorio raíz:** `Proyecto_web/wissen-web`. Preset: Vite. Comando `npm run build`, salida `dist`.
-- [ ] Variables de entorno (Settings → Environment Variables): `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. **Nunca** la `service_role key` ([ADR-007](../../03-arquitectura/decisiones/ADR-007-despliegue-y-entornos.md)).
+- [ ] Variables de entorno (Settings → Environment Variables): `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. **Nunca** la `service_role key` ([ADR-007](../../../03-arquitectura/decisiones/ADR-007-despliegue-y-entornos.md)).
 - [ ] **Recarga de rutas:** como es una SPA, hay que crear `Proyecto_web/wissen-web/vercel.json` con la reescritura a `index.html`; si no, recargar `/perfil` da 404:
   ```json
   { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
