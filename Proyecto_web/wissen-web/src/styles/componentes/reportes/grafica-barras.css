@@ -1,0 +1,42 @@
+/* Pieza: Gráfica de barras horizontales */
+.grafica-barras__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin: var(--esp-3) 0;
+}
+
+.grafica-barras__nombre {
+  width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-medio);
+}
+
+@media (min-width: 600px) {
+  .grafica-barras__nombre {
+    width: 190px;
+  }
+}
+
+.grafica-barras__pista {
+  flex: 1;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+}
+
+.grafica-barras__relleno {
+  height: 100%;
+  border-radius: var(--rad-ficha);
+  background: var(--c-verde);
+}
+
+.grafica-barras__valor {
+  width: 36px;
+  text-align: right;
+  font-weight: var(--peso-fuerte);
+}

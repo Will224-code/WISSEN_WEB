@@ -1,0 +1,61 @@
+/* Pieza: Gráfica de barras por día */
+.grafica-dias__barras {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-1);
+  height: 140px;
+  padding-top: var(--esp-2);
+  border-bottom: var(--borde) solid var(--c-linea);
+}
+
+.grafica-dias__dia {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.grafica-dias__barra {
+  display: block;
+  flex: 1;
+  border-radius: var(--rad-ficha) var(--rad-ficha) 0 0;
+}
+
+.grafica-dias__barra--vistas,
+.grafica-dias__color--vistas {
+  background: var(--c-azul);
+}
+
+.grafica-dias__barra--clics,
+.grafica-dias__color--clics {
+  background: var(--c-verde);
+}
+
+.grafica-dias__extremos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}
+
+.grafica-dias__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  margin-top: var(--esp-2);
+  font-size: var(--tam-apoyo);
+}
+
+.grafica-dias__leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.grafica-dias__color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rad-ficha);
+}

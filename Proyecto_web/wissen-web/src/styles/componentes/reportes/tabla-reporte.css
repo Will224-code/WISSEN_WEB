@@ -1,0 +1,66 @@
+/* Pieza: Tabla de reporte · en celular se desplaza hacia los lados */
+.tabla-reporte {
+  overflow-x: auto;
+}
+
+.tabla-reporte__tabla {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.tabla-reporte__tabla th {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: var(--borde) solid var(--c-tinta);
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.tabla-reporte__tabla td {
+  padding: var(--esp-3);
+  border-bottom: var(--borde) dashed var(--c-linea);
+}
+
+.tabla-reporte__tabla .tabla-reporte__izquierda {
+  text-align: left;
+}
+
+.tabla-reporte__fila {
+  cursor: pointer;
+}
+
+.tabla-reporte__fila:hover,
+.tabla-reporte__fila:focus-visible {
+  background: var(--c-campo);
+}
+
+.tabla-reporte__publicacion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.tabla-reporte__miniatura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+}
+
+.tabla-reporte__miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tabla-reporte__tipo {
+  display: block;
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}

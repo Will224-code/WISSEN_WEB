@@ -2,6 +2,7 @@
 import { supabase } from '../lib/supabaseClient';
 import { obtenerMensaje } from '../lib/mensajes';
 import { obtenerIdUsuarioSesion } from '../lib/supabase/sesionUsuario';
+import { maximoCaracteresComentario } from '../lib/constantes';
 import { codigoSinFilaEncontrada, buscarCodigoMensaje } from '../lib/supabase/codigosError';
 
 
@@ -109,6 +110,10 @@ export async function modificarComentario({ idComentario, textoComentario }) {
 
     if (!textoComentario || textoComentario.trim() === '') {
         return { datos: null, error: obtenerMensaje('COM-01') }
+    }
+
+    if (textoComentario.trim().length > maximoCaracteresComentario) {
+        return { datos: null, error: obtenerMensaje('SIS-06') }
     }
 
     const { data: comentarioModificado, error: errorModificarComentario } = await supabase

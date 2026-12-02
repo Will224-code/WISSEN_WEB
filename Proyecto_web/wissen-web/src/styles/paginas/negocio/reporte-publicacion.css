@@ -1,0 +1,61 @@
+/* Página: Reporte de una publicación */
+.reporte-publicacion__navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-3);
+}
+
+.reporte-publicacion__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.reporte-publicacion__identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.reporte-publicacion__imagen {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+}
+
+.reporte-publicacion__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reporte-publicacion__titulo {
+  margin: 0;
+  font-size: var(--tam-pantalla);
+}
+
+.reporte-publicacion__datos {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.reporte-publicacion__subtitulo {
+  margin: 0 0 var(--esp-3);
+}
+
+.reporte-publicacion__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}

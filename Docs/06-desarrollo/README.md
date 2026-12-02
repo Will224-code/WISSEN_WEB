@@ -13,6 +13,12 @@ Están en la carpeta [plan-de-desarrollo-echo-por-ia](plan-de-desarrollo-echo-po
 | [02-guia-supabase-funciones-y-permisos.md](plan-de-desarrollo-echo-por-ia/02-guia-supabase-funciones-y-permisos.md) | Guía para crear en Supabase las funciones y los permisos |
 | [03-lo-que-llaman-los-servicios.md](plan-de-desarrollo-echo-por-ia/03-lo-que-llaman-los-servicios.md) | Nombres y parámetros exactos de lo que llaman los servicios |
 
+## Cambios pedidos por el cliente
+
+| Archivo | Contenido |
+|---|---|
+| [02-analisis-reportes-y-edicion-de-comentarios.md](02-analisis-reportes-y-edicion-de-comentarios.md) | Análisis de desarrollo de los reportes por mes y de la edición de comentarios propios: archivos, datos que debe devolver Supabase, orden de trabajo y pruebas |
+
 ## Trabajo por día
 
 | Carpeta | Contenido |

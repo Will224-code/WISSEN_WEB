@@ -18,7 +18,9 @@ const RUTAS_CATALOGO = { catalogo: '/', negocios: '/negocios' }
 const PESTANAS_NEGOCIO = [
     { id: 'panel', etiqueta: 'Panel inicial' },
     { id: 'configuracion', etiqueta: 'Configuración' },
+    { id: 'reportes', etiqueta: 'Reportes' },
 ]
+const RUTAS_NEGOCIO = { panel: '', configuracion: '/configuracion', reportes: '/reportes' }
 
 // Pestañas de la barra. variante: separador (cuelgan de la barra azul) o administrador (sobre la morada).
 function ComponenteMenuPestanas({
@@ -84,7 +86,7 @@ export default function ComponenteBarraSuperior({
                     <ComponenteMenuPestanas
                         pestanas={PESTANAS_NEGOCIO}
                         activa={activa ?? 'panel'}
-                        alElegir={(id) => navegar(id === 'panel' ? base : `${base}/configuracion`)}
+                        alElegir={(id) => navegar(`${base}${RUTAS_NEGOCIO[id]}`)}
                         etiqueta="Secciones del negocio"
                     />
                 </div>

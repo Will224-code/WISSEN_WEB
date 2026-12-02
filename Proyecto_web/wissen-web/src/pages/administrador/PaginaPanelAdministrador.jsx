@@ -12,6 +12,7 @@ import ComponenteSeccionBitacora from '../../components/admin/ComponenteSeccionB
 import ComponenteSeccionCategorias from '../../components/admin/ComponenteSeccionCategorias'
 import ComponenteSeccionNegocios from '../../components/admin/ComponenteSeccionNegocios'
 import ComponenteSeccionPublicaciones from '../../components/admin/ComponenteSeccionPublicaciones'
+import ComponenteSeccionReportes from '../../components/admin/ComponenteSeccionReportes'
 import ComponenteSeccionUsuarios from '../../components/admin/ComponenteSeccionUsuarios'
 import '../../styles/paginas/administrador/panel-administrador.css'
 
@@ -28,6 +29,7 @@ const SECCIONES = [
         contador: true,
     },
     { id: 'bitacora', etiqueta: 'Bitácora', Componente: ComponenteSeccionBitacora, contador: true },
+    { id: 'reportes', etiqueta: 'Reportes', Componente: ComponenteSeccionReportes, contador: false },
 ]
 
 // /admin/:seccion · administrador
