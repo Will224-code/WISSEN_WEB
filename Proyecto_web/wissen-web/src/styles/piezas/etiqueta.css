@@ -1,0 +1,18 @@
+/* Pieza: Etiqueta (chip del boceto) · variantes: categoria, tipo · menta */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1) var(--esp-3);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-ficha);
+  background: var(--c-azul-claro);
+  color: var(--c-tinta);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-extra);
+  white-space: nowrap;
+}
+
+.etiqueta--menta {
+  background: var(--c-menta);
+}

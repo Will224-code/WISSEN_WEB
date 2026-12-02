@@ -1,0 +1,102 @@
+/* Pieza: Galeria · foto instantánea, contador, flechas y miniaturas */
+.galeria {
+  position: relative;
+}
+
+/* Cinta arriba de la foto */
+.galeria::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--esp-3));
+  left: 50%;
+  z-index: 2;
+  width: 96px;
+  height: var(--esp-5);
+  background: var(--c-cinta);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.galeria__foto {
+  padding: var(--esp-3) var(--esp-3) var(--esp-4);
+  background: var(--c-blanco);
+  box-shadow: var(--sombra-flotante);
+  transform: rotate(-1deg);
+}
+
+.galeria__marco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+  color: var(--c-linea);
+}
+
+.galeria__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galeria__contador {
+  position: absolute;
+  right: var(--esp-2);
+  bottom: var(--esp-2);
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--rad-ficha);
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.galeria__flecha {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--alto-control-chico);
+  height: var(--alto-control-chico);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: 50%;
+  background: var(--c-blanco);
+  color: var(--c-tinta);
+  transform: translateY(-50%);
+}
+
+.galeria__flecha--atras {
+  left: var(--esp-2);
+}
+
+.galeria__flecha--siguiente {
+  right: var(--esp-2);
+}
+
+.galeria__miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+}
+
+.galeria__miniatura {
+  width: 64px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: var(--rad-ficha);
+  background: var(--c-campo);
+}
+
+.galeria__miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galeria__miniatura.es-activa {
+  border-color: var(--c-azul);
+}
