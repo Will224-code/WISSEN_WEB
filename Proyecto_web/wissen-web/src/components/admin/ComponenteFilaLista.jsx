@@ -1,6 +1,6 @@
-import ComponenteImagenAvatar from '../ComponenteImagenAvatar'
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import ComponenteMenuOpciones from '../ComponenteMenuOpciones'
+import ComponenteImagenAvatar from '../comunes/ComponenteImagenAvatar'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import ComponenteMenuOpciones from '../comunes/ComponenteMenuOpciones'
 import '../../styles/componentes/admin/fila-lista.css'
 
 // Fila de las listas del administrador (.arow del boceto). Se pone dentro de un <ul>.

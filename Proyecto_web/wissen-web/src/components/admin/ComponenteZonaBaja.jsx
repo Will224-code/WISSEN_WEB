@@ -1,5 +1,5 @@
-import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/admin/bloques-admin.css'
 
 // Recuadro rojo punteado «Zona de baja» con el botón de eliminar (.danger del boceto).

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/comunes/dato-contacto.css'
+import '../../styles/componentes/comunes/dato-contacto.css'
 
 // Ícono en un cuadro + texto: «Vendido por», contacto del vendedor, contacto automático (.info del boceto).
 // icono: nombre del ícono · nota: texto pequeño de arriba · valor: el dato en negritas

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import ComponenteBotonGeneral from './ComponenteBotonGeneral'
+import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
 
 // Ventana para confirmar una acción. La ventana no se cierra mientras se envía.

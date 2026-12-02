@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
-import ComponenteVentanaConfirmacion from '../ComponenteVentanaConfirmacion'
+import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
+import ComponenteVentanaConfirmacion from '../ventanas/ComponenteVentanaConfirmacion'
 
 // Lo que se borra junto con cada tipo de baja (ventana 35 del boceto)
 const TIPOS = {

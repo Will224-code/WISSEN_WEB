@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import ComponenteMensajeAviso from '../../components/ComponenteMensajeAviso'
+import ComponenteMensajeAviso from '../../components/comunes/ComponenteMensajeAviso'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { obtenerMensaje } from '../../lib/mensajes'

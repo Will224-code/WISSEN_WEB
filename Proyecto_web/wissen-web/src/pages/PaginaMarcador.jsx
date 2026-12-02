@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import ComponenteBotonGeneral from '../components/ComponenteBotonGeneral'
+import ComponenteBotonGeneral from '../components/formularios/ComponenteBotonGeneral'
 import ComponenteBarraSuperior from '../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstructuraPagina'
 import { useAuth } from '../context/useAuth'

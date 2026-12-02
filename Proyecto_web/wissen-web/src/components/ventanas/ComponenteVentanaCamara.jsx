@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { obtenerMensaje } from '../lib/mensajes'
-import ComponenteMensajeAlerta from './ComponenteMensajeAlerta'
-import ComponenteBotonGeneral from './ComponenteBotonGeneral'
-import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
+import { obtenerMensaje } from '../../lib/mensajes'
+import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
+import ComponenteBotonGeneral from '../formularios/ComponenteBotonGeneral'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import ComponenteVentanaBase from './ComponenteVentanaBase'
-import '../styles/componentes/ventanas/ventana-camara.css'
+import '../../styles/componentes/ventanas/ventana-camara.css'
 
 // Ventana 26 «Tomar foto»: muestra la cámara, toma una foto cuadrada y la entrega como archivo.
 // alUsar(archivo): se llama con la foto elegida · alCancelar: cierra la ventana

@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import ComponenteIndicadorCargando from '../../components/ComponenteIndicadorCargando'
+import ComponenteIndicadorCargando from '../../components/comunes/ComponenteIndicadorCargando'
 import ComponenteSeccionPerfilNegocio from '../../components/negocio/ComponenteSeccionPerfilNegocio'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'

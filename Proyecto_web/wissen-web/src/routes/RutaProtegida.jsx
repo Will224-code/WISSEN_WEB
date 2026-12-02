@@ -1,5 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom'
-import ComponenteIndicadorCargando from '../components/ComponenteIndicadorCargando'
+import ComponenteIndicadorCargando from '../components/comunes/ComponenteIndicadorCargando'
 import { useAuth } from '../context/useAuth'
 import PaginaNoEncontrada from '../pages/PaginaNoEncontrada'
 import { nivelAdministrador, nivelUsuario, nivelVendedor, nivelVisitante, rolAdministrador } from '../lib/constantes'

@@ -1,7 +1,7 @@
-import { FILTROS_VACIOS, hayFiltrosActivos } from '../lib/filtros'
+import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/filtros'
 import ComponenteCampoBuscador from './ComponenteCampoBuscador'
-import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/formularios/barra-filtros.css'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import '../../styles/componentes/formularios/barra-filtros.css'
 
 const TIPOS = [
     { valor: '', etiqueta: 'Todos' },

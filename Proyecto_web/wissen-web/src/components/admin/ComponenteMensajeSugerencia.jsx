@@ -1,5 +1,5 @@
 import { obtenerMensaje } from '../../lib/mensajes'
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/admin/bloques-admin.css'
 
 // Recuadro morado con una idea o consejo para el administrador.

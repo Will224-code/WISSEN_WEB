@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/publicacion/estrellas.css'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import '../../styles/componentes/publicacion/estrellas.css'
 
 const MAXIMO = 5
 const POSICIONES = [1, 2, 3, 4, 5]

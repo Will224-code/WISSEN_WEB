@@ -1,9 +1,9 @@
 import { useRef } from 'react'
-import { obtenerMensaje } from '../lib/mensajes'
-import { esImagenPermitida } from '../lib/imagenes/validarImagen'
-import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import { maximoImagenes } from '../services/publicaciones'
-import '../styles/componentes/formularios/selector-imagenes.css'
+import { obtenerMensaje } from '../../lib/mensajes'
+import { esImagenPermitida } from '../../lib/imagenes/validarImagen'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import { maximoImagenes } from '../../services/publicaciones'
+import '../../styles/componentes/formularios/selector-imagenes.css'
 
 // Elige hasta 10 imágenes. La primera es la principal.
 // imagenes: [{ clave, url, archivo? }]  (archivo existe solo en las nuevas; las ya guardadas solo traen url)

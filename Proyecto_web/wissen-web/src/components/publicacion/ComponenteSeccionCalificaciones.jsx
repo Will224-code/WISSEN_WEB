@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
-import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
-import ComponenteSelectorEstrellas from '../ComponenteSelectorEstrellas'
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
+import ComponenteSelectorEstrellas from './ComponenteSelectorEstrellas'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { useCarga } from '../../lib/useCarga'
 import {
     calificarPublicacion,

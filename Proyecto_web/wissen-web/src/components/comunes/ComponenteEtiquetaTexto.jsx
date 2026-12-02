@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/comunes/etiqueta.css'
+import '../../styles/componentes/comunes/etiqueta.css'
 
 // Dato corto, como el «chip» del boceto.
 // variante: categoria (con ícono de etiqueta) | tipo (Producto / Servicio) | rol (píldora: Maestro, Hijo)

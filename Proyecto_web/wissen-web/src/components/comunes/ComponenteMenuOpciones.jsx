@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/comunes/menu-opciones.css'
+import '../../styles/componentes/comunes/menu-opciones.css'
 
 // Botón ⋮ que abre un menú flotante. Se cierra al pulsar fuera o con Escape.
 // opciones: [{ etiqueta, alPulsar, peligro, icono? }]

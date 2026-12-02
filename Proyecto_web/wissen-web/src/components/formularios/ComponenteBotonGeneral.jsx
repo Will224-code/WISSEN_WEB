@@ -1,4 +1,4 @@
-import '../styles/componentes/formularios/boton.css'
+import '../../styles/componentes/formularios/boton.css'
 
 // variante: primario | confirmar | peligro | opciones | secundario | suave |
 //           contorno | contorno-peligro | texto

@@ -1,4 +1,4 @@
-import '../styles/componentes/formularios/opcion.css'
+import '../../styles/componentes/formularios/opcion.css'
 
 // Opción de una lista de elección única (radio con aspecto de ficha).
 // nombre: grupo · valor · marcada · alCambiar(valor)

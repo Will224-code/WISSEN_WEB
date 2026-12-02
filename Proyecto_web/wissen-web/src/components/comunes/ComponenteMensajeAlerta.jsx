@@ -1,5 +1,5 @@
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo.jsx'
-import '../styles/componentes/comunes/mensajes.css'
+import '../../styles/componentes/comunes/mensajes.css'
 
 // Error en línea. Si no hay mensaje, no dibuja nada.
 export default function ComponenteMensajeAlerta({ mensaje, children, className = '' }) {

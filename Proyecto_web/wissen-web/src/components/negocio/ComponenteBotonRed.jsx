@@ -1,5 +1,5 @@
-import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
-import '../styles/componentes/negocio/redes.css'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import '../../styles/componentes/negocio/redes.css'
 
 const NOMBRE_RED = { facebook: 'Facebook', instagram: 'Instagram', twitter: 'Twitter' }
 

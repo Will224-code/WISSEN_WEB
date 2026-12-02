@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/estructura/encabezado-seccion.css'
 
 // Migas de pan: Catálogo › Brownies.

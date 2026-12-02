@@ -1,4 +1,4 @@
-import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import '../../styles/componentes/estructura/marca.css'
 
 // Logo de libreta + «Wissen». tinta: versión para fondo de papel.
