@@ -6,7 +6,7 @@ import '../styles/piezas/galeria.css'
 // imagenes: [{ url_imagen, orden }] (se ordenan por orden)
 export default function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
     const [posicion, setPosicion] = useState(0)
-    const lista = [...imagenes].sort((a, b) => a.orden - b.orden)
+    const lista = [...imagenes].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
     const total = lista.length
     const actual = Math.min(posicion, Math.max(total - 1, 0))
 

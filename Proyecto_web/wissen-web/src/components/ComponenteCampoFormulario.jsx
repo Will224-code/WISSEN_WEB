@@ -38,9 +38,9 @@ export default function ComponenteCampoFormulario({
         control = (
             <select {...comunes}>
                 {marcador && <option value="">{marcador}</option>}
-                {opciones.map((o) => {
-                    const valor = typeof o === 'string' ? o : o.valor
-                    const texto = typeof o === 'string' ? o : o.etiqueta
+                {opciones.map((opcion) => {
+                    const valor = typeof opcion === 'string' ? opcion : opcion.valor
+                    const texto = typeof opcion === 'string' ? opcion : opcion.etiqueta
                     return (
                         <option key={valor} value={valor}>
                             {texto}

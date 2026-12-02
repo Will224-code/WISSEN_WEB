@@ -39,7 +39,7 @@ export default function PaginaPanelAdministrador() {
     const iniciales = useCarga(contarRegistrosAdministracion).datos
     const [actualizados, setActualizados] = useState({})
 
-    const actual = SECCIONES.find((s) => s.id === seccion)
+    const actual = SECCIONES.find((seccionPanel) => seccionPanel.id === seccion)
 
     const alAvisar = useCallback((codigo, datos) => setAviso(obtenerMensaje(codigo, datos)), [])
     const alContar = useCallback(
@@ -50,10 +50,10 @@ export default function PaginaPanelAdministrador() {
     // Sección desconocida
     if (!actual) return <PaginaNoEncontrada />
 
-    const pestanas = SECCIONES.map((s) => ({
-        id: s.id,
-        etiqueta: s.etiqueta,
-        contador: s.contador ? (actualizados[s.id] ?? iniciales?.[s.id]) : undefined,
+    const pestanas = SECCIONES.map((seccionPanel) => ({
+        id: seccionPanel.id,
+        etiqueta: seccionPanel.etiqueta,
+        contador: seccionPanel.contador ? (actualizados[seccionPanel.id] ?? iniciales?.[seccionPanel.id]) : undefined,
     }))
     const { Componente } = actual
 

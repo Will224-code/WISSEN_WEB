@@ -51,8 +51,8 @@ export default function ComponenteTarjetaCredencial({ negocio }) {
                             <div className="credencial__etiqueta">Redes sociales</div>
                             {redes.length > 0 ? (
                                 <div className="credencial__redes">
-                                    {redes.map((r) => (
-                                        <ComponenteBotonRed key={r.red} red={r.red} enlace={r.enlace} />
+                                    {redes.map((redNegocio) => (
+                                        <ComponenteBotonRed key={redNegocio.red} red={redNegocio.red} enlace={redNegocio.enlace} />
                                     ))}
                                 </div>
                             ) : (

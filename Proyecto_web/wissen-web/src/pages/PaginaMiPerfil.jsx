@@ -41,8 +41,8 @@ export default function PaginaMiPerfil() {
     const [errorSalir, setErrorSalir] = useState('')
 
     const nombreCompletoUsuario = obtenerNombreCompleto(usuario)
-    const lista = negocios ?? []
-    const negocioElegido = lista.find((n) => String(n.id_negocio) === idElegido)
+    const listaNegocios = negocios ?? []
+    const negocioElegido = listaNegocios.find((negocioDeLista) => String(negocioDeLista.id_negocio) === idElegido)
 
     async function cerrarSesion() {
         setErrorSalir('')
@@ -78,11 +78,11 @@ export default function PaginaMiPerfil() {
     }
 
     const opcionesMenu = [{ etiqueta: 'Añadir un negocio', alPulsar: () => navegar('/negocio/nuevo') }]
-    if (lista.length > 0) {
+    if (listaNegocios.length > 0) {
         opcionesMenu.push({ etiqueta: 'Eliminar un negocio', alPulsar: () => setPaso('elegir'), peligro: true })
     }
 
-    const datos = [
+    const datosPerfil = [
         ['Matrícula', usuario.matricula],
         ['Carrera', usuario.licenciatura],
         ['Semestre', usuario.semestre],
@@ -99,7 +99,7 @@ export default function PaginaMiPerfil() {
                         <div className="mi-perfil__identidad">
                             <h1 className="mi-perfil__nombre">{nombreCompletoUsuario}</h1>
                             <dl className="mi-perfil__lista">
-                                {datos.map(([etiqueta, valor]) => (
+                                {datosPerfil.map(([etiqueta, valor]) => (
                                     <div key={etiqueta} className="mi-perfil__dato">
                                         <dt>{etiqueta}</dt>
                                         <dd>{valor ?? '—'}</dd>
@@ -134,17 +134,17 @@ export default function PaginaMiPerfil() {
                                     <ComponenteBotonGeneral onClick={recargar}>Reintentar</ComponenteBotonGeneral>
                                 </div>
                             )}
-                            {!cargando && !error && lista.length === 0 && (
+                            {!cargando && !error && listaNegocios.length === 0 && (
                                 <ComponenteMensajeVacio
                                     mensaje="VAC-04"
                                     accion={{ etiqueta: 'Añadir un negocio', alPulsar: () => navegar('/negocio/nuevo') }}
                                 />
                             )}
-                            {lista.length > 0 && (
+                            {listaNegocios.length > 0 && (
                                 <ul className="mi-perfil__filas">
-                                    {lista.map((n) => (
-                                        <li key={n.id_negocio}>
-                                            <ComponenteFilaNegocio negocio={n} alPulsar={() => navegar(`/mi-negocio/${n.id_negocio}/entrar`)} />
+                                    {listaNegocios.map((negocioDeLista) => (
+                                        <li key={negocioDeLista.id_negocio}>
+                                            <ComponenteFilaNegocio negocio={negocioDeLista} alPulsar={() => navegar(`/mi-negocio/${negocioDeLista.id_negocio}/entrar`)} />
                                         </li>
                                     ))}
                                 </ul>
@@ -158,7 +158,7 @@ export default function PaginaMiPerfil() {
                 <ComponenteVentanaEleccion
                     titulo="¿Qué negocio quieres eliminar?"
                     texto="Elige el negocio que se va a eliminar."
-                    opciones={lista.map((n) => ({ valor: n.id_negocio, etiqueta: n.nombre }))}
+                    opciones={listaNegocios.map((negocioDeLista) => ({ valor: negocioDeLista.id_negocio, etiqueta: negocioDeLista.nombre }))}
                     alContinuar={(valor) => {
                         setIdElegido(valor)
                         setPaso('confirmar')
@@ -181,7 +181,7 @@ export default function PaginaMiPerfil() {
                                 placeholder="••••••••"
                                 autoComplete="off"
                                 value={contrasena}
-                                onChange={(e) => setContrasena(e.target.value)}
+                                onChange={(evento) => setContrasena(evento.target.value)}
                                 aria-invalid={errorEliminar ? 'true' : undefined}
                             />
                             <ComponenteMensajeAlerta mensaje={errorEliminar} />

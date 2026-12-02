@@ -27,17 +27,17 @@ export default function PaginaIngresoNegocio() {
 
     // Trae el negocio y comprueba que sea de quien tiene la sesión abierta
     const cargar = useCallback(async () => {
-        const [{ datos: negocio, error: e1 }, { datos: mios, error: e2 }] = await Promise.all([
+        const [{ datos: negocio, error: e1 }, { datos: misNegocios, error: e2 }] = await Promise.all([
             obtenerNegocio({ idNegocio: id }),
             listarMisNegocios(),
         ])
         if (e1 || e2) return { datos: null, error: e1 || e2 }
-        const esMio = (mios ?? []).some((n) => String(n.id_negocio) === String(id))
+        const esMio = (misNegocios ?? []).some((negocioDeLista) => String(negocioDeLista.id_negocio) === String(id))
         return { datos: { negocio, esMio }, error: null }
     }, [id])
     const { datos, error: errorCarga, cargando, recargar } = useCarga(cargar)
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         setError('')
         if (!contrasena) {
@@ -67,7 +67,7 @@ export default function PaginaIngresoNegocio() {
             <ComponenteBarraSuperior variante="perfil" />
             <ComponenteEstructuraPagina>
                 <div className="ingreso-negocio">
-                    <ComponenteTarjetaBase como="form" onSubmit={alEnviar} noValidate>
+                    <ComponenteTarjetaBase como="form" onSubmit={enviarFormulario} noValidate>
                         {errorCarga || !datos ? (
                             <div className="ingreso-negocio__cabecera">
                                 <ComponenteMensajeAlerta mensaje={errorCarga} />
@@ -91,7 +91,7 @@ export default function PaginaIngresoNegocio() {
                                     placeholder="••••••••"
                                     autoComplete="off"
                                     value={contrasena}
-                                    onChange={(e) => setContrasena(e.target.value)}
+                                    onChange={(evento) => setContrasena(evento.target.value)}
                                     aria-invalid={error ? 'true' : undefined}
                                 />
                                 <ComponenteMensajeAlerta mensaje={error} />

@@ -32,7 +32,7 @@ function buscarCampoInvalido({ nombre, precio, descripcion, imagenes }) {
 
 // Convierte las imagenes guardadas de una publicacion en la lista que usa el selector
 function crearImagenesIniciales(publicacion) {
-    const imagenesGuardadas = [...(publicacion?.imagen_publicacion ?? [])].sort((a, b) => a.orden - b.orden)
+    const imagenesGuardadas = [...(publicacion?.imagen_publicacion ?? [])].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
     return imagenesGuardadas.map((imagen) => ({ clave: `g-${imagen.url_imagen}`, url: imagen.url_imagen }))
 }
 

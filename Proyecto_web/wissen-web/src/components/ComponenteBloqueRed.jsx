@@ -34,7 +34,7 @@ export default function ComponenteBloqueRed({ nombre, enlaces, alCambiar, alLleg
                         aria-label={`Enlace ${posicion + 1} de ${nombre}`}
                         placeholder={`https://enlace-de-${nombre.toLowerCase()}`}
                         value={enlace}
-                        onChange={(e) => cambiarEnlace(posicion, e.target.value)}
+                        onChange={(evento) => cambiarEnlace(posicion, evento.target.value)}
                     />
                 ))}
             </div>

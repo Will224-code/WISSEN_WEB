@@ -91,8 +91,8 @@ export default function PaginaConfiguracionNegocio() {
                                     <h2 className="configuracion-negocio__subtitulo">Redes sociales</h2>
                                     {redes.length > 0 ? (
                                         <div className="configuracion-negocio__redes">
-                                            {redes.map((r) => (
-                                                <ComponenteBotonRed key={r.red} red={r.red} enlace={r.enlace} />
+                                            {redes.map((redNegocio) => (
+                                                <ComponenteBotonRed key={redNegocio.red} red={redNegocio.red} enlace={redNegocio.enlace} />
                                             ))}
                                         </div>
                                     ) : (

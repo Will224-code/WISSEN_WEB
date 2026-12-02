@@ -20,15 +20,15 @@ export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
     const [aEliminar, setAEliminar] = useState(null)
 
     const { datos, error, cargando, recargar } = useCarga(listarUsuarios)
-    const usuarios = (datos ?? []).filter((u) => u.rol !== rolAdministrador)
+    const usuarios = (datos ?? []).filter((usuario) => usuario.rol !== rolAdministrador)
 
     useEffect(() => {
-        if (datos) alContar(datos.filter((u) => u.rol !== rolAdministrador).length)
+        if (datos) alContar(datos.filter((usuario) => usuario.rol !== rolAdministrador).length)
     }, [datos, alContar])
 
     const consulta = texto.trim().toLowerCase()
     const visibles = usuarios.filter(
-        (u) => obtenerNombreCompleto(u).toLowerCase().includes(consulta) || (u.matricula ?? '').toLowerCase().includes(consulta),
+        (usuario) => obtenerNombreCompleto(usuario).toLowerCase().includes(consulta) || (usuario.matricula ?? '').toLowerCase().includes(consulta),
     )
 
     function alTerminarBaja() {
@@ -52,15 +52,15 @@ export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
                 ) : (
                     <ComponenteTarjetaBase className="panel-admin__tarjeta">
                         <ul className="panel-admin__lista">
-                            {visibles.map((u) => (
+                            {visibles.map((usuario) => (
                                 <ComponenteFilaLista
-                                    key={u.id_usuario}
+                                    key={usuario.id_usuario}
                                     forma="avatar"
-                                    foto={u.foto_perfil}
-                                    titulo={obtenerNombreCompleto(u)}
-                                    secundario={`Matrícula ${u.matricula}`}
+                                    foto={usuario.foto_perfil}
+                                    titulo={obtenerNombreCompleto(usuario)}
+                                    secundario={`Matrícula ${usuario.matricula}`}
                                     opciones={[
-                                        { etiqueta: 'Eliminar usuario', icono: 'basura', peligro: true, alPulsar: () => setAEliminar(u) },
+                                        { etiqueta: 'Eliminar usuario', icono: 'basura', peligro: true, alPulsar: () => setAEliminar(usuario) },
                                     ]}
                                 />
                             ))}

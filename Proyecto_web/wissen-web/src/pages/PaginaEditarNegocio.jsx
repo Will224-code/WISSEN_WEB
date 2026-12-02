@@ -29,7 +29,7 @@ const REDES = [
 function enlacesIniciales(redesGuardadas = []) {
     const resultado = {}
     for (const { red } of REDES) {
-        const enlaces = redesGuardadas.filter((r) => r.red?.toLowerCase() === red && r.enlace).map((r) => r.enlace)
+        const enlaces = redesGuardadas.filter((redGuardada) => redGuardada.red?.toLowerCase() === red && redGuardada.enlace).map((redGuardada) => redGuardada.enlace)
         resultado[red] = enlaces.length > 0 ? enlaces : ['']
     }
     return resultado
@@ -54,7 +54,7 @@ function FormularioNegocio({ negocio, categorias }) {
         marcarError(foto.elegir(archivo))
     }
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         limpiarErrores()
 
@@ -93,10 +93,10 @@ function FormularioNegocio({ negocio, categorias }) {
         navegar(volver)
     }
 
-    const opciones = categorias.map((c) => ({ valor: String(c.id_categoria), etiqueta: c.nombre }))
+    const opciones = categorias.map((categoria) => ({ valor: String(categoria.id_categoria), etiqueta: categoria.nombre }))
 
     return (
-        <ComponenteTarjetaBase como="form" className="editar-negocio" onSubmit={alEnviar} noValidate>
+        <ComponenteTarjetaBase como="form" className="editar-negocio" onSubmit={enviarFormulario} noValidate>
             <div className="editar-negocio__cabecera">
                 <ComponenteImagenEditable
                     para="negocio"
@@ -113,7 +113,7 @@ function FormularioNegocio({ negocio, categorias }) {
                     <ComponenteCampoFormulario
                         etiqueta="Nombre del negocio"
                         value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
+                        onChange={(evento) => setNombre(evento.target.value)}
                         aria-invalid={obtenerAriaInvalido('nombre')}
                     />
                     <ComponenteCampoFormulario
@@ -121,7 +121,7 @@ function FormularioNegocio({ negocio, categorias }) {
                         inputMode="tel"
                         autoComplete="tel"
                         value={telefono}
-                        onChange={(e) => setTelefono(e.target.value)}
+                        onChange={(evento) => setTelefono(evento.target.value)}
                         aria-invalid={obtenerAriaInvalido('telefono')}
                     />
                     <ComponenteCampoFormulario
@@ -129,14 +129,14 @@ function FormularioNegocio({ negocio, categorias }) {
                         tipo="lista"
                         opciones={opciones}
                         value={idCategoria}
-                        onChange={(e) => setIdCategoria(e.target.value)}
+                        onChange={(evento) => setIdCategoria(evento.target.value)}
                         aria-invalid={obtenerAriaInvalido('categoria')}
                     />
                     <ComponenteCampoFormulario
                         etiqueta="Descripción"
                         tipo="area"
                         value={descripcion}
-                        onChange={(e) => setDescripcion(e.target.value)}
+                        onChange={(evento) => setDescripcion(evento.target.value)}
                     />
                 </div>
 

@@ -8,10 +8,10 @@ import ComponenteTarjetaBase from '../components/ComponenteTarjetaBase'
 import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstructuraPagina'
 import { useAuth } from '../context/useAuth'
 import { buscarLicenciatura, LICENCIATURAS } from '../lib/licenciaturas'
-import { obtenerMensaje } from '../lib/mensajes'
 import { useFoto } from '../lib/useFoto'
 import { modificarUsuario } from '../services/usuarios'
 import { useErroresFormulario } from '../lib/useErroresFormulario'
+import { buscarErrorCamposPerfil } from '../lib/validacionCampos'
 import '../styles/paginas/editar-perfil.css'
 
 // Campos que se revisan, en el orden del formulario (FRM-01 avisa del primero que falte)
@@ -30,7 +30,7 @@ export default function PaginaEditarPerfil() {
     const { usuario, refrescar } = useAuth()
     const foto = useFoto(usuario.foto_perfil)
 
-    const [datos, setDatos] = useState({
+    const [datosFormulario, setDatosFormulario] = useState({
         nombre: usuario.nombre ?? '',
         apellidoPaterno: usuario.apellido_paterno ?? '',
         apellidoMaterno: usuario.apellido_materno ?? '',
@@ -41,29 +41,19 @@ export default function PaginaEditarPerfil() {
     const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
-    const cambiar = (id) => (evento) => setDatos((previo) => ({ ...previo, [id]: evento.target.value }))
+    const cambiarCampo = (id) => (evento) => setDatosFormulario((previo) => ({ ...previo, [id]: evento.target.value }))
 
     function elegirFoto(archivo) {
         marcarError(foto.elegir(archivo), '')
     }
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         limpiarErrores()
 
-        // FRM-01: el primer campo que falte
-        const faltante = CAMPOS.find((c) => !String(datos[c.id]).trim())
-        if (faltante) {
-            marcarError(obtenerMensaje('FRM-01', { campo: faltante.nombre }), faltante.id)
-            return
-        }
-
-        // FRM-02: edad y semestre deben ser números enteros
-        const noEntero = CAMPOS.find(
-            (c) => (c.id === 'edad' || c.id === 'semestre') && !/^\d+$/.test(String(datos[c.id]).trim()),
-        )
-        if (noEntero) {
-            marcarError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }), noEntero.id)
+        const errorCampos = buscarErrorCamposPerfil(CAMPOS, datosFormulario)
+        if (errorCampos) {
+            marcarError(errorCampos.textoError, errorCampos.idCampo)
             return
         }
 
@@ -79,12 +69,12 @@ export default function PaginaEditarPerfil() {
         // El servicio pide «licenciatura»; en pantalla se llama «Carrera» y se guarda en minúsculas
         const { error: errorGuardar } = await modificarUsuario({
             idUsuario: usuario.id_usuario,
-            nombre: datos.nombre.trim(),
-            apellidoPaterno: datos.apellidoPaterno.trim(),
-            apellidoMaterno: datos.apellidoMaterno.trim(),
-            edad: Number(datos.edad),
-            licenciatura: datos.carrera.toLowerCase(),
-            semestre: Number(datos.semestre),
+            nombre: datosFormulario.nombre.trim(),
+            apellidoPaterno: datosFormulario.apellidoPaterno.trim(),
+            apellidoMaterno: datosFormulario.apellidoMaterno.trim(),
+            edad: Number(datosFormulario.edad),
+            licenciatura: datosFormulario.carrera.toLowerCase(),
+            semestre: Number(datosFormulario.semestre),
             fotoPerfil: url,
         })
 
@@ -101,7 +91,7 @@ export default function PaginaEditarPerfil() {
 
     return (
         <ComponenteEstructuraPagina>
-            <ComponenteTarjetaBase como="form" className="editar-perfil" onSubmit={alEnviar} noValidate>
+            <ComponenteTarjetaBase como="form" className="editar-perfil" onSubmit={enviarFormulario} noValidate>
                 <div className="editar-perfil__cabecera">
                     <ComponenteImagenEditable
                         para="usuario"
@@ -115,21 +105,21 @@ export default function PaginaEditarPerfil() {
 
                 <ComponenteCampoFormulario
                     etiqueta="Nombre(s)"
-                    value={datos.nombre}
-                    onChange={cambiar('nombre')}
+                    value={datosFormulario.nombre}
+                    onChange={cambiarCampo('nombre')}
                     aria-invalid={obtenerAriaInvalido('nombre')}
                 />
                 <div className="fila-campos">
                     <ComponenteCampoFormulario
                         etiqueta="Apellido paterno"
-                        value={datos.apellidoPaterno}
-                        onChange={cambiar('apellidoPaterno')}
+                        value={datosFormulario.apellidoPaterno}
+                        onChange={cambiarCampo('apellidoPaterno')}
                         aria-invalid={obtenerAriaInvalido('apellidoPaterno')}
                     />
                     <ComponenteCampoFormulario
                         etiqueta="Apellido materno"
-                        value={datos.apellidoMaterno}
-                        onChange={cambiar('apellidoMaterno')}
+                        value={datosFormulario.apellidoMaterno}
+                        onChange={cambiarCampo('apellidoMaterno')}
                         aria-invalid={obtenerAriaInvalido('apellidoMaterno')}
                     />
                 </div>
@@ -146,8 +136,8 @@ export default function PaginaEditarPerfil() {
                         tipo="numero"
                         min="1"
                         step="1"
-                        value={datos.edad}
-                        onChange={cambiar('edad')}
+                        value={datosFormulario.edad}
+                        onChange={cambiarCampo('edad')}
                         aria-invalid={obtenerAriaInvalido('edad')}
                     />
                 </div>
@@ -158,8 +148,8 @@ export default function PaginaEditarPerfil() {
                         tipo="lista"
                         marcador="Elige una carrera"
                         opciones={LICENCIATURAS}
-                        value={datos.carrera}
-                        onChange={cambiar('carrera')}
+                        value={datosFormulario.carrera}
+                        onChange={cambiarCampo('carrera')}
                         aria-invalid={obtenerAriaInvalido('carrera')}
                     />
                     <ComponenteCampoFormulario
@@ -167,8 +157,8 @@ export default function PaginaEditarPerfil() {
                         tipo="numero"
                         min="1"
                         step="1"
-                        value={datos.semestre}
-                        onChange={cambiar('semestre')}
+                        value={datosFormulario.semestre}
+                        onChange={cambiarCampo('semestre')}
                         aria-invalid={obtenerAriaInvalido('semestre')}
                     />
                 </div>

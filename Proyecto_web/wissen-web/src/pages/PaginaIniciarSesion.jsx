@@ -21,7 +21,7 @@ export default function PaginaIniciarSesion() {
     const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         limpiarErrores()
 
@@ -68,14 +68,14 @@ export default function PaginaIniciarSesion() {
                     ))}
                 </div>
 
-                <form className="libreta__formulario" onSubmit={alEnviar} noValidate>
+                <form className="libreta__formulario" onSubmit={enviarFormulario} noValidate>
                     <h2 className="libreta__subtitulo">Iniciar sesión</h2>
                     <ComponenteCampoFormulario
                         etiqueta="Matrícula"
                         placeholder="Escribe tu matrícula"
                         autoComplete="username"
                         value={matricula}
-                        onChange={(e) => setMatricula(e.target.value)}
+                        onChange={(evento) => setMatricula(evento.target.value)}
                         aria-invalid={obtenerAriaInvalido('matricula')}
                     />
                     <ComponenteCampoFormulario
@@ -84,7 +84,7 @@ export default function PaginaIniciarSesion() {
                         placeholder="••••••••"
                         autoComplete="current-password"
                         value={contrasena}
-                        onChange={(e) => setContrasena(e.target.value)}
+                        onChange={(evento) => setContrasena(evento.target.value)}
                         aria-invalid={obtenerAriaInvalido('contrasena')}
                     />
                     <ComponenteMensajeAlerta mensaje={mensajeError} />

@@ -9,6 +9,7 @@ import { useAuth } from '../context/useAuth'
 import { LICENCIATURAS } from '../lib/licenciaturas'
 import { obtenerMensaje } from '../lib/mensajes'
 import { useErroresFormulario } from '../lib/useErroresFormulario'
+import { buscarErrorCamposPerfil } from '../lib/validacionCampos'
 import '../styles/paginas/registro.css'
 
 // Orden de los campos = orden en que se revisa cuál falta (FRM-01)
@@ -23,7 +24,7 @@ const CAMPOS =  [
     { id: 'contrasena', nombre: 'Contraseña' },
 ]
 
-const VACIO = Object.fromEntries(CAMPOS.map((c) => [c.id, '']))
+const VACIO = Object.fromEntries(CAMPOS.map((campo) => [campo.id, '']))
 
 // Pantalla 3 · /registro · solo visitante
 export default function PaginaRegistro() {
@@ -31,46 +32,36 @@ export default function PaginaRegistro() {
     const ubicacion = useLocation()
     const { registrar } = useAuth()
 
-    const [datos, setDatos] = useState(VACIO)
+    const [datosFormulario, setDatosFormulario] = useState(VACIO)
     const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
-    const cambiar = (id) => (evento) => setDatos((previo) => ({ ...previo, [id]: evento.target.value }))
+    const cambiarCampo = (id) => (evento) => setDatosFormulario((previo) => ({ ...previo, [id]: evento.target.value }))
     // La matrícula solo lleva números: se quita cualquier otro carácter al escribir o pegar
     const cambiarMatricula = (evento) =>
-        setDatos((previo) => ({ ...previo, matricula: evento.target.value.replace(/\D/g, '') }))
+        setDatosFormulario((previo) => ({ ...previo, matricula: evento.target.value.replace(/\D/g, '') }))
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         limpiarErrores()
 
-        // FRM-01: el primer campo que falte
-        const faltante = CAMPOS.find((c) => !String(datos[c.id]).trim())
-        if (faltante) {
-            marcarError(obtenerMensaje('FRM-01', { campo: faltante.nombre }), faltante.id)
-            return
-        }
-
-        // FRM-02: edad y semestre deben ser números enteros (no 18.5 ni -3)
-        const noEntero = CAMPOS.find(
-            (c) => (c.id === 'edad' || c.id === 'semestre') && !/^\d+$/.test(String(datos[c.id]).trim()),
-        )
-        if (noEntero) {
-            marcarError(obtenerMensaje('FRM-02', { campo: noEntero.nombre }), noEntero.id)
+        const errorCampos = buscarErrorCamposPerfil(CAMPOS, datosFormulario)
+        if (errorCampos) {
+            marcarError(errorCampos.textoError, errorCampos.idCampo)
             return
         }
 
         setEnviando(true)
         // El servicio pide «licenciatura»; en pantalla se llama «Carrera»
         const { error: errorRegistro } = await registrar({
-            nombre: datos.nombre.trim(),
-            apellidoPaterno: datos.apellidoPaterno.trim(),
-            apellidoMaterno: datos.apellidoMaterno.trim(),
-            matricula: datos.matricula.trim(),
-            edad: Number(datos.edad),
-            licenciatura: datos.carrera,
-            semestre: Number(datos.semestre),
-            contrasena: datos.contrasena,
+            nombre: datosFormulario.nombre.trim(),
+            apellidoPaterno: datosFormulario.apellidoPaterno.trim(),
+            apellidoMaterno: datosFormulario.apellidoMaterno.trim(),
+            matricula: datosFormulario.matricula.trim(),
+            edad: Number(datosFormulario.edad),
+            licenciatura: datosFormulario.carrera,
+            semestre: Number(datosFormulario.semestre),
+            contrasena: datosFormulario.contrasena,
         })
         setEnviando(false)
 
@@ -84,30 +75,30 @@ export default function PaginaRegistro() {
 
     return (
         <ComponenteEstructuraPagina>
-            <ComponenteTarjetaBase como="form" className="registro" onSubmit={alEnviar} noValidate>
+            <ComponenteTarjetaBase como="form" className="registro" onSubmit={enviarFormulario} noValidate>
                 <h1 className="registro__titulo">Crea una cuenta</h1>
 
                 <ComponenteCampoFormulario
                     etiqueta="Nombre(s)"
                     placeholder="Tu nombre o nombres"
                     autoComplete="given-name"
-                    value={datos.nombre}
-                    onChange={cambiar('nombre')}
+                    value={datosFormulario.nombre}
+                    onChange={cambiarCampo('nombre')}
                     aria-invalid={obtenerAriaInvalido('nombre')}
                 />
                 <div className="fila-campos">
                     <ComponenteCampoFormulario
                         etiqueta="Apellido paterno"
                         placeholder="Apellido paterno"
-                        value={datos.apellidoPaterno}
-                        onChange={cambiar('apellidoPaterno')}
+                        value={datosFormulario.apellidoPaterno}
+                        onChange={cambiarCampo('apellidoPaterno')}
                         aria-invalid={obtenerAriaInvalido('apellidoPaterno')}
                     />
                     <ComponenteCampoFormulario
                         etiqueta="Apellido materno"
                         placeholder="Apellido materno"
-                        value={datos.apellidoMaterno}
-                        onChange={cambiar('apellidoMaterno')}
+                        value={datosFormulario.apellidoMaterno}
+                        onChange={cambiarCampo('apellidoMaterno')}
                         aria-invalid={obtenerAriaInvalido('apellidoMaterno')}
                     />
                 </div>
@@ -118,7 +109,7 @@ export default function PaginaRegistro() {
                         placeholder="00000000"
                         autoComplete="username"
                         inputMode="numeric"
-                        value={datos.matricula}
+                        value={datosFormulario.matricula}
                         onChange={cambiarMatricula}
                         aria-invalid={obtenerAriaInvalido('matricula')}
                     />
@@ -128,8 +119,8 @@ export default function PaginaRegistro() {
                         placeholder="18"
                         min="1"
                         step="1"
-                        value={datos.edad}
-                        onChange={cambiar('edad')}
+                        value={datosFormulario.edad}
+                        onChange={cambiarCampo('edad')}
                         aria-invalid={obtenerAriaInvalido('edad')}
                     />
                 </div>
@@ -140,8 +131,8 @@ export default function PaginaRegistro() {
                         tipo="lista"
                         marcador="Elige una carrera"
                         opciones={LICENCIATURAS}
-                        value={datos.carrera}
-                        onChange={cambiar('carrera')}
+                        value={datosFormulario.carrera}
+                        onChange={cambiarCampo('carrera')}
                         aria-invalid={obtenerAriaInvalido('carrera')}
                     />
                     <ComponenteCampoFormulario
@@ -150,8 +141,8 @@ export default function PaginaRegistro() {
                         placeholder="1"
                         min="1"
                         step="1"
-                        value={datos.semestre}
-                        onChange={cambiar('semestre')}
+                        value={datosFormulario.semestre}
+                        onChange={cambiarCampo('semestre')}
                         aria-invalid={obtenerAriaInvalido('semestre')}
                     />
                 </div>
@@ -160,8 +151,8 @@ export default function PaginaRegistro() {
                     tipo="contrasena"
                     placeholder="••••••••"
                     autoComplete="new-password"
-                    value={datos.contrasena}
-                    onChange={cambiar('contrasena')}
+                    value={datosFormulario.contrasena}
+                    onChange={cambiarCampo('contrasena')}
                     aria-invalid={obtenerAriaInvalido('contrasena')}
                 />
                 <ComponenteMensajeAlerta mensaje={mensajeError} />

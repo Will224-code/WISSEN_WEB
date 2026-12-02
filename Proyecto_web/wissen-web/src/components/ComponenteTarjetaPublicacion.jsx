@@ -5,7 +5,7 @@ import '../styles/piezas/tarjeta-publicacion.css'
 // La imagen principal es la de orden menor.
 function obtenerImagenPrincipal(imagenes) {
     if (!imagenes || imagenes.length === 0) return null
-    const ordenadas = [...imagenes].sort((a, b) => a.orden - b.orden)
+    const ordenadas = [...imagenes].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
     return ordenadas[0].url_imagen || null
 }
 

@@ -20,7 +20,7 @@ export function useCarga(cargar) {
         }
     }, [solicitud])
 
-    const recargar = useCallback(() => setVersion((v) => v + 1), [])
+    const recargar = useCallback(() => setVersion((versionAnterior) => versionAnterior + 1), [])
     const cargando = resultado.solicitud !== solicitud
 
     return {

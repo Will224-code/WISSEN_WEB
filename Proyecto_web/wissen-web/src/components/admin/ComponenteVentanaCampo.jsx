@@ -36,7 +36,7 @@ export default function ComponenteVentanaCampo({
                 etiqueta={etiqueta}
                 placeholder={marcador}
                 value={valor}
-                onChange={(e) => setValor(e.target.value)}
+                onChange={(evento) => setValor(evento.target.value)}
                 autoFocus
                 disabled={enviando}
             />

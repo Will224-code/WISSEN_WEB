@@ -34,15 +34,15 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
     }
 
     function quitar(clave) {
-        const quitada = imagenes.find((i) => i.clave === clave)
+        const quitada = imagenes.find((imagen) => imagen.clave === clave)
         if (quitada?.archivo) URL.revokeObjectURL(quitada.url)
         alError?.('')
-        alCambiar(imagenes.filter((i) => i.clave !== clave))
+        alCambiar(imagenes.filter((imagen) => imagen.clave !== clave))
     }
 
     function hacerPrincipal(clave) {
-        const elegida = imagenes.find((i) => i.clave === clave)
-        alCambiar([elegida, ...imagenes.filter((i) => i.clave !== clave)])
+        const elegida = imagenes.find((imagen) => imagen.clave === clave)
+        alCambiar([elegida, ...imagenes.filter((imagen) => imagen.clave !== clave)])
     }
 
     const lleno = imagenes.length >= maximoImagenes

@@ -28,15 +28,15 @@ export default function ComponenteVentanaEleccion({
             alCerrar={alCancelar}
             contenido={
                 <div className="ventana-eleccion" role="radiogroup" aria-label={titulo}>
-                    {opciones.map((o) => (
+                    {opciones.map((opcion) => (
                         <ComponenteSelectorOpcion
-                            key={o.valor}
+                            key={opcion.valor}
                             nombre={nombre}
-                            valor={String(o.valor)}
-                            marcada={elegida === String(o.valor)}
+                            valor={String(opcion.valor)}
+                            marcada={elegida === String(opcion.valor)}
                             alCambiar={setElegida}
                         >
-                            {o.etiqueta}
+                            {opcion.etiqueta}
                         </ComponenteSelectorOpcion>
                     ))}
                 </div>

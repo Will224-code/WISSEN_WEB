@@ -25,7 +25,7 @@ export default function PaginaAnadirNegocio() {
     const { mensajeError, marcarError, limpiarErrores, obtenerAriaInvalido } = useErroresFormulario()
     const [enviando, setEnviando] = useState(false)
 
-    async function alEnviar(evento) {
+    async function enviarFormulario(evento) {
         evento.preventDefault()
         limpiarErrores()
 
@@ -50,20 +50,20 @@ export default function PaginaAnadirNegocio() {
         navegar('/perfil')
     }
 
-    const opciones = (categorias ?? []).map((c) => ({ valor: String(c.id_categoria), etiqueta: c.nombre }))
+    const opciones = (categorias ?? []).map((categoria) => ({ valor: String(categoria.id_categoria), etiqueta: categoria.nombre }))
 
     return (
         <>
             <ComponenteEstructuraPagina>
                 <div className="anadir-negocio">
-                    <ComponenteTarjetaBase como="form" className="anadir-negocio__tarjeta" onSubmit={alEnviar} noValidate>
+                    <ComponenteTarjetaBase como="form" className="anadir-negocio__tarjeta" onSubmit={enviarFormulario} noValidate>
                         {cargando && <ComponenteIndicadorCargando />}
                         <h1 className="anadir-negocio__titulo">Añadir negocio</h1>
                         <ComponenteCampoFormulario
                             etiqueta="Nombre del negocio"
                             placeholder="Nombre de tu negocio"
                             value={nombre}
-                            onChange={(e) => setNombre(e.target.value)}
+                            onChange={(evento) => setNombre(evento.target.value)}
                             aria-invalid={obtenerAriaInvalido('nombre')}
                         />
                         <ComponenteCampoFormulario
@@ -72,7 +72,7 @@ export default function PaginaAnadirNegocio() {
                             inputMode="tel"
                             autoComplete="tel"
                             value={telefono}
-                            onChange={(e) => setTelefono(e.target.value)}
+                            onChange={(evento) => setTelefono(evento.target.value)}
                             aria-invalid={obtenerAriaInvalido('telefono')}
                         />
                         <ComponenteCampoFormulario
@@ -81,7 +81,7 @@ export default function PaginaAnadirNegocio() {
                             placeholder="••••••••"
                             autoComplete="new-password"
                             value={contrasena}
-                            onChange={(e) => setContrasena(e.target.value)}
+                            onChange={(evento) => setContrasena(evento.target.value)}
                             aria-invalid={obtenerAriaInvalido('contrasena')}
                         />
                         <ComponenteCampoFormulario
@@ -90,7 +90,7 @@ export default function PaginaAnadirNegocio() {
                             marcador="Elige una categoría"
                             opciones={opciones}
                             value={idCategoria}
-                            onChange={(e) => setIdCategoria(e.target.value)}
+                            onChange={(evento) => setIdCategoria(evento.target.value)}
                             disabled={Boolean(errorCategorias)}
                             aria-invalid={obtenerAriaInvalido('categoria')}
                         />

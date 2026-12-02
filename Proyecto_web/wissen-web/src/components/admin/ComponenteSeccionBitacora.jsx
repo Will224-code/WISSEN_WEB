@@ -7,9 +7,9 @@ import { useCarga } from '../../lib/useCarga'
 import { listarBitacora } from '../../services/administracion'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
-function formatearFecha(fecha) {
-    const date = new Date(fecha)
-    return Number.isNaN(date.getTime()) ? fecha : date.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
+function formatearFechaHora(fecha) {
+    const fechaComoDato = new Date(fecha)
+    return Number.isNaN(fechaComoDato.getTime()) ? fecha : fechaComoDato.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
 }
 
 // «Qué se eliminó»: el tipo de baja y el dato que la identifica
@@ -28,7 +28,7 @@ export default function ComponenteSeccionBitacora({ alContar }) {
 
     const consulta = texto.trim().toLowerCase()
     const visibles = (bajas ?? []).filter((baja) =>
-        `${queSeElimino(baja)} ${baja.administrador ?? ''} ${formatearFecha(baja.fecha)}`.toLowerCase().includes(consulta),
+        `${queSeElimino(baja)} ${baja.administrador ?? ''} ${formatearFechaHora(baja.fecha)}`.toLowerCase().includes(consulta),
     )
 
     return (
@@ -54,7 +54,7 @@ export default function ComponenteSeccionBitacora({ alContar }) {
                                 <li key={baja.id_bitacora ?? `${baja.fecha}-${posicion}`} className="panel-admin__fila-bitacora">
                                     <span className="panel-admin__bitacora-grande">{queSeElimino(baja)}</span>
                                     <span>{baja.administrador}</span>
-                                    <span className="panel-admin__bitacora-fecha">{formatearFecha(baja.fecha)}</span>
+                                    <span className="panel-admin__bitacora-fecha">{formatearFechaHora(baja.fecha)}</span>
                                 </li>
                             ))}
                         </ul>

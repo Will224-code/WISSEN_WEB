@@ -16,19 +16,19 @@ export default function ComponenteMenuPestanas({
             role="tablist"
             aria-label={etiqueta}
         >
-            {pestanas.map((p) => {
-                const esActiva = p.id === activa
+            {pestanas.map((pestana) => {
+                const esActiva = pestana.id === activa
                 return (
                     <button
-                        key={p.id}
+                        key={pestana.id}
                         type="button"
                         role="tab"
                         aria-selected={esActiva}
                         className={['pestanas__boton', esActiva && 'es-activa'].filter(Boolean).join(' ')}
-                        onClick={() => alElegir?.(p.id)}
+                        onClick={() => alElegir?.(pestana.id)}
                     >
-                        {p.etiqueta}
-                        {p.contador !== undefined && <span className="pestanas__contador">{p.contador}</span>}
+                        {pestana.etiqueta}
+                        {pestana.contador !== undefined && <span className="pestanas__contador">{pestana.contador}</span>}
                     </button>
                 )
             })}

@@ -43,7 +43,7 @@ export default function PaginaDetallePublicacionNegocio() {
         volver()
     }
 
-    const imagenes = [...(publicacion?.imagen_publicacion ?? [])].sort((a, b) => a.orden - b.orden)
+    const imagenes = [...(publicacion?.imagen_publicacion ?? [])].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
     const fecha = publicacion
         ? new Date(publicacion.fecha_creacion).toLocaleDateString('es-MX', {
                 day: 'numeric',
