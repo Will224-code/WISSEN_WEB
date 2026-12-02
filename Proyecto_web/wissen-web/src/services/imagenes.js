@@ -12,7 +12,7 @@ import { crearRutaImagen, separarUrlImagen } from '../lib/imagenes/rutasImagen';
 const BUCKETS = {
     perfil: 'fotos_perfil',
     negocio: 'fotos_negocio',
-    producto: 'imagenes_publicacion',
+    producto: 'imagen_productos',
 }
 
 
