@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
 import ComponenteCampoFormulario from '../ComponenteCampoFormulario'
-import ComponenteFilaNegocio from '../ComponenteFilaNegocio'
+import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
+import ComponenteImagenNegocio from '../ComponenteImagenNegocio'
 import ComponenteIndicadorCargando from '../ComponenteIndicadorCargando'
 import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
 import ComponenteMensajeAviso from '../ComponenteMensajeAviso'
@@ -13,6 +14,7 @@ import ComponenteVentanaEleccion from '../ComponenteVentanaEleccion'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useCarga } from '../../lib/useCarga'
 import { eliminarNegocio, listarMisNegocios } from '../../services/negocios'
+import '../../styles/componentes/negocio/fila-negocio.css'
 import '../../styles/paginas/usuario/mi-perfil.css'
 
 // Pasos del flujo de eliminar un negocio: sin flujo → elegir el negocio → confirmar con su contrasena
@@ -96,10 +98,20 @@ export default function ComponenteSeccionMisNegocios() {
                         <ul className="mi-perfil__filas">
                             {listaNegocios.map((negocio) => (
                                 <li key={negocio.id_negocio}>
-                                    <ComponenteFilaNegocio
-                                        negocio={negocio}
-                                        alPulsar={() => navegar(`/mi-negocio/${negocio.id_negocio}/entrar`)}
-                                    />
+                                    <button
+                                        type="button"
+                                        className="fila-negocio fila-negocio--boton"
+                                        onClick={() => navegar(`/mi-negocio/${negocio.id_negocio}/entrar`)}
+                                    >
+                                        <ComponenteImagenNegocio foto={negocio.foto_negocio} />
+                                        <span className="fila-negocio__datos">
+                                            <span className="fila-negocio__nombre">{negocio.nombre}</span>
+                                            {negocio.categoria?.nombre && (
+                                                <span className="fila-negocio__categoria">{negocio.categoria.nombre}</span>
+                                            )}
+                                        </span>
+                                        <ComponenteIconoSimbolo nombre="siguiente" />
+                                    </button>
                                 </li>
                             ))}
                         </ul>

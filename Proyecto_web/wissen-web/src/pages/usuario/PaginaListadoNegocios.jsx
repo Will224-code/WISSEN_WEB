@@ -6,13 +6,14 @@ import ComponenteBotonGeneral from '../../components/ComponenteBotonGeneral'
 import ComponenteIndicadorCargando from '../../components/ComponenteIndicadorCargando'
 import ComponenteEncabezadoSeccion from '../../components/estructura/ComponenteEncabezadoSeccion'
 import ComponenteMensajeVacio from '../../components/ComponenteMensajeVacio'
-import ComponenteTarjetaNegocio from '../../components/ComponenteTarjetaNegocio'
+import ComponenteImagenNegocio from '../../components/ComponenteImagenNegocio'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/filtros'
 import { useCarga } from '../../lib/useCarga'
 import { listarCategorias } from '../../services/categorias'
 import { listarNegocios } from '../../services/negocios'
+import '../../styles/componentes/negocio/tarjeta-negocio.css'
 import '../../styles/paginas/usuario/catalogo.css'
 
 // Pantalla 27 · /negocios · todos. Orden: el de registro (lo da el servicio).
@@ -73,11 +74,22 @@ export default function PaginaListadoNegocios() {
                     {negocios.length > 0 && (
                         <div className="rejilla-negocios">
                             {negocios.map((negocio) => (
-                                <ComponenteTarjetaNegocio
+                                <button
                                     key={negocio.id_negocio}
-                                    negocio={negocio}
-                                    alPulsar={(negocio) => navegar(`/negocio/${negocio.id_negocio}`)}
-                                />
+                                    type="button"
+                                    className="tarjeta-negocio"
+                                    onClick={() => navegar(`/negocio/${negocio.id_negocio}`)}
+                                >
+                                    <ComponenteImagenNegocio
+                                        foto={negocio.foto_negocio}
+                                        tamano="grande"
+                                        className="tarjeta-negocio__foto"
+                                    />
+                                    <span className="tarjeta-negocio__nombre">{negocio.nombre}</span>
+                                    {negocio.categoria?.nombre && (
+                                        <span className="tarjeta-negocio__categoria">{negocio.categoria.nombre}</span>
+                                    )}
+                                </button>
                             ))}
                         </div>
                     )}

@@ -1,8 +1,9 @@
 import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
 import ComponenteTarjetaComentario from '../ComponenteTarjetaComentario'
-import ComponenteSelectorOrden from '../ComponenteSelectorOrden'
+import { ordenComentariosAntiguos, ordenComentariosRecientes } from '../../lib/constantes'
 import { obtenerMensaje } from '../../lib/mensajes'
+import '../../styles/componentes/formularios/campo.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Lista de comentarios de una publicacion.
@@ -32,7 +33,13 @@ export default function ComponenteSeccionComentarios({
                 <h2 className="detalle__subtitulo">
                     Comentarios <span className="detalle__nota">({listaComentarios.length})</span>
                 </h2>
-                <ComponenteSelectorOrden valor={orden} alCambiar={alCambiarOrden} />
+                <label className="ordenar">
+                    Ordenar por
+                    <select className="ordenar__lista" value={orden} onChange={(evento) => alCambiarOrden(evento.target.value)}>
+                        <option value={ordenComentariosRecientes}>Más recientes</option>
+                        <option value={ordenComentariosAntiguos}>Más antiguos</option>
+                    </select>
+                </label>
             </div>
 
             <ComponenteMensajeAlerta mensaje={errorAccion} />

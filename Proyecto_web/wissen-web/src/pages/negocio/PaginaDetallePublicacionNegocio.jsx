@@ -2,12 +2,12 @@ import { useCallback, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import ComponenteMensajeAlerta from '../../components/ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from '../../components/ComponenteBotonGeneral'
+import ComponenteVentanaBase from '../../components/ComponenteVentanaBase'
 import ComponenteIndicadorCargando from '../../components/ComponenteIndicadorCargando'
 import ComponenteDatoContacto from '../../components/ComponenteDatoContacto'
 import ComponenteIconoSimbolo from '../../components/ComponenteIconoSimbolo'
 import ComponenteTarjetaBase from '../../components/ComponenteTarjetaBase'
 import ComponenteVentanaConfirmacion from '../../components/ComponenteVentanaConfirmacion'
-import ComponenteVentanaOpciones from '../../components/ComponenteVentanaOpciones'
 import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
 import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
 import { useCarga } from '../../lib/useCarga'
@@ -120,11 +120,23 @@ export default function PaginaDetallePublicacionNegocio() {
             </ComponenteEstructuraPagina>
 
             {ventana === 'opciones' && (
-                <ComponenteVentanaOpciones
-                    alModificar={() => navegar(`/mi-negocio/${id}/publicacion/${pid}/editar`)}
-                    alEliminar={() => setVentana('eliminar')}
-                    alCancelar={() => setVentana(null)}
-                />
+                <ComponenteVentanaBase
+                    icono="opciones"
+                    tono="morado"
+                    titulo="Opciones de la publicación"
+                    texto="¿Qué quieres hacer con esta publicación?"
+                    alCerrar={() => setVentana(null)}
+                >
+                    <ComponenteBotonGeneral onClick={() => navegar(`/mi-negocio/${id}/publicacion/${pid}/editar`)}>
+                        Modificar
+                    </ComponenteBotonGeneral>
+                    <ComponenteBotonGeneral variante="peligro" onClick={() => setVentana('eliminar')}>
+                        Eliminar
+                    </ComponenteBotonGeneral>
+                    <ComponenteBotonGeneral variante="contorno" onClick={() => setVentana(null)}>
+                        Cancelar
+                    </ComponenteBotonGeneral>
+                </ComponenteVentanaBase>
             )}
             {ventana === 'eliminar' && (
                 <ComponenteVentanaConfirmacion

@@ -2,13 +2,13 @@ import ComponenteBotonRed from '../ComponenteBotonRed'
 import ComponenteDatoContacto from '../ComponenteDatoContacto'
 import ComponenteEtiquetaTexto from '../ComponenteEtiquetaTexto'
 import ComponenteImagenGaleria from '../ComponenteImagenGaleria'
-import ComponenteEstructuraHoja from '../estructura/ComponenteEstructuraHoja'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
-import ComponenteDatoPrecio from '../ComponenteDatoPrecio'
 import ComponenteTarjetaBase from '../ComponenteTarjetaBase'
 import { formatearFecha } from '../../lib/formatoFecha'
+import { formatearPrecio } from '../../lib/formatoPrecio'
 import { primeraDeCadaRed } from '../../lib/redes'
 import { enlaceWhatsApp } from '../../lib/whatsapp'
+import '../../styles/componentes/estructura/hoja.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Hoja con la galeria, los datos de la publicacion y la tarjeta del vendedor.
@@ -23,16 +23,17 @@ export default function ComponenteSeccionInformacionPublicacion({
     alPulsarContacto,
 }) {
     const negocio = publicacion.negocio ?? {}
+    const textoPrecio = formatearPrecio(publicacion.precio)
     const redesNegocio = primeraDeCadaRed(negocio.red_social_negocio)
 
     return (
-        <ComponenteEstructuraHoja className="detalle__hoja">
+        <div className="hoja detalle__hoja">
             <ComponenteImagenGaleria imagenes={publicacion.imagen_publicacion} />
 
             <div className="detalle__info">
                 <h1 className="detalle__nombre">{publicacion.nombre}</h1>
                 <div className="detalle__datos">
-                    <ComponenteDatoPrecio valor={publicacion.precio} />
+                    {textoPrecio && <span className="precio">{textoPrecio}</span>}
                     {publicacion.tipo && <ComponenteEtiquetaTexto variante="tipo">{publicacion.tipo}</ComponenteEtiquetaTexto>}
                     {negocio.categoria?.nombre && <ComponenteEtiquetaTexto variante="categoria">{negocio.categoria.nombre}</ComponenteEtiquetaTexto>}
                 </div>
@@ -69,6 +70,6 @@ export default function ComponenteSeccionInformacionPublicacion({
                     )}
                 </ComponenteTarjetaBase>
             </div>
-        </ComponenteEstructuraHoja>
+        </div>
     )
 }
