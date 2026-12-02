@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Boton from './Boton'
-import Opcion from './Opcion'
+import Opcion from './Opcion.jsx'
 import Ventana from './Ventana'
 import '../styles/piezas/ventana-eleccion.css'
 
