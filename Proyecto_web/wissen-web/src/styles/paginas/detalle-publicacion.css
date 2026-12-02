@@ -47,44 +47,11 @@
   padding: var(--esp-3) var(--esp-4);
 }
 
-.detalle__negocio {
+.detalle__redes {
   display: flex;
-  align-items: center;
-  gap: var(--esp-3);
-  padding: var(--esp-3) var(--esp-2);
-  border-bottom: var(--borde) dashed var(--c-linea);
-  border-radius: var(--rad-control);
-  color: var(--c-tinta);
-  text-decoration: none;
-}
-
-.detalle__negocio:hover {
-  background: var(--c-azul-claro);
-}
-
-.detalle__negocio-icono {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: var(--alto-control-chico);
-  height: var(--alto-control-chico);
-  border-radius: var(--rad-control);
-  background: var(--c-campo);
-}
-
-.detalle__negocio-texto {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.detalle__ver {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--esp-1);
-  color: var(--c-azul);
-  font-size: var(--tam-apoyo);
-  font-weight: var(--peso-fuerte);
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  padding-bottom: var(--esp-2);
 }
 
 /* Calificaciones | comentarios (una columna en celular) */

@@ -9,16 +9,16 @@ import FotoNegocio from '../components/FotoNegocio'
 import Icono from '../components/Icono'
 import Tarjeta from '../components/Tarjeta'
 import VentanaConfirmacion from '../components/VentanaConfirmacion'
-import BarraNegocio from '../components/estructura/BarraNegocio'
+import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { useAuth } from '../context/useAuth'
 import { obtenerMensaje } from '../lib/mensajes'
+import { primeraDeCadaRed } from '../lib/redes'
 import { useCarga } from '../lib/useCarga'
 import { useNegocioAbierto } from '../lib/useNegocioAbierto'
 import { obtenerNegocio } from '../services/negocios'
 import '../styles/paginas/configuracion-negocio.css'
 
-const REDES = ['facebook', 'instagram', 'twitter']
 
 // Pantalla 16 · /mi-negocio/:id/configuracion · vendedor con el negocio abierto
 // «Modificar» (pantalla 17) está recortada: el botón no se muestra.
@@ -42,13 +42,11 @@ export default function ConfiguracionNegocio() {
 
   const dueno = [usuario?.nombre, usuario?.apellido_paterno, usuario?.apellido_materno].filter(Boolean).join(' ')
   // Solo el primer enlace de cada red (decisión 9.1)
-  const redes = REDES.map((red) =>
-    (datos?.red_social_negocio ?? []).find((r) => r.red?.toLowerCase() === red && r.enlace),
-  ).filter(Boolean)
+  const redes = primeraDeCadaRed(datos?.red_social_negocio)
 
   return (
     <>
-      <BarraNegocio negocio={negocio} variante="panel" activa="configuracion" />
+      <BarraSuperior variante="negocio" negocio={negocio} activa="configuracion" />
       <Pagina>
         <Tarjeta className="configuracion-negocio">
           {cargando && <Cargando />}
@@ -111,6 +109,10 @@ export default function ConfiguracionNegocio() {
                 <Boton variante="contorno-peligro" onClick={() => setPreguntarSalida(true)}>
                   <Icono nombre="salir" /> Salir del negocio
                 </Boton>
+              </div>
+
+              <div className="configuracion-negocio__modificar">
+                <Boton onClick={() => navegar(`/mi-negocio/${datos.id_negocio}/configuracion/editar`)}>Modificar</Boton>
               </div>
             </>
           )}

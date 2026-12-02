@@ -24,6 +24,8 @@ Cómo se construye la aplicación: qué páginas hay, qué se hace cada día y c
 
 | Fecha | Entrada |
 |---|---|
-| 01-dic-2026 | [Panel de administrador](bitacora-de-actualizaciones/2026-12-01-panel-de-administrador.md) |
+| 01-dic-2026 | [Persona S · Panel de administrador, fotos y páginas de edición](bitacora-de-actualizaciones/2026-12-01-persona-S.md) · William Enrique Caamal Caamal |
+| 01-dic-2026 | [Persona A · Cuenta del usuario y panel del vendedor](bitacora-de-actualizaciones/2026-12-01-persona-A.md) · Kevin Jesus Canul Coba |
+| 01-dic-2026 | [Persona B · Catálogo, detalle y negocios](bitacora-de-actualizaciones/2026-12-01-persona-B.md) · Edwin Roberto |
 | 30-nov-2026 | [Estructuras, sesión y rutas](bitacora-de-actualizaciones/2026-11-30-estructuras-sesion-y-rutas.md) |
 | 30-nov-2026 | [`lib/` y `services/`](bitacora-de-actualizaciones/2026-11-30-lib-y-services.md) |

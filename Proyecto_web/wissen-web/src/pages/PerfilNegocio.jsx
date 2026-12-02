@@ -6,12 +6,14 @@ import Cargando from '../components/Cargando'
 import Credencial from '../components/Credencial'
 import EstadoVacio from '../components/EstadoVacio'
 import Icono from '../components/Icono'
-import Ruta from '../components/Ruta'
+import Ruta from '../components/estructura/Ruta'
 import TarjetaPublicacion from '../components/TarjetaPublicacion'
+import VentanaBaja from '../components/admin/VentanaBaja'
+import ZonaBaja from '../components/admin/ZonaBaja'
 import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { obtenerMensaje } from '../lib/mensajes'
-import { obtenerNegocio } from '../services/negocios'
+import { darBajaNegocio, obtenerNegocio } from '../services/negocios'
 import { listarPublicaciones } from '../services/publicaciones'
 import NoEncontrada from './NoEncontrada'
 import '../styles/paginas/perfil-negocio.css'
@@ -39,12 +41,15 @@ function useConsulta(cargar, version = 0) {
 }
 
 // Pantalla 28 · /negocio/:id · todos
-// modoAdministrador: lo agrega S (pantalla 39). Aquí solo oculta la barra pública.
+// modoAdministrador (pantalla 39, ruta /admin/negocio/:id): barra morada, publicaciones que abren
+// su detalle de administrador y zona de baja del negocio.
 export default function PerfilNegocio({ modoAdministrador = false }) {
   const { id } = useParams()
   const navegar = useNavigate()
   const ubicacion = useLocation()
   const [versionPublicaciones, setVersionPublicaciones] = useState(0)
+  // Modo administrador: baja pendiente de confirmar
+  const [bajaNegocio, setBajaNegocio] = useState(false)
 
   const pedirNegocio = useCallback(() => obtenerNegocio({ idNegocio: id }), [id])
   const negocio = useConsulta(pedirNegocio)
@@ -82,15 +87,22 @@ export default function PerfilNegocio({ modoAdministrador = false }) {
   }
 
   // «Volver»: a la página anterior; si se abrió directo, al listado
+  const listado = modoAdministrador ? '/admin/negocios' : '/negocios'
   function volver() {
-    if (ubicacion.key === 'default') navegar('/negocios')
+    if (ubicacion.key === 'default') navegar(listado)
     else navegar(-1)
   }
+
+  const barra = modoAdministrador ? (
+    <BarraSuperior variante="administrador-detalle" alVolver={() => navegar('/admin/negocios')} />
+  ) : (
+    <BarraSuperior variante="catalogo" activa="negocios" />
+  )
 
   if (negocio.cargando) {
     return (
       <>
-        {!modoAdministrador && <BarraSuperior variante="catalogo" activa="negocios" />}
+        {barra}
         <Pagina>
           <div className="perfil-negocio__cargando">
             <Cargando />
@@ -106,13 +118,13 @@ export default function PerfilNegocio({ modoAdministrador = false }) {
 
   return (
     <>
-      {!modoAdministrador && <BarraSuperior variante="catalogo" activa="negocios" />}
+      {barra}
       <Pagina className="perfil-negocio">
         <div className="perfil-negocio__volver">
           <Boton variante="contorno" chico onClick={volver}>
             <Icono nombre="atras" /> Volver
           </Boton>
-          <Ruta className="perfil-negocio__ruta" pasos={[{ etiqueta: 'Negocios', a: '/negocios' }, { etiqueta: negocio.datos.nombre }]} />
+          <Ruta className="perfil-negocio__ruta" pasos={[{ etiqueta: 'Negocios', a: listado }, { etiqueta: negocio.datos.nombre }]} />
         </div>
 
         <Credencial negocio={negocio.datos} />
@@ -142,7 +154,7 @@ export default function PerfilNegocio({ modoAdministrador = false }) {
                 <TarjetaPublicacion
                   key={publicacion.id_publicacion}
                   publicacion={publicacion}
-                  alPulsar={(p) => navegar(`/publicacion/${p.id_publicacion}`)}
+                  alPulsar={(p) => navegar(`${modoAdministrador ? '/admin/publicacion' : '/publicacion'}/${p.id_publicacion}`)}
                 />
               ))}
             </div>
@@ -157,7 +169,29 @@ export default function PerfilNegocio({ modoAdministrador = false }) {
             </div>
           )}
         </div>
+
+        {modoAdministrador && (
+          <ZonaBaja
+            texto={
+              hayMas || primera.cargando || primera.error
+                ? 'Se borrarán también sus publicaciones.'
+                : `Se borrarán también sus ${publicaciones.length} publicaciones.`
+            }
+            textoBoton="Eliminar negocio"
+            alPulsar={() => setBajaNegocio(true)}
+          />
+        )}
       </Pagina>
+
+      {modoAdministrador && bajaNegocio && (
+        <VentanaBaja
+          tipo="negocio"
+          nombre={negocio.datos.nombre}
+          ejecutar={() => darBajaNegocio({ idNegocio: negocio.datos.id_negocio })}
+          alTerminar={() => navegar('/admin/negocios', { state: { aviso: 'AVI-02' } })}
+          alCancelar={() => setBajaNegocio(false)}
+        />
+      )}
     </>
   )
 }

@@ -1,12 +1,20 @@
 import { Route, Routes } from 'react-router-dom'
+import AnadirNegocio from '../pages/AnadirNegocio'
 import Catalogo from '../pages/Catalogo'
 import ConfiguracionNegocio from '../pages/ConfiguracionNegocio'
 import DetallePublicacion from '../pages/DetallePublicacion'
+import DetallePublicacionNegocio from '../pages/DetallePublicacionNegocio'
+import EditarNegocio from '../pages/EditarNegocio'
+import EditarPerfil from '../pages/EditarPerfil'
+import FormularioPublicacion from '../pages/FormularioPublicacion'
+import IngresoNegocio from '../pages/IngresoNegocio'
 import IniciarSesion from '../pages/IniciarSesion'
 import ListadoNegocios from '../pages/ListadoNegocios'
 import Marcador from '../pages/Marcador'
+import MiPerfil from '../pages/MiPerfil'
 import NoEncontrada from '../pages/NoEncontrada'
 import PanelAdministrador from '../pages/admin/PanelAdministrador'
+import PanelNegocio from '../pages/PanelNegocio'
 import PerfilNegocio from '../pages/PerfilNegocio'
 import Registro from '../pages/Registro'
 import RutaProtegida from './RutaProtegida.jsx'
@@ -32,35 +40,36 @@ export default function AppRutas() {
       <Route path="/negocio/:id" element={<PerfilNegocio />} />
 
       {/* Usuario con sesión */}
-      <Route path="/perfil" element={protegida('usuario', <Marcador titulo="Mi perfil" conSalir />)} />
-      <Route path="/perfil/editar" element={protegida('usuario', <Marcador titulo="Editar perfil" />)} />
-      <Route path="/negocio/nuevo" element={protegida('usuario', <Marcador titulo="Añadir negocio" />)} />
+      <Route path="/perfil" element={protegida('usuario', <MiPerfil />)} />
+      <Route path="/perfil/editar" element={protegida('usuario', <EditarPerfil />)} />
+      <Route path="/negocio/nuevo" element={protegida('usuario', <AnadirNegocio />)} />
       <Route
         path="/mi-negocio/:id/entrar"
-        element={protegida('usuario', <Marcador titulo="Ingreso al negocio" />)}
+        element={protegida('usuario', <IngresoNegocio />)}
       />
 
-      {/* Vendedor (negocio abierto) */}
-      <Route path="/mi-negocio/:id" element={protegida('vendedor', <Marcador titulo="Panel del negocio" />)} />
+      {/* Vendedor (negocio abierto). Nivel 'usuario': cada página comprueba el negocio abierto
+          con useNegocioAbierto y, si no coincide (p. ej. al recargar), manda a /entrar del negocio. */}
+      <Route path="/mi-negocio/:id" element={protegida('usuario', <PanelNegocio />)} />
       <Route
         path="/mi-negocio/:id/publicacion/:pid"
-        element={protegida('vendedor', <Marcador titulo="Publicación del negocio" />)}
+        element={protegida('usuario', <DetallePublicacionNegocio />)}
       />
       <Route
         path="/mi-negocio/:id/publicar"
-        element={protegida('vendedor', <Marcador titulo="Nueva publicación" />)}
+        element={protegida('usuario', <FormularioPublicacion />)}
       />
       <Route
         path="/mi-negocio/:id/publicacion/:pid/editar"
-        element={protegida('vendedor', <Marcador titulo="Editar publicación" />)}
+        element={protegida('usuario', <FormularioPublicacion modo="editar" />)}
       />
       <Route
         path="/mi-negocio/:id/configuracion"
-        element={protegida('vendedor', <ConfiguracionNegocio />)}
+        element={protegida('usuario', <ConfiguracionNegocio />)}
       />
       <Route
         path="/mi-negocio/:id/configuracion/editar"
-        element={protegida('vendedor', <Marcador titulo="Editar negocio" />)}
+        element={protegida('usuario', <EditarNegocio />)}
       />
       <Route
         path="/mi-negocio/:id/reportes"
@@ -74,11 +83,11 @@ export default function AppRutas() {
       {/* Administrador */}
       <Route
         path="/admin/publicacion/:id"
-        element={protegida('administrador', <Marcador titulo="Publicación (administrador)" />)}
+        element={protegida('administrador', <DetallePublicacion modoAdministrador />)}
       />
       <Route
         path="/admin/negocio/:id"
-        element={protegida('administrador', <Marcador titulo="Negocio (administrador)" />)}
+        element={protegida('administrador', <PerfilNegocio modoAdministrador />)}
       />
       <Route
         path="/admin/reportes/:pid"

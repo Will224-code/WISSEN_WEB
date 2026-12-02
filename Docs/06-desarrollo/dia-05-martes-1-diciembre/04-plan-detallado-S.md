@@ -24,7 +24,7 @@ Revisa en Supabase y **avisa en el grupo con ✔/✘** (esto evita que A y B pie
 - [ ] Existen las funciones: `dar_de_baja_usuario`, `dar_de_baja_negocio`, `dar_de_baja_publicacion`, `dar_de_baja_comentario`, `eliminar_negocio`, `verificar_contrasena_negocio`, `eliminar_categoria`, `registrar_interaccion`, `agregar_administrador`, `dar_de_baja_administrador` (nombres de [la guía 03](../03-lo-que-llaman-los-servicios.md)).
 - [ ] `verificar_contrasena_negocio` devuelve `boolean`; **dile a A cómo llega** (`datos: true/false` o error).
 - [ ] Hay **datos de prueba**: 3+ negocios, 8+ publicaciones con imágenes, comentarios, una cuenta de cada rol (usuario, vendedor, administrador) y el maestro `00000001`.
-- [ ] **`eliminarImagen` está sin escribir** (`services/imagenes.js`, devuelve `null`). Si sobra tiempo: separar bucket y ruta con `separarUrlImagen` (`lib/imagenes/rutasImagen.js`) y llamar `supabase.storage.from(bucket).remove([ruta])`. No bloquea la entrega.
+- [x] **`eliminarImagen`** ya está escrita en `services/imagenes.js` (separa bucket y ruta y llama a `remove`). Los servicios de publicaciones borran de Storage las imágenes que dejan de usarse.
 
 ## Fase 2 · Panel de administrador · `/admin/:seccion`
 

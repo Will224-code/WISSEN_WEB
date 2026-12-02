@@ -8,7 +8,7 @@ import Icono from '../components/Icono'
 import Tarjeta from '../components/Tarjeta'
 import VentanaConfirmacion from '../components/VentanaConfirmacion'
 import VentanaOpciones from '../components/VentanaOpciones'
-import BarraNegocio from '../components/estructura/BarraNegocio'
+import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { useCarga } from '../lib/useCarga'
 import { useNegocioAbierto } from '../lib/useNegocioAbierto'
@@ -54,7 +54,7 @@ export default function DetallePublicacionNegocio() {
 
   return (
     <>
-      <BarraNegocio negocio={negocio} variante="detalle" />
+      <BarraSuperior variante="negocio" negocio={negocio} />
       <Pagina>
         <Tarjeta className="detalle-negocio">
           {cargando && <Cargando />}
@@ -104,7 +104,7 @@ export default function DetallePublicacionNegocio() {
                 <h2 className="detalle-negocio__subtitulo">Descripción</h2>
                 <p className="detalle-negocio__texto">{publicacion.descripcion}</p>
                 <h2 className="detalle-negocio__subtitulo">Contacto del vendedor</h2>
-                <DatoContacto telefono={negocio.telefono} nota="Es el teléfono del negocio" />
+                <DatoContacto icono="telefono" nota="Es el teléfono del negocio" valor={negocio.telefono} />
                 <div className="detalle-negocio__acciones">
                   <Boton variante="opciones" onClick={() => setVentana('opciones')}>
                     Opciones

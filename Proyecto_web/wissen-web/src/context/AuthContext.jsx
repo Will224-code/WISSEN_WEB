@@ -73,11 +73,12 @@ export function AuthProvider({ children }) {
       entrar,
       registrar,
       salir,
+      refrescar,
       negocioAbierto,
       abrirNegocio,
       cerrarNegocio,
     }),
-    [usuario, cargando, entrar, registrar, salir, negocioAbierto, abrirNegocio, cerrarNegocio],
+    [usuario, cargando, entrar, registrar, salir, refrescar, negocioAbierto, abrirNegocio, cerrarNegocio],
   )
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>

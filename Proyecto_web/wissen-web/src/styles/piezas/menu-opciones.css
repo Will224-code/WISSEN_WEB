@@ -1,4 +1,4 @@
-/* Pieza: MenuOpciones · botón ⋮ con menú flotante */
+/* Pieza: MenuOpciones · botón ⋮ (btn out sm) con menú flotante (.menu del boceto) */
 .menu-opciones {
   position: relative;
   flex: none;
@@ -7,16 +7,24 @@
 .menu-opciones__boton {
   display: grid;
   place-items: center;
-  width: var(--alto-control-chico);
-  height: var(--alto-control-chico);
-  border: 0;
+  min-height: var(--alto-control-chico);
+  padding: 0 var(--esp-3);
+  border: var(--borde) solid var(--c-azul);
   border-radius: var(--rad-control);
-  background: none;
-  color: var(--c-tinta);
+  background: var(--c-blanco);
+  color: var(--c-azul);
 }
 
 .menu-opciones__boton:hover {
-  background: var(--c-campo);
+  filter: brightness(0.95);
+}
+
+.menu-opciones__boton--libre {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
 }
 
 .menu-opciones__lista {
@@ -24,26 +32,28 @@
   top: 100%;
   right: 0;
   z-index: 10;
-  min-width: 180px;
+  min-width: 200px;
   margin: var(--esp-1) 0 0;
-  padding: var(--esp-1);
+  padding: var(--esp-2);
   list-style: none;
   border: var(--borde) solid var(--c-tinta);
-  border-radius: var(--rad-control);
+  border-radius: var(--rad-tarjeta);
   background: var(--c-blanco);
   box-shadow: var(--sombra-flotante);
 }
 
 .menu-opciones__opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
   width: 100%;
-  min-height: var(--alto-control-chico);
+  min-height: var(--alto-control);
   padding: 0 var(--esp-3);
   border: 0;
-  border-radius: var(--rad-ficha);
+  border-radius: var(--rad-control);
   background: none;
   color: var(--c-tinta);
   font-size: var(--tam-apoyo);
-  font-weight: var(--peso-medio);
   text-align: left;
 }
 
@@ -53,4 +63,10 @@
 
 .menu-opciones__opcion.es-peligro {
   color: var(--c-rojo);
+}
+
+/* Con disparador propio (foto editable) el menú se abre hacia la derecha del botón */
+.menu-opciones__boton--libre + .menu-opciones__lista {
+  right: auto;
+  left: 0;
 }

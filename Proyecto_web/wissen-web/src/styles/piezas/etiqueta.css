@@ -1,4 +1,4 @@
-/* Pieza: Etiqueta (chip del boceto) · variantes: categoria, tipo · menta */
+/* Pieza: Etiqueta (chip del boceto) · variantes: categoria, tipo, rol · menta, morado */
 .etiqueta {
   display: inline-flex;
   align-items: center;
@@ -15,4 +15,19 @@
 
 .etiqueta--menta {
   background: var(--c-menta);
+}
+
+/* Variante rol: píldora de tinta (.tag del boceto); morada para el administrador hijo */
+.etiqueta--rol {
+  padding: var(--esp-1) var(--esp-2);
+  border: 0;
+  border-radius: var(--rad-pildora);
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.etiqueta--rol.etiqueta--morado {
+  background: var(--c-morado);
 }

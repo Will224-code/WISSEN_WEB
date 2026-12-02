@@ -1,4 +1,4 @@
-/* Pieza: BarraSuperior · variantes: catalogo, detalle, perfil (móvil primero) */
+/* Pieza: BarraSuperior · variantes: catalogo, detalle, perfil, negocio, administrador, administrador-detalle (móvil primero) */
 .barra-superior {
   display: flex;
   align-items: center;
@@ -69,4 +69,58 @@
     align-self: flex-start;
     margin-top: calc(-1 * var(--esp-3));
   }
+}
+
+/* ---------- Negocio: foto y nombre + pestañas ---------- */
+.barra-superior__identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.barra-superior__nombre {
+  overflow: hidden;
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Administrador: barra morada ---------- */
+.barra-superior--administrador {
+  background: var(--c-morado);
+}
+
+.barra-superior__logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--alto-control-chico);
+  height: var(--alto-control-chico);
+  border-radius: var(--rad-control);
+  background: var(--c-blanco);
+  color: var(--c-morado);
+}
+
+.barra-superior__modo {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+}
+
+/* Botón blanco con texto morado sobre la barra */
+.barra-superior__boton {
+  border-color: var(--c-blanco);
+  background: var(--c-blanco);
+  color: var(--c-morado);
+}
+
+/* En el panel, las pestañas del administrador bajan a su propia fila */
+.barra-superior--panel {
+  row-gap: var(--esp-3);
+}
+
+.barra-superior__pestanas-admin {
+  order: 3;
+  width: 100%;
 }

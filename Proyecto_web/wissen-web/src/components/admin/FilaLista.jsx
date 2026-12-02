@@ -3,27 +3,33 @@ import Icono from '../Icono'
 import MenuOpciones from '../MenuOpciones'
 import '../../styles/piezas/admin/fila-lista.css'
 
-// Fila de las listas del panel de administrador.
-// Inicio: usarAvatar (persona) · foto (imagen) · icono (si no hay foto)
-// alPulsar: la fila entera se pulsa (variante «abre») · opciones: menú ⋮ al final
-// etiquetas: [{ texto, tono }] con tono: azul | amarillo | menta | morado
+// Fila de las listas del administrador (.arow del boceto). Se pone dentro de un <ul>.
+// forma (la imagen del inicio): circulo (foto o ícono) | avatar (persona) | miniatura (imagen rectangular)
+// alPulsar: la fila entera se pulsa (variante --abre) y al pasar el cursor muestra `textoAbre ›`
+// etiquetas: nodos (por ejemplo <Etiqueta>) a la derecha del texto
+// derecha: contenido extra al final (botones, «Protegido»…) · opciones: menú ⋮ [{ etiqueta, alPulsar, peligro, icono }]
 export default function FilaLista({
-  usarAvatar = false,
+  forma = 'circulo',
   foto,
   icono = 'tienda',
   titulo,
   secundario,
   etiquetas = [],
+  derecha,
   opciones,
   alPulsar,
+  textoAbre = 'Ver detalle',
 }) {
-  const inicio = usarAvatar ? (
-    <Avatar foto={foto} />
-  ) : (
-    <span className="fila-lista__imagen">
-      {foto ? <img src={foto} alt="" /> : <Icono nombre={icono} />}
-    </span>
-  )
+  let inicio
+  if (forma === 'avatar') {
+    inicio = <Avatar foto={foto} />
+  } else {
+    inicio = (
+      <span className={`fila-lista__imagen fila-lista__imagen--${forma}`}>
+        {foto ? <img src={foto} alt="" /> : <Icono nombre={icono} />}
+      </span>
+    )
+  }
 
   const contenido = (
     <>
@@ -32,11 +38,17 @@ export default function FilaLista({
         <span className="fila-lista__titulo">{titulo}</span>
         {secundario && <span className="fila-lista__secundario">{secundario}</span>}
       </span>
-      {etiquetas.map((etiqueta) => (
-        <span key={etiqueta.texto} className={`fila-lista__etiqueta fila-lista__etiqueta--${etiqueta.tono ?? 'azul'}`}>
-          {etiqueta.texto}
+      {etiquetas.map((etiqueta, posicion) => (
+        <span key={posicion} className="fila-lista__etiqueta">
+          {etiqueta}
         </span>
       ))}
+      {alPulsar && (
+        <>
+          <span className="fila-lista__ir">{textoAbre}</span>
+          <Icono nombre="siguiente" className="fila-lista__flecha" />
+        </>
+      )}
     </>
   )
 
@@ -49,6 +61,7 @@ export default function FilaLista({
       ) : (
         <div className="fila-lista__principal">{contenido}</div>
       )}
+      {derecha}
       {opciones && opciones.length > 0 && <MenuOpciones opciones={opciones} />}
     </li>
   )

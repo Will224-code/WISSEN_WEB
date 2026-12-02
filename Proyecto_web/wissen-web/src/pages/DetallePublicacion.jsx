@@ -1,32 +1,38 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import Alerta from '../components/Alerta'
+import Aviso from '../components/Aviso'
 import Boton from '../components/Boton'
 import Cargando from '../components/Cargando'
 import Comentario from '../components/Comentario'
-import ContactoVendedor from '../components/ContactoVendedor'
+import BotonRed from '../components/BotonRed'
+import DatoContacto from '../components/DatoContacto'
 import Estrellas from '../components/Estrellas'
 import Etiqueta from '../components/Etiqueta'
 import FormularioComentario from '../components/FormularioComentario'
 import Galeria from '../components/Galeria'
-import Hoja from '../components/Hoja'
+import Hoja from '../components/estructura/Hoja'
 import Icono from '../components/Icono'
 import Ordenar from '../components/Ordenar'
 import Precio from '../components/Precio'
-import Ruta from '../components/Ruta'
+import Ruta from '../components/estructura/Ruta'
 import Tarjeta from '../components/Tarjeta'
 import VentanaConfirmacion from '../components/VentanaConfirmacion'
+import VentanaBaja from '../components/admin/VentanaBaja'
+import ZonaBaja from '../components/admin/ZonaBaja'
 import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { useAuth } from '../context/useAuth'
 import { obtenerMensaje } from '../lib/mensajes'
+import { primeraDeCadaRed } from '../lib/redes'
+import { enlaceWhatsApp } from '../lib/whatsapp'
 import {
   calificarPublicacion,
   obtenerMiCalificacion,
   obtenerPromedioPublicacion,
 } from '../services/calificaciones'
-import { crearComentario, eliminarComentario, listarComentarios } from '../services/comentarios'
-import { obtenerPublicacion } from '../services/publicaciones'
+import { crearComentario, darBajaComentario, eliminarComentario, listarComentarios } from '../services/comentarios'
+import { darBajaPublicacion, obtenerPublicacion } from '../services/publicaciones'
 import { registrarClicPublicacion, registrarVistaPublicacion } from '../services/reportes'
 import NoEncontrada from './NoEncontrada'
 import '../styles/paginas/detalle-publicacion.css'
@@ -52,8 +58,17 @@ function useConsulta(cargar, version = 0) {
   return { datos: cargando ? null : resultado.datos, error: cargando ? '' : resultado.error, cargando }
 }
 
+const formatoFecha = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })
+
+// Nombre del autor de un comentario (como lo muestra la pieza Comentario)
+function nombreAutor(autor) {
+  const nombre = [autor?.nombre, autor?.apellido_paterno].filter(Boolean).join(' ')
+  return nombre || 'un usuario'
+}
+
 // Pantallas 20 y 21 · /publicacion/:id · todos
-// modoAdministrador: lo agrega S (pantalla 38). Aquí solo oculta calificar y comentar.
+// modoAdministrador (pantalla 38, ruta /admin/publicacion/:id): barra morada, sin calificar ni comentar,
+// «Eliminar» en cada comentario y zona de baja de la publicación.
 export default function DetallePublicacion({ modoAdministrador = false }) {
   const { id } = useParams()
   const navegar = useNavigate()
@@ -67,6 +82,10 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
   const [miEleccion, setMiEleccion] = useState(null)
   const [errorCalificar, setErrorCalificar] = useState('')
   const [errorComentarios, setErrorComentarios] = useState('')
+  // Modo administrador: bajas pendientes de confirmar y aviso de éxito
+  const [bajaPublicacion, setBajaPublicacion] = useState(false)
+  const [bajaComentario, setBajaComentario] = useState(null)
+  const [aviso, setAviso] = useState('')
 
   // ---- Datos ----
   const pedirPublicacion = useCallback(() => obtenerPublicacion({ idPublicacion: id }), [id])
@@ -94,11 +113,17 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
     registrarVistaPublicacion({ idPublicacion: id })
   }, [id, modoAdministrador])
 
+  const barra = modoAdministrador ? (
+    <BarraSuperior variante="administrador-detalle" alVolver={() => navegar('/admin/publicaciones')} />
+  ) : (
+    <BarraSuperior variante="detalle" />
+  )
+
   // ---- Estados de la página ----
   if (publicacion.cargando) {
     return (
       <>
-        {!modoAdministrador && <BarraSuperior variante="detalle" />}
+        {barra}
         <Pagina>
           <div className="detalle__cargando">
             <Cargando />
@@ -114,6 +139,7 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
 
   const datos = publicacion.datos
   const negocio = datos.negocio ?? {}
+  const redes = primeraDeCadaRed(negocio.red_social_negocio)
   const esVisitante = !usuario
   const esDueno = Boolean(usuario) && negocio.id_usuario === idUsuario
   // El administrador y el dueño no califican ni comentan
@@ -160,9 +186,16 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
 
   return (
     <>
-      {!modoAdministrador && <BarraSuperior variante="detalle" />}
+      {barra}
       <Pagina className="detalle">
-        <Ruta pasos={[{ etiqueta: 'Catálogo', a: '/' }, { etiqueta: datos.nombre }]} />
+        <Ruta
+          pasos={[
+            modoAdministrador
+              ? { etiqueta: 'Publicaciones', a: '/admin/publicaciones' }
+              : { etiqueta: 'Catálogo', a: '/' },
+            { etiqueta: datos.nombre },
+          ]}
+        />
 
         {/* ---- Publicación ---- */}
         <Hoja className="detalle__hoja">
@@ -175,26 +208,37 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
               {datos.tipo && <Etiqueta variante="tipo">{datos.tipo}</Etiqueta>}
               {negocio.categoria?.nombre && <Etiqueta variante="categoria">{negocio.categoria.nombre}</Etiqueta>}
             </div>
+            {modoAdministrador && datos.fecha_creacion && (
+              <p className="detalle__nota">
+                <Icono nombre="calendario" tamano="chico" /> Publicado el {formatoFecha.format(new Date(datos.fecha_creacion))}
+              </p>
+            )}
             <p className="detalle__descripcion">{datos.descripcion}</p>
 
             <Tarjeta className="detalle__vendedor">
-              <Link className="detalle__negocio" to={`/negocio/${negocio.id_negocio}`}>
-                <span className="detalle__negocio-icono">
-                  <Icono nombre="tienda" />
-                </span>
-                <span className="detalle__negocio-texto">
-                  <span className="detalle__nota">Vendido por</span>
-                  <b>{negocio.nombre}</b>
-                </span>
-                <span className="detalle__ver">
-                  Ver negocio <Icono nombre="siguiente" tamano="chico" />
-                </span>
-              </Link>
-              <ContactoVendedor
-                telefono={negocio.telefono}
-                redes={negocio.red_social_negocio}
-                alPulsarWhatsApp={() => registrarClicPublicacion({ idPublicacion: datos.id_publicacion })}
+              <DatoContacto
+                icono="tienda"
+                nota="Vendido por"
+                valor={negocio.nombre}
+                a={`${modoAdministrador ? '/admin/negocio' : '/negocio'}/${negocio.id_negocio}`}
+                textoIr="Ver negocio"
               />
+              <DatoContacto
+                resaltado
+                icono="telefono"
+                nota="Contacto del vendedor · pulsa para abrir WhatsApp"
+                valor={negocio.telefono}
+                vacio="Sin teléfono"
+                enlace={enlaceWhatsApp(negocio.telefono)}
+                alPulsarEnlace={() => registrarClicPublicacion({ idPublicacion: datos.id_publicacion })}
+              />
+              {redes.length > 0 && (
+                <div className="detalle__redes">
+                  {redes.map((r) => (
+                    <BotonRed key={r.red} red={r.red} enlace={r.enlace} />
+                  ))}
+                </div>
+              )}
             </Tarjeta>
           </div>
         </Hoja>
@@ -257,20 +301,63 @@ export default function DetallePublicacion({ modoAdministrador = false }) {
             )}
 
             {!comentarios.cargando && !comentarios.error && listaComentarios.length === 0 && (
-              <p className="detalle__nota">Aún no hay comentarios</p>
+              <p className="detalle__nota">
+                {modoAdministrador ? obtenerMensaje('VAC-07') : 'Aún no hay comentarios'}
+              </p>
             )}
 
             {listaComentarios.map((comentario) => (
               <Comentario
                 key={comentario.id_comentario}
                 comentario={comentario}
-                variante={!modoAdministrador && idUsuario && comentario.id_usuario === idUsuario ? 'propio' : 'normal'}
+                variante={
+                  modoAdministrador
+                    ? 'administrador'
+                    : idUsuario && comentario.id_usuario === idUsuario
+                      ? 'propio'
+                      : 'normal'
+                }
                 alEliminar={borrarComentario}
+                alDarBaja={setBajaComentario}
               />
             ))}
           </section>
         </Tarjeta>
+
+        {modoAdministrador && (
+          <ZonaBaja
+            texto="Se borrarán también sus imágenes, calificaciones y comentarios."
+            textoBoton="Eliminar publicación"
+            alPulsar={() => setBajaPublicacion(true)}
+          />
+        )}
       </Pagina>
+
+      {modoAdministrador && bajaPublicacion && (
+        <VentanaBaja
+          tipo="publicación"
+          nombre={datos.nombre}
+          ejecutar={() => darBajaPublicacion({ idPublicacion: datos.id_publicacion })}
+          alTerminar={() => navegar('/admin/publicaciones', { state: { aviso: 'AVI-02' } })}
+          alCancelar={() => setBajaPublicacion(false)}
+        />
+      )}
+
+      {modoAdministrador && bajaComentario && (
+        <VentanaBaja
+          tipo="comentario"
+          nombre={`«${bajaComentario.texto}», de ${nombreAutor(bajaComentario.autor)}`}
+          ejecutar={() => darBajaComentario({ idComentario: bajaComentario.id_comentario })}
+          alTerminar={() => {
+            setBajaComentario(null)
+            setAviso(obtenerMensaje('AVI-02'))
+            setVersionComentarios((v) => v + 1)
+          }}
+          alCancelar={() => setBajaComentario(null)}
+        />
+      )}
+
+      <Aviso mensaje={aviso} alCerrar={() => setAviso('')} />
 
       {verAvisoRegistro && (
         <VentanaConfirmacion

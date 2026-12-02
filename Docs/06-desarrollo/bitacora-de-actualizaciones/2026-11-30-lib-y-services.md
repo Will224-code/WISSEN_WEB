@@ -6,6 +6,8 @@ Aquí se anota, por fecha, lo que se fue haciendo en el proyecto. Lo más recien
 
 ## 30 de noviembre de 2026 · Servicios y `lib/`
 
+**Responsable:** William Enrique Caamal Caamal (persona S)
+
 **Qué se hizo:** se escribieron los servicios que hablan con Supabase (`src/services/`) y se ordenó la carpeta de herramientas de apoyo (`src/lib/`). Rama: `rama-will-services`.
 
 ### 1. `src/services/`: los servicios
