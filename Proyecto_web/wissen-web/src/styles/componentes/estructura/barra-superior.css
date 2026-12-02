@@ -1,0 +1,126 @@
+/* Pieza: BarraSuperior · variantes: catalogo, detalle, perfil, negocio, administrador, administrador-detalle (móvil primero) */
+.barra-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  min-height: 64px;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--c-azul);
+  color: var(--c-blanco);
+}
+
+.barra-superior :focus-visible {
+  outline-color: var(--c-amarillo);
+}
+
+.barra-superior__marca {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.barra-superior__titulo {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-superior__sesion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.barra-superior__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-blanco);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-superior__enlace:hover {
+  text-decoration: underline;
+}
+
+/* Las pestañas bajan a su propia fila en el celular */
+.barra-superior__pestanas {
+  order: 3;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .barra-superior {
+    padding: var(--esp-3) var(--esp-5);
+  }
+
+  /* En tableta cuelgan de la barra, como separadores de cuaderno */
+  .barra-superior__pestanas {
+    order: 0;
+    width: auto;
+    align-self: flex-start;
+    margin-top: calc(-1 * var(--esp-3));
+  }
+}
+
+/* ---------- Negocio: foto y nombre + pestañas ---------- */
+.barra-superior__identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.barra-superior__nombre {
+  overflow: hidden;
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Administrador: barra morada ---------- */
+.barra-superior--administrador {
+  background: var(--c-morado);
+}
+
+.barra-superior__logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--alto-control-chico);
+  height: var(--alto-control-chico);
+  border-radius: var(--rad-control);
+  background: var(--c-blanco);
+  color: var(--c-morado);
+}
+
+.barra-superior__modo {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-subtitulo);
+}
+
+/* Botón blanco con texto morado sobre la barra */
+.barra-superior__boton {
+  border-color: var(--c-blanco);
+  background: var(--c-blanco);
+  color: var(--c-morado);
+}
+
+/* En el panel, las pestañas del administrador bajan a su propia fila */
+.barra-superior--panel {
+  row-gap: var(--esp-3);
+}
+
+.barra-superior__pestanas-admin {
+  order: 3;
+  width: 100%;
+}

@@ -1,0 +1,34 @@
+/* Pieza: VentanaCamara (.cam del boceto) · cámara y foto tomada */
+/* El margen inferior y el texto vienen de la ranura «contenido» de Ventana */
+.ventana-camara__zona {
+  text-align: left;
+}
+
+.ventana-camara__marco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rad-tarjeta);
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+}
+
+.ventana-camara__video,
+.ventana-camara__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Círculo guía: dónde queda la cara en la foto cuadrada */
+.ventana-camara__guia {
+  position: relative;
+  width: 46%;
+  aspect-ratio: 1;
+  border: var(--borde) dashed var(--c-linea);
+  border-radius: 50%;
+}

@@ -1,0 +1,153 @@
+/* ========== selector-imagenes ========== */
+/* Pieza: SelectorImagenes · hasta 10 imágenes con miniaturas */
+.selector-imagenes__entrada {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.selector-imagenes__vacio,
+.selector-imagenes__principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rad-tarjeta);
+}
+
+.selector-imagenes__vacio {
+  border: var(--borde) dashed var(--c-azul);
+  background: var(--c-campo);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.selector-imagenes__vacio strong {
+  color: var(--c-azul);
+  font-size: var(--tam-cuerpo);
+}
+
+.selector-imagenes__vacio:hover {
+  background: var(--c-azul-claro);
+}
+
+.selector-imagenes__vacio[aria-invalid="true"] {
+  border-color: var(--c-rojo);
+  background: var(--c-rojo-claro);
+}
+
+.selector-imagenes__principal {
+  position: relative;
+  border: var(--borde) solid var(--c-tinta);
+  background: var(--c-campo);
+}
+
+.selector-imagenes__principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selector-imagenes__cuenta {
+  position: absolute;
+  right: var(--esp-2);
+  bottom: var(--esp-2);
+  padding: 0 var(--esp-2);
+  border-radius: var(--rad-pildora);
+  background: var(--c-velo);
+  color: var(--c-blanco);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.selector-imagenes__miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selector-imagenes__miniatura {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+
+.selector-imagenes__elegir,
+.selector-imagenes__mas {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: var(--borde) solid var(--c-linea);
+  border-radius: var(--rad-control);
+  background: var(--c-campo);
+  color: var(--c-azul);
+}
+
+.selector-imagenes__miniatura.es-principal .selector-imagenes__elegir {
+  border-color: var(--c-azul);
+}
+
+.selector-imagenes__elegir img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selector-imagenes__quitar {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: 50%;
+  background: var(--c-blanco);
+  color: var(--c-rojo);
+}
+
+.selector-imagenes__ayuda {
+  margin: var(--esp-2) 0 0;
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}
+
+
+/* ========== foto-editable ========== */
+/* Pieza: FotoEditable · foto con insignia de cámara que abre el menú de foto */
+.foto-editable {
+  flex: none;
+}
+
+.foto-editable__disparador {
+  position: relative;
+  display: inline-block;
+}
+
+.foto-editable__insignia {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+  pointer-events: none;
+}

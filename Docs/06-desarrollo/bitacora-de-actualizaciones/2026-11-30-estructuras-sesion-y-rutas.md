@@ -1,6 +1,6 @@
 # 30 de noviembre de 2026 · Estructuras de página, sesión, rutas, inicio de sesión y registro
 
-**Persona:** A · **Rama:** `a-base` (se reutilizó la del día 1; ya estaba dentro de `main`) · **Guía que se siguió:** [02-persona-A-estructura-y-sesion.md](../dia-02-sabado-28-noviembre/02-persona-A-estructura-y-sesion.md)
+**Persona:** A (Kevin Jesus Canul Coba) · **Rama:** `a-base` (se reutilizó la del día 1; ya estaba dentro de `main`) · **Guía que se siguió:** [02-persona-A-estructura-y-sesion.md](../plan-de-desarrollo-echo-por-ia/dia-02-sabado-28-noviembre/02-persona-A-estructura-y-sesion.md)
 
 **Qué se hizo:** se construyeron las estructuras de página, la ventana emergente, el contexto de sesión, las rutas protegidas y las páginas **Inicio de sesión** y **Registro**. Todo funciona con una base de datos simulada. **El registro contra Supabase real no se pudo completar** por un error 403 al guardar en la tabla `usuario`; está en el [reporte para S](../dia-02-sabado-28-noviembre/03-reporte-errores-y-pendientes-para-S.md).
 
@@ -42,7 +42,7 @@
 | `context/AuthContext.jsx` | `AuthProvider`: guarda el `usuario` (fila de la tabla `usuario`), el `rol`, `cargando` y el negocio abierto (`negocioAbierto`, `abrirNegocio`, `cerrarNegocio`, solo en memoria). Funciones `entrar`, `registrar` y `salir`. Al abrir la app recupera la sesión. |
 | `context/useAuth.js` | Hook `useAuth()` para usar la sesión desde cualquier componente. |
 | `routes/RutaProtegida.jsx` | Niveles `visitante`, `usuario`, `vendedor` y `administrador`. Sin sesión envía a `/entrar` (y recuerda de dónde venía); con sesión pero sin permiso muestra `SIS-04`. |
-| `routes/AppRutas.jsx` | Todas las rutas de la sección 3 del [documento de desarrollo](../00-documento-de-desarrollo.md). Solo `/entrar` y `/registro` son reales. |
+| `routes/AppRutas.jsx` | Todas las rutas de la sección 3 del [documento de desarrollo](../plan-de-desarrollo-echo-por-ia/00-documento-de-desarrollo.md). Solo `/entrar` y `/registro` son reales. |
 | `App.jsx` (modificado) | Envuelve todo en `BrowserRouter` y `AuthProvider`. |
 
 ### 2.3 Páginas

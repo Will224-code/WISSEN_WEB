@@ -1,0 +1,66 @@
+/* Página: PanelAdministrador · /admin/:seccion · solo coloca las piezas */
+
+/* Contenedor de la lista: lleva position para que Cargando lo cubra */
+.panel-admin__zona {
+  position: relative;
+  min-height: 160px;
+}
+
+/* Todas las filas van dentro de una sola tarjeta (card del boceto) */
+.panel-admin__tarjeta {
+  padding: var(--esp-2) var(--esp-5);
+}
+
+.panel-admin__lista {
+  margin: 0;
+  padding: 0;
+}
+
+.panel-admin__mas {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--esp-4);
+}
+
+/* «Categoría base» y «Protegido» */
+.panel-admin__nota {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+/* Bitácora: filas «Qué se eliminó · Administrador · Fecha» */
+.panel-admin__fila-bitacora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-1);
+  list-style: none;
+  border-bottom: var(--borde) dashed var(--c-linea);
+}
+
+.panel-admin__fila-bitacora:last-child {
+  border-bottom: 0;
+}
+
+.panel-admin__fila-bitacora > span {
+  flex: 1;
+}
+
+.panel-admin__fila-bitacora > .panel-admin__bitacora-grande {
+  flex: 2;
+}
+
+.panel-admin__bitacora-fecha {
+  color: var(--c-suave);
+}
+
+.panel-admin__fila-bitacora--titulos {
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-fuerte);
+  text-transform: uppercase;
+}

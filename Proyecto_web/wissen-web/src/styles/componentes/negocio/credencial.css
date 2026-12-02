@@ -1,0 +1,117 @@
+/* Pieza: Credencial (.credencial del boceto) */
+.credencial {
+  max-width: 900px;
+  margin: var(--esp-4) auto 0;
+  overflow: hidden;
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-ventana);
+  background: var(--c-blanco);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.credencial__franja {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--esp-3) var(--esp-5);
+  background: var(--c-azul);
+  color: var(--c-blanco);
+  font-family: var(--f-titulos);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.04em;
+}
+
+.credencial__franja i {
+  display: block;
+  width: 72px;
+  height: var(--esp-3);
+  border-radius: var(--rad-pildora);
+  background: var(--c-campo);
+}
+
+.credencial__cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--esp-5);
+  padding: var(--esp-4);
+}
+
+/* Foto tipo credencial: rectangular, más alta que ancha */
+.credencial__foto.foto-negocio {
+  width: var(--foto-negocio);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--rad-tarjeta);
+}
+
+.credencial__datos {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.credencial__nombre {
+  display: inline-block;
+  margin: 0;
+  padding: 0 var(--esp-2);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+  background: linear-gradient(transparent 58%, var(--c-amarillo) 58%);
+}
+
+.credencial__descripcion {
+  margin: 0;
+  color: var(--c-suave);
+  white-space: pre-wrap;
+}
+
+.credencial__contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+  width: 100%;
+  padding-top: var(--esp-3);
+  border-top: var(--borde) dashed var(--c-linea);
+}
+
+.credencial__etiqueta {
+  margin-bottom: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-extra);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.credencial__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  color: var(--c-azul);
+  font-weight: var(--peso-extra);
+}
+
+.credencial__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.credencial__suave {
+  color: var(--c-suave);
+}
+
+@media (min-width: 600px) {
+  .credencial__cuerpo {
+    padding: var(--esp-5);
+  }
+
+  .credencial__contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

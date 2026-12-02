@@ -1,0 +1,55 @@
+/* Página: PerfilNegocio (pantalla 28) */
+.perfil-negocio__cargando {
+  position: relative;
+  min-height: 320px;
+}
+
+/* «Volver» y migas en una fila (BarraVolver del boceto) */
+.perfil-negocio__volver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.perfil-negocio__ruta {
+  margin-bottom: 0;
+}
+
+.perfil-negocio__subtitulo {
+  margin: var(--esp-5) 0 var(--esp-3);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-seccion);
+}
+
+.perfil-negocio__cantidad {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.perfil-negocio__publicaciones {
+  position: relative;
+  min-height: 160px;
+}
+
+.perfil-negocio__rejilla > :nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.perfil-negocio__rejilla > :nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.perfil-negocio__rejilla > :hover,
+.perfil-negocio__rejilla > :focus-visible {
+  transform: translateY(-4px);
+}
+
+.perfil-negocio__error,
+.perfil-negocio__mas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-6);
+}

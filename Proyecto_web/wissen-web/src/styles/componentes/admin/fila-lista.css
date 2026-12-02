@@ -1,0 +1,103 @@
+/* Pieza: FilaLista · fila de las listas del administrador (.arow del boceto) · variante: abre */
+.fila-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-1);
+  list-style: none;
+  border-bottom: var(--borde) dashed var(--c-linea);
+}
+
+.fila-lista:last-child {
+  border-bottom: 0;
+}
+
+.fila-lista--abre {
+  border-radius: var(--rad-control);
+}
+
+.fila-lista--abre:hover {
+  background: var(--c-campo);
+}
+
+.fila-lista__principal {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--tam-cuerpo);
+  text-align: left;
+}
+
+.fila-lista__imagen {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background: var(--c-azul-claro);
+  color: var(--c-azul);
+}
+
+.fila-lista__imagen--circulo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.fila-lista__imagen--miniatura {
+  width: 64px;
+  height: 48px;
+  border-radius: var(--rad-control);
+}
+
+.fila-lista__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fila-lista__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fila-lista__titulo {
+  font-weight: var(--peso-fuerte);
+}
+
+.fila-lista__secundario {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.fila-lista__etiqueta {
+  flex: none;
+}
+
+/* «Ver detalle ›» aparece al pasar el cursor o enfocar la fila */
+.fila-lista__ir {
+  flex: none;
+  color: var(--c-azul);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.fila-lista__flecha {
+  flex: none;
+  color: var(--c-suave);
+}
+
+.fila-lista--abre:hover .fila-lista__ir,
+.fila-lista--abre:focus-within .fila-lista__ir {
+  opacity: 1;
+}

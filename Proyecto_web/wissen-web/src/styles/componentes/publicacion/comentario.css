@@ -1,0 +1,54 @@
+/* Pieza: Comentario (.cmt del boceto) */
+.comentario {
+  display: flex;
+  gap: var(--esp-3);
+  padding: var(--esp-3) 0;
+  border-bottom: var(--borde) dashed var(--c-linea);
+}
+
+.comentario__avatar {
+  background: var(--c-azul-claro);
+}
+
+.comentario__cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.comentario__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.comentario__fecha {
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+}
+
+.comentario__eliminar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-rojo);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.comentario__eliminar:hover {
+  text-decoration: underline;
+}
+
+.comentario__texto {
+  margin-top: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,62 @@
+/* ========== alerta ========== */
+/* Pieza: Alerta · error en línea, debajo del formulario */
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--borde) solid var(--c-rojo);
+  border-radius: var(--rad-control);
+  background: var(--c-rojo-claro);
+  color: var(--c-rojo);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+
+/* ========== aviso ========== */
+/* Pieza: Aviso · éxito que aparece abajo y se va solo (.toast del boceto) */
+.aviso {
+  position: fixed;
+  bottom: var(--esp-5);
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: calc(100% - var(--esp-6));
+  padding: var(--esp-3) var(--esp-4);
+  transform: translateX(-50%);
+  border-radius: var(--rad-control);
+  background: var(--c-tinta);
+  color: var(--c-blanco);
+  font-size: var(--tam-apoyo);
+  box-shadow: var(--sombra-flotante);
+}
+
+
+/* ========== estado-vacio ========== */
+/* Pieza: EstadoVacio · ícono, texto y botón opcional (.vacio del boceto) */
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-7) var(--esp-4);
+  text-align: center;
+  color: var(--c-suave);
+  background: var(--c-blanco);
+  border: var(--borde) dashed var(--c-linea);
+  border-radius: var(--rad-tarjeta);
+}
+
+.estado-vacio .icono {
+  color: var(--c-azul);
+}
+
+.estado-vacio__texto {
+  max-width: 40ch;
+  margin: 0;
+  font-weight: var(--peso-medio);
+}

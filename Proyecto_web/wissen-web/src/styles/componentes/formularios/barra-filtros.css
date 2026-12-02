@@ -1,0 +1,87 @@
+/* Pieza: BarraFiltros (.bfbar del boceto) · filtro activo: es-activa */
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.barra-filtros__buscador {
+  flex: 1 1 260px;
+}
+
+.barra-filtros__lista {
+  min-width: 190px;
+  min-height: var(--alto-control);
+  padding: 0 var(--esp-3);
+  border: var(--borde) solid var(--c-linea);
+  border-radius: var(--rad-control);
+  background: var(--c-blanco);
+  color: var(--c-tinta);
+  font-size: var(--tam-apoyo);
+  cursor: pointer;
+}
+
+.barra-filtros__lista:hover {
+  border-color: var(--c-azul);
+}
+
+.barra-filtros__tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.barra-filtros__tipo {
+  min-height: var(--alto-control-chico);
+  padding: 0 var(--esp-4);
+  border: var(--borde) solid var(--c-linea);
+  border-radius: var(--rad-pildora);
+  background: var(--c-blanco);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-filtros__tipo:hover {
+  border-color: var(--c-azul);
+  color: var(--c-azul);
+}
+
+.barra-filtros__tipo.es-activa {
+  background: var(--c-azul);
+  border-color: var(--c-azul);
+  color: var(--c-blanco);
+}
+
+.barra-filtros__contador {
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}
+
+.barra-filtros__limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  color: var(--c-rojo);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-fuerte);
+}
+
+.barra-filtros__limpiar:hover {
+  text-decoration: underline;
+}
+
+/* Celular: cada control ocupa toda la fila */
+@media (max-width: 599px) {
+  .barra-filtros__buscador,
+  .barra-filtros__lista {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}

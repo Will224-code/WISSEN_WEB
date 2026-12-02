@@ -36,9 +36,6 @@ export async function calificarPublicacion({ idPublicacion, estrellas }) {
         return { datos: null, error: obtenerMensaje('SIS-02') }
     }
 
-    // upsert significa "crear o actualizar": si ese usuario ya calificó esta publicación,
-    // cambia su calificación. onConflict indica qué pareja identifica a "la misma" calificación.
-    // La fecha se guarda en cada cambio.
     const { data: calificacionGuardada, error: errorCalificarPublicacion } = await supabase
         .from('calificacion')
         .upsert(
@@ -62,7 +59,6 @@ export async function calificarPublicacion({ idPublicacion, estrellas }) {
 
 
 /////// Obtener la calificacion que yo di a una publicacion ///////
-// Si todavia no he calificado, devuelve { datos: null, error: null } (no es un error).
 export async function obtenerMiCalificacion({ idPublicacion }) {
 
     if (!idPublicacion) {
@@ -92,7 +88,6 @@ export async function obtenerMiCalificacion({ idPublicacion }) {
 
 /////// Obtener el promedio de estrellas de una publicacion (publico) ///////
 // Calcula el promedio de estrellas, redondeado a un decimal (por ejemplo 4.3), y cuántas calificaciones hay.
-// Devuelve { promedio, cantidad }. Si nadie ha calificado: promedio 0 y cantidad 0.
 export async function obtenerPromedioPublicacion({ idPublicacion }) {
 
     if (!idPublicacion) {

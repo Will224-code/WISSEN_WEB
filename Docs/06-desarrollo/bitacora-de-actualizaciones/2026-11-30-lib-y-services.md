@@ -6,11 +6,13 @@ Aquí se anota, por fecha, lo que se fue haciendo en el proyecto. Lo más recien
 
 ## 30 de noviembre de 2026 · Servicios y `lib/`
 
+**Responsable:** William Enrique Caamal Caamal (persona S)
+
 **Qué se hizo:** se escribieron los servicios que hablan con Supabase (`src/services/`) y se ordenó la carpeta de herramientas de apoyo (`src/lib/`). Rama: `rama-will-services`.
 
 ### 1. `src/services/`: los servicios
 
-Cada archivo agrupa lo que el frontend necesita pedirle a Supabase sobre un tema. Las funciones siguen el [Plan de desarrollo](../01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase), con nombres largos y claros.
+Cada archivo agrupa lo que el frontend necesita pedirle a Supabase sobre un tema. Las funciones siguen el [Plan de desarrollo](../plan-de-desarrollo-echo-por-ia/01-plan-de-desarrollo.md#4-contrato-entre-frontend-y-supabase), con nombres largos y claros.
 
 | Servicio | Funciones | Quién la usa |
 |---|---|---|
@@ -67,7 +69,7 @@ src/lib/
 
 ### 4. Lo que depende de Supabase
 
-Los servicios nuevos llaman a funciones, vistas y restricciones que debe crear la persona de Supabase. Está todo, con nombres y parámetros exactos, en [03 · Lo que ya llaman los servicios](../03-lo-que-llaman-los-servicios.md). Lo principal:
+Los servicios nuevos llaman a funciones, vistas y restricciones que debe crear la persona de Supabase. Está todo, con nombres y parámetros exactos, en [03 · Lo que ya llaman los servicios](../plan-de-desarrollo-echo-por-ia/03-lo-que-llaman-los-servicios.md). Lo principal:
 
 - **Funciones (rpc):** `establecer_contrasena_negocio`, `verificar_contrasena_negocio`, `eliminar_negocio`, `dar_de_baja_negocio`, `dar_de_baja_publicacion`, `dar_de_baja_comentario`, `dar_de_baja_usuario`, `eliminar_categoria`, `registrar_interaccion` y los tres `resumen_*`.
 - **Una vista:** `usuario_publico` (nombre y foto de los autores de comentarios).
@@ -82,5 +84,5 @@ Los `id` de negocio, publicación, comentario y categoría son `int8`, así que 
 
 ### 6. Documentos actualizados el mismo día
 
-- [01 · Plan de desarrollo](../01-plan-de-desarrollo.md): la tabla de funciones (sección 4) usa los nombres que tienen en el código, y las partes que hablaban de servicios simulados ahora dicen que se prueba con Supabase real.
-- [02 · Guía de Supabase](../02-guia-supabase-funciones-y-permisos.md): mismos nombres de funciones, los `id` de negocio, publicación, comentario y categoría como `bigint`, las columnas reales de la bitácora y de la contraseña del negocio, y los tres buckets de imágenes.
+- [01 · Plan de desarrollo](../plan-de-desarrollo-echo-por-ia/01-plan-de-desarrollo.md): la tabla de funciones (sección 4) usa los nombres que tienen en el código, y las partes que hablaban de servicios simulados ahora dicen que se prueba con Supabase real.
+- [02 · Guía de Supabase](../plan-de-desarrollo-echo-por-ia/02-guia-supabase-funciones-y-permisos.md): mismos nombres de funciones, los `id` de negocio, publicación, comentario y categoría como `bigint`, las columnas reales de la bitácora y de la contraseña del negocio, y los tres buckets de imágenes.

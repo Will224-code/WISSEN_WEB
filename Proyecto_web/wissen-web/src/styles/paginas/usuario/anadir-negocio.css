@@ -1,0 +1,29 @@
+/* Página: Añadir negocio · tarjeta centrada */
+.anadir-negocio {
+  width: 560px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.anadir-negocio__tarjeta {
+  position: relative;
+}
+
+.anadir-negocio__titulo {
+  display: inline-block;
+  margin: 0 0 var(--esp-2);
+  padding: 0 var(--esp-2);
+  font-size: var(--tam-pantalla);
+  background: linear-gradient(transparent 58%, var(--c-amarillo) 58%);
+}
+
+.anadir-negocio__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.anadir-negocio__acciones > * {
+  flex: 1 1 140px;
+}

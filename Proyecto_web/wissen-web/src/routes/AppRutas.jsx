@@ -1,88 +1,106 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import IniciarSesion from '../pages/IniciarSesion'
-import Marcador from '../pages/Marcador'
-import NoEncontrada from '../pages/NoEncontrada'
-import Registro from '../pages/Registro'
+import ComponenteIndicadorCargando from '../components/comunes/ComponenteIndicadorCargando'
+import PaginaCatalogo from '../pages/usuario/PaginaCatalogo'
+import PaginaNoEncontrada from '../pages/PaginaNoEncontrada'
 import RutaProtegida from './RutaProtegida.jsx'
+import { nivelAdministrador, nivelUsuario, nivelVendedor, nivelVisitante } from '../lib/constantes'
 
-// Rutas de la sección 3 del documento de desarrollo.
-// Las páginas que aún no existen usan <Marcador /> (temporal).
+// Cada página se descarga cuando se necesita (el catálogo va en la carga inicial)
+const PaginaAnadirNegocio = lazy(() => import('../pages/usuario/PaginaAnadirNegocio'))
+const PaginaConfiguracionNegocio = lazy(() => import('../pages/negocio/PaginaConfiguracionNegocio'))
+const PaginaDetallePublicacion = lazy(() => import('../pages/usuario/PaginaDetallePublicacion'))
+const PaginaDetallePublicacionAdministrador = lazy(
+    () => import('../pages/administrador/PaginaDetallePublicacionAdministrador'),
+)
+const PaginaDetallePublicacionNegocio = lazy(() => import('../pages/negocio/PaginaDetallePublicacionNegocio'))
+const PaginaEditarNegocio = lazy(() => import('../pages/negocio/PaginaEditarNegocio'))
+const PaginaEditarPerfil = lazy(() => import('../pages/usuario/PaginaEditarPerfil'))
+const PaginaFormularioPublicacion = lazy(() => import('../pages/negocio/PaginaFormularioPublicacion'))
+const PaginaIngresoNegocio = lazy(() => import('../pages/usuario/PaginaIngresoNegocio'))
+const PaginaIniciarSesion = lazy(() => import('../pages/usuario/PaginaIniciarSesion'))
+const PaginaListadoNegocios = lazy(() => import('../pages/usuario/PaginaListadoNegocios'))
+const PaginaMarcador = lazy(() => import('../pages/PaginaMarcador'))
+const PaginaMiPerfil = lazy(() => import('../pages/usuario/PaginaMiPerfil'))
+const PaginaPanelAdministrador = lazy(() => import('../pages/administrador/PaginaPanelAdministrador'))
+const PaginaPanelNegocio = lazy(() => import('../pages/negocio/PaginaPanelNegocio'))
+const PaginaPerfilNegocio = lazy(() => import('../pages/usuario/PaginaPerfilNegocio'))
+const PaginaPerfilNegocioAdministrador = lazy(() => import('../pages/administrador/PaginaPerfilNegocioAdministrador'))
+const PaginaRegistro = lazy(() => import('../pages/usuario/PaginaRegistro'))
+
+// Rutas según quién puede entrar. Las que aún no existen usan PaginaMarcador (temporal).
 function protegida(nivel, elemento) {
-  return <RutaProtegida nivel={nivel}>{elemento}</RutaProtegida>
+    return <RutaProtegida nivel={nivel}>{elemento}</RutaProtegida>
 }
 
 export default function AppRutas() {
-  return (
-    <Routes>
-      {/* Solo visitante */}
-      <Route path="/entrar" element={protegida('visitante', <IniciarSesion />)} />
-      <Route path="/registro" element={protegida('visitante', <Registro />)} />
+    return (
+        <Suspense fallback={<ComponenteIndicadorCargando pantalla />}>
+            <Routes>
+                {/* Solo visitante */}
+                <Route path="/entrar" element={protegida(nivelVisitante, <PaginaIniciarSesion />)} />
+                <Route path="/registro" element={protegida(nivelVisitante, <PaginaRegistro />)} />
 
-      {/* Todos */}
-      <Route path="/" element={<Marcador titulo="Catálogo" />} />
-      <Route path="/publicacion/:id" element={<Marcador titulo="Detalle de publicación" />} />
-      <Route path="/negocios" element={<Marcador titulo="Negocios" />} />
-      <Route path="/negocio/:id" element={<Marcador titulo="Perfil del negocio" />} />
+                {/* Todos */}
+                <Route path="/" element={<PaginaCatalogo />} />
+                <Route path="/publicacion/:id" element={<PaginaDetallePublicacion />} />
+                <Route path="/negocios" element={<PaginaListadoNegocios />} />
+                <Route path="/negocio/:id" element={<PaginaPerfilNegocio />} />
 
-      {/* Usuario con sesión */}
-      <Route path="/perfil" element={protegida('usuario', <Marcador titulo="Mi perfil" conSalir />)} />
-      <Route path="/perfil/editar" element={protegida('usuario', <Marcador titulo="Editar perfil" />)} />
-      <Route path="/negocio/nuevo" element={protegida('usuario', <Marcador titulo="Añadir negocio" />)} />
-      <Route
-        path="/mi-negocio/:id/entrar"
-        element={protegida('usuario', <Marcador titulo="Ingreso al negocio" />)}
-      />
+                {/* Usuario con sesión */}
+                <Route path="/perfil" element={protegida(nivelUsuario, <PaginaMiPerfil />)} />
+                <Route path="/perfil/editar" element={protegida(nivelUsuario, <PaginaEditarPerfil />)} />
+                <Route path="/negocio/nuevo" element={protegida(nivelUsuario, <PaginaAnadirNegocio />)} />
+                <Route path="/mi-negocio/:id/entrar" element={protegida(nivelUsuario, <PaginaIngresoNegocio />)} />
 
-      {/* Vendedor (negocio abierto) */}
-      <Route path="/mi-negocio/:id" element={protegida('vendedor', <Marcador titulo="Panel del negocio" />)} />
-      <Route
-        path="/mi-negocio/:id/publicacion/:pid"
-        element={protegida('vendedor', <Marcador titulo="Publicación del negocio" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/publicar"
-        element={protegida('vendedor', <Marcador titulo="Nueva publicación" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/publicacion/:pid/editar"
-        element={protegida('vendedor', <Marcador titulo="Editar publicación" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/configuracion"
-        element={protegida('vendedor', <Marcador titulo="Configuración del negocio" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/configuracion/editar"
-        element={protegida('vendedor', <Marcador titulo="Editar negocio" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/reportes"
-        element={protegida('vendedor', <Marcador titulo="Reportes del negocio" />)}
-      />
-      <Route
-        path="/mi-negocio/:id/reportes/:pid"
-        element={protegida('vendedor', <Marcador titulo="Reporte de la publicación" />)}
-      />
+                {/* Vendedor: cada página comprueba el negocio abierto con useNegocioAbierto y, si no coincide, manda a entrar al negocio. */}
+                <Route path="/mi-negocio/:id" element={protegida(nivelUsuario, <PaginaPanelNegocio />)} />
+                <Route
+                    path="/mi-negocio/:id/publicacion/:pid"
+                    element={protegida(nivelUsuario, <PaginaDetallePublicacionNegocio />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/publicar"
+                    element={protegida(nivelUsuario, <PaginaFormularioPublicacion />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/publicacion/:pid/editar"
+                    element={protegida(nivelUsuario, <PaginaFormularioPublicacion modo="editar" />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/configuracion"
+                    element={protegida(nivelUsuario, <PaginaConfiguracionNegocio />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/configuracion/editar"
+                    element={protegida(nivelUsuario, <PaginaEditarNegocio />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/reportes"
+                    element={protegida(nivelVendedor, <PaginaMarcador titulo="Reportes del negocio" />)}
+                />
+                <Route
+                    path="/mi-negocio/:id/reportes/:pid"
+                    element={protegida(nivelVendedor, <PaginaMarcador titulo="Reporte de la publicación" />)}
+                />
 
-      {/* Administrador */}
-      <Route
-        path="/admin/publicacion/:id"
-        element={protegida('administrador', <Marcador titulo="Publicación (administrador)" />)}
-      />
-      <Route
-        path="/admin/negocio/:id"
-        element={protegida('administrador', <Marcador titulo="Negocio (administrador)" />)}
-      />
-      <Route
-        path="/admin/reportes/:pid"
-        element={protegida('administrador', <Marcador titulo="Reporte (administrador)" />)}
-      />
-      <Route
-        path="/admin/:seccion"
-        element={protegida('administrador', <Marcador titulo="Panel de administrador" />)}
-      />
+                {/* Administrador */}
+                <Route
+                    path="/admin/publicacion/:id"
+                    element={protegida(nivelAdministrador, <PaginaDetallePublicacionAdministrador />)}
+                />
+                <Route
+                    path="/admin/negocio/:id"
+                    element={protegida(nivelAdministrador, <PaginaPerfilNegocioAdministrador />)}
+                />
+                <Route
+                    path="/admin/reportes/:pid"
+                    element={protegida(nivelAdministrador, <PaginaMarcador titulo="Reporte (administrador)" />)}
+                />
+                <Route path="/admin/:seccion" element={protegida(nivelAdministrador, <PaginaPanelAdministrador />)} />
 
-      <Route path="*" element={<NoEncontrada />} />
-    </Routes>
-  )
+                <Route path="*" element={<PaginaNoEncontrada />} />
+            </Routes>
+        </Suspense>
+    )
 }

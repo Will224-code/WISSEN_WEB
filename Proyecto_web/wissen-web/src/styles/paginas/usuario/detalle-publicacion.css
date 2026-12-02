@@ -1,0 +1,111 @@
+/* Página: DetallePublicacion (pantallas 20 y 21) */
+.detalle__cargando {
+  position: relative;
+  min-height: 320px;
+}
+
+/* Hoja: galería | información (una columna en celular) */
+.detalle__hoja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+}
+
+.detalle__nombre {
+  display: inline-block;
+  margin: 0 0 var(--esp-2);
+  padding: 0 var(--esp-2);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+  background: linear-gradient(transparent 58%, var(--c-amarillo) 58%);
+}
+
+.detalle__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.detalle__descripcion {
+  margin: var(--esp-3) 0 0;
+  color: var(--c-suave);
+  white-space: pre-wrap;
+}
+
+.detalle__nota {
+  color: var(--c-suave);
+  font-size: var(--tam-etiqueta);
+  font-weight: var(--peso-normal);
+}
+
+/* Tarjeta del vendedor */
+.detalle__vendedor {
+  margin-top: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+}
+
+.detalle__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  padding-bottom: var(--esp-2);
+}
+
+/* Calificaciones | comentarios (una columna en celular) */
+.detalle__opiniones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+  margin-top: var(--esp-5);
+}
+
+.detalle__subtitulo {
+  margin: 0 0 var(--esp-2);
+  font-family: var(--f-titulos);
+  font-size: var(--tam-seccion);
+}
+
+.detalle__promedio {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.detalle__promedio-numero {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-detalle);
+  line-height: 1;
+}
+
+.detalle__mi-calificacion {
+  margin: var(--esp-4) 0 var(--esp-2);
+  font-weight: var(--peso-medio);
+}
+
+.detalle__comentarios-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.detalle__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+@media (min-width: 900px) {
+  .detalle__hoja {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detalle__opiniones {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+}

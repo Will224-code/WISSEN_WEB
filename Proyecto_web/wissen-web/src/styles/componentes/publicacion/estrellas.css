@@ -1,0 +1,53 @@
+/* Pieza: Estrellas (.stars del boceto) · modos: lectura, seleccion */
+.estrellas {
+  display: inline-flex;
+  gap: 0;
+  vertical-align: middle;
+}
+
+/* Estrella encendida: relleno amarillo y contorno tinta.
+   Apagada: sin relleno y contorno gris. */
+.estrellas .icono {
+  fill: var(--c-amarillo);
+  color: var(--c-tinta);
+  stroke-width: 1.5;
+}
+
+.estrellas__apagada .icono,
+.estrellas__opcion--apagada .icono {
+  fill: transparent;
+  color: var(--c-linea);
+}
+
+/* ---- Lectura ---- */
+.estrellas__estrella {
+  position: relative;
+  display: inline-flex;
+}
+
+.estrellas__encendida {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.estrellas__encendida .icono {
+  flex-shrink: 0;
+}
+
+/* ---- Selección ---- */
+.estrellas__opcion {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rad-ficha);
+  background: none;
+  cursor: pointer;
+}
+
+.estrellas__opcion:disabled {
+  cursor: not-allowed;
+}

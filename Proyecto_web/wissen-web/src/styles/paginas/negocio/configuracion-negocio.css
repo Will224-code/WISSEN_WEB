@@ -1,0 +1,106 @@
+/* Página: ConfiguracionNegocio (pantalla 16) */
+.configuracion-negocio {
+  position: relative;
+  min-height: 240px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.configuracion-negocio__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-6) 0;
+}
+
+.configuracion-negocio__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-5);
+}
+
+.configuracion-negocio__identidad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.configuracion-negocio__nombre {
+  margin: 0;
+  font-family: var(--f-titulos);
+  font-size: var(--tam-pantalla);
+  line-height: var(--interlineado-titulo);
+}
+
+.configuracion-negocio__dueno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-1);
+  margin: 0;
+  color: var(--c-suave);
+}
+
+.configuracion-negocio__telefono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  white-space: nowrap;
+}
+
+.configuracion-negocio__bloques {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--c-linea);
+}
+
+.configuracion-negocio__subtitulo {
+  margin: 0 0 var(--esp-2);
+  font-size: var(--tam-apoyo);
+  font-weight: var(--peso-extra);
+}
+
+.configuracion-negocio__suave {
+  margin: 0;
+  color: var(--c-suave);
+  white-space: pre-wrap;
+}
+
+.configuracion-negocio__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.configuracion-negocio__salir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--c-linea);
+}
+
+.configuracion-negocio__salir p {
+  font-size: var(--tam-apoyo);
+}
+
+@media (min-width: 700px) {
+  .configuracion-negocio__bloques {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* «Modificar» al pie, a la derecha (boceto 16) */
+.configuracion-negocio__modificar {
+  margin-top: var(--esp-5);
+  text-align: right;
+}
