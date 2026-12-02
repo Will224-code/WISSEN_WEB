@@ -10,7 +10,9 @@ import { nivelAdministrador, nivelUsuario, nivelVendedor, nivelVisitante } from 
 const PaginaAnadirNegocio = lazy(() => import('../pages/usuario/PaginaAnadirNegocio'))
 const PaginaConfiguracionNegocio = lazy(() => import('../pages/negocio/PaginaConfiguracionNegocio'))
 const PaginaDetallePublicacion = lazy(() => import('../pages/usuario/PaginaDetallePublicacion'))
-const PaginaDetallePublicacionAdministrador = lazy(() => import('../pages/administrador/PaginaDetallePublicacionAdministrador'))
+const PaginaDetallePublicacionAdministrador = lazy(
+    () => import('../pages/administrador/PaginaDetallePublicacionAdministrador'),
+)
 const PaginaDetallePublicacionNegocio = lazy(() => import('../pages/negocio/PaginaDetallePublicacionNegocio'))
 const PaginaEditarNegocio = lazy(() => import('../pages/negocio/PaginaEditarNegocio'))
 const PaginaEditarPerfil = lazy(() => import('../pages/usuario/PaginaEditarPerfil'))
@@ -25,7 +27,6 @@ const PaginaPanelNegocio = lazy(() => import('../pages/negocio/PaginaPanelNegoci
 const PaginaPerfilNegocio = lazy(() => import('../pages/usuario/PaginaPerfilNegocio'))
 const PaginaPerfilNegocioAdministrador = lazy(() => import('../pages/administrador/PaginaPerfilNegocioAdministrador'))
 const PaginaRegistro = lazy(() => import('../pages/usuario/PaginaRegistro'))
-
 
 // Rutas de la sección 3 del documento de desarrollo.
 // Las páginas que aún no existen usan <PaginaMarcador /> (temporal).
@@ -51,10 +52,7 @@ export default function AppRutas() {
                 <Route path="/perfil" element={protegida(nivelUsuario, <PaginaMiPerfil />)} />
                 <Route path="/perfil/editar" element={protegida(nivelUsuario, <PaginaEditarPerfil />)} />
                 <Route path="/negocio/nuevo" element={protegida(nivelUsuario, <PaginaAnadirNegocio />)} />
-                <Route
-                    path="/mi-negocio/:id/entrar"
-                    element={protegida(nivelUsuario, <PaginaIngresoNegocio />)}
-                />
+                <Route path="/mi-negocio/:id/entrar" element={protegida(nivelUsuario, <PaginaIngresoNegocio />)} />
 
                 {/* Vendedor (negocio abierto). Nivel 'usuario': cada página comprueba el negocio abierto
                         con useNegocioAbierto y, si no coincide (p. ej. al recargar), manda a /entrar del negocio. */}
@@ -101,10 +99,7 @@ export default function AppRutas() {
                     path="/admin/reportes/:pid"
                     element={protegida(nivelAdministrador, <PaginaMarcador titulo="Reporte (administrador)" />)}
                 />
-                <Route
-                    path="/admin/:seccion"
-                    element={protegida(nivelAdministrador, <PaginaPanelAdministrador />)}
-                />
+                <Route path="/admin/:seccion" element={protegida(nivelAdministrador, <PaginaPanelAdministrador />)} />
 
                 <Route path="*" element={<PaginaNoEncontrada />} />
             </Routes>

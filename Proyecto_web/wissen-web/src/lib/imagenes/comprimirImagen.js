@@ -1,16 +1,14 @@
 /////// Configuraciones ///////
 
-// Compresion: lado maximo de 1200 px y calidad media-alta 
+// Compresion: lado maximo de 1200 px y calidad media-alta
 const ladoMaximo = 1200
 const calidadWebp = 0.8
-
 
 /////// Comprimir una imagen en el navegador ///////
 // Recibe un archivo y devuelve un (archivo en memoria mas pequeno en formato WebP.
 // Devuelve null si el archivo no se pudo leer como imagen.
 // No habla con Supabase: solo trabaja con el archivo.
 export async function comprimirImagen(archivo) {
-
     try {
         // Leer la imagen y conocer sus medidas
         const imagen = await createImageBitmap(archivo)

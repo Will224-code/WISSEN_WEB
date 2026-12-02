@@ -11,13 +11,7 @@ export default function ComponenteBotonGeneral({
     children,
     ...resto
 }) {
-    const clases = [
-        'boton',
-        `boton--${variante}`,
-        chico && 'boton--chico',
-        ancho && 'boton--ancho',
-        className,
-    ]
+    const clases = ['boton', `boton--${variante}`, chico && 'boton--chico', ancho && 'boton--ancho', className]
         .filter(Boolean)
         .join(' ')
 

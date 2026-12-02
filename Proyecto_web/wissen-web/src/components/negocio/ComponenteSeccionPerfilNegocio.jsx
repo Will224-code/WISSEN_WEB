@@ -59,7 +59,11 @@ function ComponenteTarjetaCredencial({ negocio }) {
                             {redes.length > 0 ? (
                                 <div className="credencial__redes">
                                     {redes.map((redNegocio) => (
-                                        <ComponenteBotonRed key={redNegocio.red} red={redNegocio.red} enlace={redNegocio.enlace} />
+                                        <ComponenteBotonRed
+                                            key={redNegocio.red}
+                                            red={redNegocio.red}
+                                            enlace={redNegocio.enlace}
+                                        />
                                     ))}
                                 </div>
                             ) : (
@@ -72,7 +76,6 @@ function ComponenteTarjetaCredencial({ negocio }) {
         </section>
     )
 }
-
 
 // Credencial del negocio y su lista de publicaciones con «Ver más».
 // negocio: fila de obtenerNegocio

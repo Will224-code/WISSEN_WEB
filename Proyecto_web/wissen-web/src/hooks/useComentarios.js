@@ -10,10 +10,7 @@ import { useCarga } from './useCarga'
 export function useComentarios(idPublicacion) {
     const [orden, setOrden] = useState(ordenComentariosRecientes)
 
-    const pedirComentarios = useCallback(
-        () => listarComentarios({ idPublicacion, orden }),
-        [idPublicacion, orden],
-    )
+    const pedirComentarios = useCallback(() => listarComentarios({ idPublicacion, orden }), [idPublicacion, orden])
     const { recargar, ...comentarios } = useCarga(pedirComentarios)
 
     return { comentarios, orden, cambiarOrden: setOrden, recargar }

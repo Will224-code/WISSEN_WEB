@@ -73,7 +73,9 @@ export default function PaginaDetallePublicacionAdministrador() {
         <>
             {barraSuperior}
             <ComponenteEstructuraPagina className="detalle">
-                <ComponenteMenuRuta pasos={[{ etiqueta: 'Publicaciones', a: '/admin/publicaciones' }, { etiqueta: publicacion.nombre }]} />
+                <ComponenteMenuRuta
+                    pasos={[{ etiqueta: 'Publicaciones', a: '/admin/publicaciones' }, { etiqueta: publicacion.nombre }]}
+                />
 
                 <ComponenteSeccionInformacionPublicacion
                     publicacion={publicacion}
@@ -82,10 +84,7 @@ export default function PaginaDetallePublicacionAdministrador() {
                 />
 
                 <ComponenteTarjetaBase className="detalle__opiniones">
-                    <ComponenteSeccionCalificaciones
-                        idPublicacion={publicacion.id_publicacion}
-                        puedeOpinar={false}
-                    />
+                    <ComponenteSeccionCalificaciones idPublicacion={publicacion.id_publicacion} puedeOpinar={false} />
 
                     <ComponenteSeccionComentarios
                         comentarios={comentarios}

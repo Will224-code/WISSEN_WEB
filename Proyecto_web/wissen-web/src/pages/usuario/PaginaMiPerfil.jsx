@@ -59,7 +59,6 @@ function ComponenteSeccionDatosPerfil({ usuario }) {
     )
 }
 
-
 // Pantalla 5 · /perfil · usuario con sesión
 export default function PaginaMiPerfil() {
     const { usuario, cerrarNegocio } = useAuth()

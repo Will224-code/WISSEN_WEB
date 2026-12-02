@@ -31,7 +31,13 @@ export default function ComponenteDatoContacto({
             <span className="dato-contacto__texto">
                 {nota && <span className="dato-contacto__nota">{nota}</span>}
                 {enlace && valor ? (
-                    <a className="dato-contacto__valor dato-contacto__enlace" href={enlace} target="_blank" rel="noreferrer" onClick={alPulsarEnlace}>
+                    <a
+                        className="dato-contacto__valor dato-contacto__enlace"
+                        href={enlace}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={alPulsarEnlace}
+                    >
                         {valor}
                     </a>
                 ) : (

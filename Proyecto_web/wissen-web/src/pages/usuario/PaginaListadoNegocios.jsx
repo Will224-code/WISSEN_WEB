@@ -24,18 +24,14 @@ export default function PaginaListadoNegocios() {
     const { datos: listaCategorias } = useCarga(listarCategorias)
 
     const pedirNegocios = useCallback(
-        () => listarNegocios({
-            texto: filtros.texto,
-            idCategoria: filtros.idCategoria || undefined,
-        }),
+        () =>
+            listarNegocios({
+                texto: filtros.texto,
+                idCategoria: filtros.idCategoria || undefined,
+            }),
         [filtros],
     )
-    const {
-        datos: listaNegocios,
-        error: errorListarNegocios,
-        cargando,
-        recargar,
-    } = useCarga(pedirNegocios)
+    const { datos: listaNegocios, error: errorListarNegocios, cargando, recargar } = useCarga(pedirNegocios)
 
     const negocios = listaNegocios ?? []
     const hayFiltros = hayFiltrosActivos(filtros)

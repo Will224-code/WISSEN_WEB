@@ -27,17 +27,20 @@ function ComponenteTarjetaComentario({
     if (!comentario) return null
 
     const fecha = formatearFecha(comentario.fecha)
-    const accion =
-        variante === 'propio' ? alEliminar : variante === 'administrador' ? alDarBaja : null
+    const accion = variante === 'propio' ? alEliminar : variante === 'administrador' ? alDarBaja : null
 
     return (
         <article className={['comentario', className].filter(Boolean).join(' ')}>
-            <ComponenteImagenAvatar foto={comentario.autor?.foto_perfil} tamano="chico" className="comentario__avatar" />
+            <ComponenteImagenAvatar
+                foto={comentario.autor?.foto_perfil}
+                tamano="chico"
+                className="comentario__avatar"
+            />
 
             <div className="comentario__cuerpo">
                 <div className="comentario__encabezado">
                     <span>
-                        <b>{(obtenerNombreCorto(comentario.autor) || 'Usuario')}</b>{' '}
+                        <b>{obtenerNombreCorto(comentario.autor) || 'Usuario'}</b>{' '}
                         {calificacion ? <ComponenteSelectorEstrellas valor={calificacion} /> : null}{' '}
                         {fecha && (
                             <time className="comentario__fecha" dateTime={comentario.fecha}>
@@ -58,7 +61,6 @@ function ComponenteTarjetaComentario({
         </article>
     )
 }
-
 
 // Lista de comentarios de una publicacion.
 // comentarios: resultado de useComentarios ({ datos, error, cargando })
@@ -89,7 +91,11 @@ export default function ComponenteSeccionComentarios({
                 </h2>
                 <label className="ordenar">
                     Ordenar por
-                    <select className="ordenar__lista" value={orden} onChange={(evento) => alCambiarOrden(evento.target.value)}>
+                    <select
+                        className="ordenar__lista"
+                        value={orden}
+                        onChange={(evento) => alCambiarOrden(evento.target.value)}
+                    >
                         <option value={ordenComentariosRecientes}>Más recientes</option>
                         <option value={ordenComentariosAntiguos}>Más antiguos</option>
                     </select>

@@ -57,7 +57,6 @@ function ComponenteBloqueRed({ nombre, enlaces, alCambiar, alLlegarAlMaximo, max
     )
 }
 
-
 // Formulario para modificar el negocio abierto. Recibe los datos ya cargados,
 // asi el estado empieza con los valores del negocio.
 // negocio: fila de obtenerNegocio (con sus redes sociales)
@@ -185,7 +184,11 @@ export default function ComponenteFormularioEdicionNegocio({ negocio, listaCateg
                 <ComponenteBotonGeneral type="submit" variante="confirmar" disabled={enviando}>
                     {enviando ? 'Guardando…' : 'Aceptar'}
                 </ComponenteBotonGeneral>
-                <ComponenteBotonGeneral variante="contorno-peligro" onClick={() => navegar(rutaConfiguracion)} disabled={enviando}>
+                <ComponenteBotonGeneral
+                    variante="contorno-peligro"
+                    onClick={() => navegar(rutaConfiguracion)}
+                    disabled={enviando}
+                >
                     Cancelar
                 </ComponenteBotonGeneral>
             </div>

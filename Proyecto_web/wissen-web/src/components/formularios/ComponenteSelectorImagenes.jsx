@@ -82,7 +82,12 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
 
             <ul className="selector-imagenes__miniaturas">
                 {imagenes.map((imagen, i) => (
-                    <li key={imagen.clave} className={['selector-imagenes__miniatura', i === 0 && 'es-principal'].filter(Boolean).join(' ')}>
+                    <li
+                        key={imagen.clave}
+                        className={['selector-imagenes__miniatura', i === 0 && 'es-principal']
+                            .filter(Boolean)
+                            .join(' ')}
+                    >
                         <button
                             type="button"
                             className="selector-imagenes__elegir"
@@ -116,7 +121,8 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
             </ul>
 
             <p className="selector-imagenes__ayuda">
-                La primera imagen será la principal; toca otra para cambiarla. {imagenes.length}/{maximoImagenes} imágenes.
+                La primera imagen será la principal; toca otra para cambiarla. {imagenes.length}/{maximoImagenes}{' '}
+                imágenes.
             </p>
         </div>
     )

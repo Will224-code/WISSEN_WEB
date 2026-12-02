@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AuthContext } from './contexto.js'
-import {
-    entrarUsuario,
-    registrarUsuario,
-    salirUsuario,
-    usuarioActual,
-} from '../services/auth'
+import { entrarUsuario, registrarUsuario, salirUsuario, usuarioActual } from '../services/auth'
 import { rolVisitante } from '../lib/constantes'
 
 // Guarda quién tiene la sesión abierta (la fila de la tabla usuario), su rol,

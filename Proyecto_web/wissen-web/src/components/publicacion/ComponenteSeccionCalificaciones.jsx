@@ -3,11 +3,7 @@ import ComponenteMensajeAlerta from '../comunes/ComponenteMensajeAlerta'
 import ComponenteSelectorEstrellas from './ComponenteSelectorEstrellas'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { useCarga } from '../../hooks/useCarga'
-import {
-    calificarPublicacion,
-    obtenerMiCalificacion,
-    obtenerPromedioPublicacion,
-} from '../../services/calificaciones'
+import { calificarPublicacion, obtenerMiCalificacion, obtenerPromedioPublicacion } from '../../services/calificaciones'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Promedio de estrellas de la publicacion y, si puede opinar, la calificacion de quien la ve.
@@ -15,7 +11,13 @@ import '../../styles/paginas/usuario/detalle-publicacion.css'
 // puedeOpinar: el administrador y el dueno solo ven el promedio
 // alPedirRegistro(): el visitante quiso calificar
 // children: se muestra debajo de las estrellas (el formulario de comentario)
-export default function ComponenteSeccionCalificaciones({ idPublicacion, idUsuario, puedeOpinar, alPedirRegistro, children }) {
+export default function ComponenteSeccionCalificaciones({
+    idPublicacion,
+    idUsuario,
+    puedeOpinar,
+    alPedirRegistro,
+    children,
+}) {
     const esVisitante = !idUsuario
 
     const [eleccionActual, setEleccionActual] = useState(null)
@@ -30,9 +32,8 @@ export default function ComponenteSeccionCalificaciones({ idPublicacion, idUsuar
     )
     const { datos: miCalificacion } = useCarga(pedirMiCalificacion)
 
-    const valorMiCalificacion = eleccionActual?.idPublicacion === idPublicacion
-        ? eleccionActual.estrellas
-        : (miCalificacion?.estrellas ?? 0)
+    const valorMiCalificacion =
+        eleccionActual?.idPublicacion === idPublicacion ? eleccionActual.estrellas : (miCalificacion?.estrellas ?? 0)
     const valorPromedio = promedioPublicacion?.promedio ?? 0
     const cantidadCalificaciones = promedioPublicacion?.cantidad ?? 0
 
@@ -75,7 +76,12 @@ export default function ComponenteSeccionCalificaciones({ idPublicacion, idUsuar
                             <span className="detalle__nota">(puedes cambiarla)</span>
                         )}
                     </p>
-                    <ComponenteSelectorEstrellas modo="seleccion" valor={valorMiCalificacion} alElegir={calificar} etiqueta="Tu calificación" />
+                    <ComponenteSelectorEstrellas
+                        modo="seleccion"
+                        valor={valorMiCalificacion}
+                        alElegir={calificar}
+                        etiqueta="Tu calificación"
+                    />
                     <ComponenteMensajeAlerta mensaje={errorCalificar} />
                     {children}
                 </>

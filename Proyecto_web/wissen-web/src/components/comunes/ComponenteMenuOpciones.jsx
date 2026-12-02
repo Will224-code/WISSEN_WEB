@@ -31,7 +31,9 @@ export default function ComponenteMenuOpciones({ opciones, etiqueta = 'Más acci
         <div className="menu-opciones" ref={contenedor}>
             <button
                 type="button"
-                className={['menu-opciones__boton', disparador && 'menu-opciones__boton--libre'].filter(Boolean).join(' ')}
+                className={['menu-opciones__boton', disparador && 'menu-opciones__boton--libre']
+                    .filter(Boolean)
+                    .join(' ')}
                 aria-label={etiqueta}
                 title={etiqueta}
                 aria-haspopup="menu"
@@ -48,7 +50,9 @@ export default function ComponenteMenuOpciones({ opciones, etiqueta = 'Más acci
                             <button
                                 type="button"
                                 role="menuitem"
-                                className={['menu-opciones__opcion', opcion.peligro && 'es-peligro'].filter(Boolean).join(' ')}
+                                className={['menu-opciones__opcion', opcion.peligro && 'es-peligro']
+                                    .filter(Boolean)
+                                    .join(' ')}
                                 onClick={() => {
                                     setAbierto(false)
                                     opcion.alPulsar?.()

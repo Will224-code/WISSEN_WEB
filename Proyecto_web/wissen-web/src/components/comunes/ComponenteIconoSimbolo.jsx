@@ -69,9 +69,7 @@ export default function ComponenteIconoSimbolo({ nombre, tamano = 'normal', rell
     const Componente = ICONOS[nombre]
     if (!Componente) return null
 
-    const clases = ['icono', tamano !== 'normal' && `icono--${tamano}`, className]
-        .filter(Boolean)
-        .join(' ')
+    const clases = ['icono', tamano !== 'normal' && `icono--${tamano}`, className].filter(Boolean).join(' ')
 
     return (
         <Componente

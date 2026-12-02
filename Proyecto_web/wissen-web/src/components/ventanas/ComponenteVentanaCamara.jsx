@@ -60,14 +60,27 @@ export default function ComponenteVentanaCamara({ alUsar, alCancelar }) {
         lienzo.width = lienzo.height = lado
         lienzo
             .getContext('2d')
-            .drawImage(elemento, (elemento.videoWidth - lado) / 2, (elemento.videoHeight - lado) / 2, lado, lado, 0, 0, lado, lado)
+            .drawImage(
+                elemento,
+                (elemento.videoWidth - lado) / 2,
+                (elemento.videoHeight - lado) / 2,
+                lado,
+                lado,
+                0,
+                0,
+                lado,
+                lado,
+            )
         lienzo.toBlob(
             (blob) => {
                 if (!blob) {
                     setError(obtenerMensaje('FOT-01'))
                     return
                 }
-                setFoto({ archivo: new File([blob], 'foto.jpg', { type: 'image/jpeg' }), vista: URL.createObjectURL(blob) })
+                setFoto({
+                    archivo: new File([blob], 'foto.jpg', { type: 'image/jpeg' }),
+                    vista: URL.createObjectURL(blob),
+                })
             },
             'image/jpeg',
             0.9,

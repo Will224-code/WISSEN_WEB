@@ -13,7 +13,7 @@ import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
 import '../../styles/paginas/usuario/registro.css'
 
 // Orden de los campos = orden en que se revisa cuál falta (FRM-01)
-const CAMPOS =  [
+const CAMPOS = [
     { id: 'nombre', nombre: 'Nombre(s)' },
     { id: 'apellidoPaterno', nombre: 'Apellido paterno' },
     { id: 'apellidoMaterno', nombre: 'Apellido materno' },
@@ -161,7 +161,10 @@ export default function PaginaRegistro() {
                     <ComponenteBotonGeneral type="submit" disabled={enviando}>
                         {enviando ? 'Creando…' : 'Crear cuenta'}
                     </ComponenteBotonGeneral>
-                    <ComponenteBotonGeneral variante="contorno-peligro" onClick={() => navegar(ubicacion.state?.desde ?? '/entrar')}>
+                    <ComponenteBotonGeneral
+                        variante="contorno-peligro"
+                        onClick={() => navegar(ubicacion.state?.desde ?? '/entrar')}
+                    >
                         Cancelar
                     </ComponenteBotonGeneral>
                 </div>

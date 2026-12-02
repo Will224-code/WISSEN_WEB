@@ -10,12 +10,7 @@ import ComponenteTarjetaBase from '../comunes/ComponenteTarjetaBase'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useErroresFormulario } from '../../hooks/useErroresFormulario'
 import { subirImagenesNuevas } from '../../services/imagenes'
-import {
-    crearPublicacion,
-    maximoImagenes,
-    modificarPublicacion,
-    tiposPublicacion,
-} from '../../services/publicaciones'
+import { crearPublicacion, maximoImagenes, modificarPublicacion, tiposPublicacion } from '../../services/publicaciones'
 import '../../styles/paginas/negocio/formulario-publicacion.css'
 
 // Revisa los campos en el orden del formulario y devuelve el primero con problema
@@ -23,7 +18,8 @@ import '../../styles/paginas/negocio/formulario-publicacion.css'
 function buscarCampoInvalido({ nombre, precio, descripcion, imagenes }) {
     const precioNumero = Number(precio)
     if (!nombre.trim()) return { campo: 'nombre', codigoMensaje: 'PUB-02' }
-    if (precio === '' || Number.isNaN(precioNumero) || precioNumero < 0) return { campo: 'precio', codigoMensaje: 'PUB-02' }
+    if (precio === '' || Number.isNaN(precioNumero) || precioNumero < 0)
+        return { campo: 'precio', codigoMensaje: 'PUB-02' }
     if (!descripcion.trim()) return { campo: 'descripcion', codigoMensaje: 'PUB-02' }
     if (imagenes.length === 0) return { campo: 'imagenes', codigoMensaje: 'PUB-02' }
     if (imagenes.length > maximoImagenes) return { campo: 'imagenes', codigoMensaje: 'PUB-01' }
@@ -32,7 +28,9 @@ function buscarCampoInvalido({ nombre, precio, descripcion, imagenes }) {
 
 // Convierte las imagenes guardadas de una publicacion en la lista que usa el selector
 function crearImagenesIniciales(publicacion) {
-    const imagenesGuardadas = [...(publicacion?.imagen_publicacion ?? [])].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
+    const imagenesGuardadas = [...(publicacion?.imagen_publicacion ?? [])].sort(
+        (imagenA, imagenB) => imagenA.orden - imagenB.orden,
+    )
     return imagenesGuardadas.map((imagen) => ({ clave: `g-${imagen.url_imagen}`, url: imagen.url_imagen }))
 }
 
@@ -145,7 +143,11 @@ export default function ComponenteFormularioPublicacion({ negocio, publicacionIn
                             </ComponenteSelectorOpcion>
                         ))}
                     </div>
-                    <ComponenteDatoContacto icono="telefono" nota="El contacto se toma del teléfono del negocio" valor={negocio.telefono} />
+                    <ComponenteDatoContacto
+                        icono="telefono"
+                        nota="El contacto se toma del teléfono del negocio"
+                        valor={negocio.telefono}
+                    />
                     <ComponenteCampoFormulario
                         etiqueta="Descripción"
                         tipo="area"

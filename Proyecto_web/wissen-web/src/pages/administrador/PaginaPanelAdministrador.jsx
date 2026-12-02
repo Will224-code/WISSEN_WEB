@@ -22,7 +22,12 @@ const SECCIONES = [
     { id: 'negocios', etiqueta: 'Negocios', Componente: ComponenteSeccionNegocios, contador: true },
     { id: 'usuarios', etiqueta: 'Usuarios', Componente: ComponenteSeccionUsuarios, contador: true },
     { id: 'categorias', etiqueta: 'Categorías', Componente: ComponenteSeccionCategorias, contador: true },
-    { id: 'administradores', etiqueta: 'Administradores', Componente: ComponenteSeccionAdministradores, contador: true },
+    {
+        id: 'administradores',
+        etiqueta: 'Administradores',
+        Componente: ComponenteSeccionAdministradores,
+        contador: true,
+    },
     { id: 'bitacora', etiqueta: 'Bitácora', Componente: ComponenteSeccionBitacora, contador: true },
 ]
 
@@ -32,9 +37,7 @@ export default function PaginaPanelAdministrador() {
     const { seccion } = useParams()
     const ubicacion = useLocation()
     // Si se llega desde un detalle tras una baja, el aviso viene en el estado de la navegación
-    const [aviso, setAviso] = useState(() =>
-        ubicacion.state?.aviso ? obtenerMensaje(ubicacion.state.aviso) : '',
-    )
+    const [aviso, setAviso] = useState(() => (ubicacion.state?.aviso ? obtenerMensaje(ubicacion.state.aviso) : ''))
     // Contadores: primero los de la carga inicial; cada sección los actualiza cuando recarga su lista
     const iniciales = useCarga(contarRegistrosAdministracion).datos
     const [actualizados, setActualizados] = useState({})
@@ -59,7 +62,12 @@ export default function PaginaPanelAdministrador() {
 
     return (
         <>
-            <ComponenteBarraSuperior variante="administrador" pestanas={pestanas} activa={actual.id} alElegir={(id) => navegar(`/admin/${id}`)} />
+            <ComponenteBarraSuperior
+                variante="administrador"
+                pestanas={pestanas}
+                activa={actual.id}
+                alElegir={(id) => navegar(`/admin/${id}`)}
+            />
             <ComponenteEstructuraPagina>
                 {/* key: al cambiar de sección se vuelve a cargar y se limpian los filtros */}
                 <Componente key={actual.id} alAvisar={alAvisar} alContar={alContar} />

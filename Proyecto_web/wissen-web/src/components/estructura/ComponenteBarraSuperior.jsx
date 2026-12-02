@@ -48,14 +48,15 @@ function ComponenteMenuPestanas({
                         onClick={() => alElegir?.(pestana.id)}
                     >
                         {pestana.etiqueta}
-                        {pestana.contador !== undefined && <span className="pestanas__contador">{pestana.contador}</span>}
+                        {pestana.contador !== undefined && (
+                            <span className="pestanas__contador">{pestana.contador}</span>
+                        )}
                     </button>
                 )
             })}
         </div>
     )
 }
-
 
 // Barra superior de toda la aplicación.
 // variante:
@@ -102,7 +103,12 @@ export default function ComponenteBarraSuperior({
     // ---------- Administrador ----------
     if (variante === 'administrador' || variante === 'administrador-detalle') {
         const salir = (
-            <ComponenteBotonGeneral variante="contorno" chico className="barra-superior__boton" onClick={() => navegar('/')}>
+            <ComponenteBotonGeneral
+                variante="contorno"
+                chico
+                className="barra-superior__boton"
+                onClick={() => navegar('/')}
+            >
                 <ComponenteIconoSimbolo nombre="salir" /> Salir del panel
             </ComponenteBotonGeneral>
         )

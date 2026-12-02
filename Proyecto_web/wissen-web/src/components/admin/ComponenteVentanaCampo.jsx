@@ -45,7 +45,12 @@ export default function ComponenteVentanaCampo({
     )
 
     return (
-        <ComponenteVentanaBase titulo={titulo} texto={texto} contenido={formulario} alCerrar={enviando ? undefined : alCancelar}>
+        <ComponenteVentanaBase
+            titulo={titulo}
+            texto={texto}
+            contenido={formulario}
+            alCerrar={enviando ? undefined : alCancelar}
+        >
             <ComponenteBotonGeneral variante="confirmar" type="submit" form="ventana-campo" disabled={enviando}>
                 {enviando ? 'Guardando…' : textoConfirmar}
             </ComponenteBotonGeneral>

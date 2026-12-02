@@ -3,12 +3,10 @@
 // (un trigger las convierte), pero en pantalla se muestran con mayuscula inicial.
 export const LICENCIATURAS = ['Enfermería', 'Educación', 'Software', 'Veterinaria', 'Contaduría']
 
-
 /////// Buscar la licenciatura sin importar mayusculas ///////
 // Sirve para preseleccionar la opcion en un formulario con lo que devuelve la base.
 // Ejemplo: buscarLicenciatura('software') → 'Software' (o '' si no coincide)
 export function buscarLicenciatura(valor) {
-
     if (!valor) {
         return ''
     }

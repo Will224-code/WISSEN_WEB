@@ -8,7 +8,6 @@ import { useCarga } from './useCarga'
 // campoId: campo que identifica cada fila, para no repetir filas entre paginas.
 // Devuelve { lista, cargando, error, hayMas, cargandoMas, errorMas, verMas, recargar }.
 export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoPagina = publicacionesPorPagina } = {}) {
-
     const cargarPrimeraPagina = useCallback(() => pedirPagina(1), [pedirPagina])
     const { datos: primeraPagina, error, cargando, recargar } = useCarga(cargarPrimeraPagina)
 
@@ -22,7 +21,9 @@ export function usePaginacion(pedirPagina, { campoId = 'id_publicacion', tamanoP
     const lista = primeraPagina ? [...primeraPagina, ...(siguientesVigentes ? paginasSiguientes.lista : [])] : []
     const paginaActual = siguientesVigentes ? paginasSiguientes.pagina : 1
     const hayMas = primeraPagina
-        ? (siguientesVigentes ? paginasSiguientes.hayMas : primeraPagina.length === tamanoPagina)
+        ? siguientesVigentes
+            ? paginasSiguientes.hayMas
+            : primeraPagina.length === tamanoPagina
         : false
 
     async function verMas() {

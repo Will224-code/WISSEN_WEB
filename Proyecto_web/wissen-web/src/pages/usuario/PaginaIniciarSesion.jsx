@@ -100,7 +100,11 @@ export default function PaginaIniciarSesion() {
 
                     <div className="libreta__separador">
                         <p className="libreta__ayuda">¿No tienes cuenta? Regístrate como nuevo usuario.</p>
-                        <ComponenteBotonGeneral variante="contorno" ancho onClick={() => navegar('/registro', { state: { desde: '/entrar' } })}>
+                        <ComponenteBotonGeneral
+                            variante="contorno"
+                            ancho
+                            onClick={() => navegar('/registro', { state: { desde: '/entrar' } })}
+                        >
                             Crear cuenta
                         </ComponenteBotonGeneral>
                     </div>

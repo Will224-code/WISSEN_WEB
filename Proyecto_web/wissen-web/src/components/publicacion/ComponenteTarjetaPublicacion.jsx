@@ -34,7 +34,11 @@ export default function ComponenteTarjetaPublicacion({ publicacion, alPulsar, nu
             {nueva && <span className="tarjeta-publicacion__marca">Nueva</span>}
 
             <span className="tarjeta-publicacion__imagen">
-                {imagen ? <img src={imagen} alt="" loading="lazy" /> : <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />}
+                {imagen ? (
+                    <img src={imagen} alt="" loading="lazy" />
+                ) : (
+                    <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />
+                )}
             </span>
 
             <span className="tarjeta-publicacion__nombre">{publicacion.nombre}</span>

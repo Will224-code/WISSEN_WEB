@@ -8,11 +8,9 @@ export const codigoValorRepetido = '23505'
 // (no existe, o no hay permiso)
 export const codigoSinFilaEncontrada = 'PGRST116'
 
-
 /////// Buscar un codigo de mensaje dentro del error de una funcion de la base de datos ///////
 // Las funciones de Supabase  lanzan el codigo como mensaje: raise exception 'NEG-02'
 export function buscarCodigoMensaje(errorSupabase, codigosPosibles) {
-
     if (!errorSupabase || !errorSupabase.message) {
         return null
     }

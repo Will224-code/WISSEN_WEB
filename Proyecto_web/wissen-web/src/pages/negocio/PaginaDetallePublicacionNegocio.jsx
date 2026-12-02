@@ -43,13 +43,15 @@ export default function PaginaDetallePublicacionNegocio() {
         volver()
     }
 
-    const imagenes = [...(publicacion?.imagen_publicacion ?? [])].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)
+    const imagenes = [...(publicacion?.imagen_publicacion ?? [])].sort(
+        (imagenA, imagenB) => imagenA.orden - imagenB.orden,
+    )
     const fecha = publicacion
         ? new Date(publicacion.fecha_creacion).toLocaleDateString('es-MX', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-            })
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+          })
         : ''
 
     return (
@@ -69,7 +71,10 @@ export default function PaginaDetallePublicacionNegocio() {
                             <div>
                                 <div className="detalle-negocio__imagen">
                                     {imagenes.length > 0 ? (
-                                        <img src={imagenes[Math.min(principal, imagenes.length - 1)].url_imagen} alt={publicacion.nombre} />
+                                        <img
+                                            src={imagenes[Math.min(principal, imagenes.length - 1)].url_imagen}
+                                            alt={publicacion.nombre}
+                                        />
                                     ) : (
                                         <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />
                                     )}
@@ -80,7 +85,12 @@ export default function PaginaDetallePublicacionNegocio() {
                                             <li key={imagen.url_imagen}>
                                                 <button
                                                     type="button"
-                                                    className={['detalle-negocio__miniatura', i === principal && 'es-activa'].filter(Boolean).join(' ')}
+                                                    className={[
+                                                        'detalle-negocio__miniatura',
+                                                        i === principal && 'es-activa',
+                                                    ]
+                                                        .filter(Boolean)
+                                                        .join(' ')}
                                                     onClick={() => setPrincipal(i)}
                                                     aria-label={`Ver imagen ${i + 1}`}
                                                 >
@@ -104,7 +114,11 @@ export default function PaginaDetallePublicacionNegocio() {
                                 <h2 className="detalle-negocio__subtitulo">Descripción</h2>
                                 <p className="detalle-negocio__texto">{publicacion.descripcion}</p>
                                 <h2 className="detalle-negocio__subtitulo">Contacto del vendedor</h2>
-                                <ComponenteDatoContacto icono="telefono" nota="Es el teléfono del negocio" valor={negocio.telefono} />
+                                <ComponenteDatoContacto
+                                    icono="telefono"
+                                    nota="Es el teléfono del negocio"
+                                    valor={negocio.telefono}
+                                />
                                 <div className="detalle-negocio__acciones">
                                     <ComponenteBotonGeneral variante="opciones" onClick={() => setVentana('opciones')}>
                                         Opciones

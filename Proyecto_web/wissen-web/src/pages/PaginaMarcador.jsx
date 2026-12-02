@@ -21,7 +21,11 @@ export default function PaginaMarcador({ titulo, conSalir = false }) {
             <ComponenteEstructuraPagina>
                 <h1>{titulo}</h1>
                 <p>Esta página todavía no está hecha.</p>
-                {usuario && <p>Sesión abierta como {usuario.nombre} ({usuario.matricula}).</p>}
+                {usuario && (
+                    <p>
+                        Sesión abierta como {usuario.nombre} ({usuario.matricula}).
+                    </p>
+                )}
                 {conSalir && (
                     <ComponenteBotonGeneral variante="contorno-peligro" onClick={cerrarSesion}>
                         Cerrar sesión

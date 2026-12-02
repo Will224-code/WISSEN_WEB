@@ -78,13 +78,14 @@ export default function ComponenteSeccionAdministradores({ alAvisar, alContar })
                                         esMaestro
                                             ? undefined
                                             : [
-                                                    {
-                                                        etiqueta: 'Eliminar administrador',
-                                                        icono: 'basura',
-                                                        peligro: true,
-                                                        alPulsar: () => setVentana({ tipo: 'baja', administrador: admin }),
-                                                    },
-                                                ]
+                                                  {
+                                                      etiqueta: 'Eliminar administrador',
+                                                      icono: 'basura',
+                                                      peligro: true,
+                                                      alPulsar: () =>
+                                                          setVentana({ tipo: 'baja', administrador: admin }),
+                                                  },
+                                              ]
                                     }
                                 />
                             )

@@ -83,7 +83,9 @@ export default function PaginaIngresoNegocio() {
                                 <div className="ingreso-negocio__cabecera">
                                     <ComponenteImagenNegocio foto={datos.negocio.foto_negocio} tamano="grande" />
                                     <h1 className="ingreso-negocio__nombre">{datos.negocio.nombre}</h1>
-                                    <p className="ingreso-negocio__ayuda">Escribe la contraseña del negocio para entrar.</p>
+                                    <p className="ingreso-negocio__ayuda">
+                                        Escribe la contraseña del negocio para entrar.
+                                    </p>
                                 </div>
                                 <ComponenteCampoFormulario
                                     etiqueta="Contraseña"

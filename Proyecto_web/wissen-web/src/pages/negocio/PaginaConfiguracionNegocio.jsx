@@ -19,7 +19,6 @@ import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { obtenerNegocio } from '../../services/negocios'
 import '../../styles/paginas/negocio/configuracion-negocio.css'
 
-
 // Pantalla 16 · /mi-negocio/:id/configuracion · vendedor con el negocio abierto
 // «Modificar» (pantalla 17) está recortada: el botón no se muestra.
 export default function PaginaConfiguracionNegocio() {
@@ -69,7 +68,8 @@ export default function PaginaConfiguracionNegocio() {
                                     <p className="configuracion-negocio__dueno">
                                         {dueno && <>Dueño: {dueno} · </>}
                                         <span className="configuracion-negocio__telefono">
-                                            <ComponenteIconoSimbolo nombre="telefono" tamano="chico" /> {datos.telefono || 'Sin teléfono'}
+                                            <ComponenteIconoSimbolo nombre="telefono" tamano="chico" />{' '}
+                                            {datos.telefono || 'Sin teléfono'}
                                         </span>
                                     </p>
                                     {datos.categoria?.nombre && (
@@ -92,7 +92,11 @@ export default function PaginaConfiguracionNegocio() {
                                     {redes.length > 0 ? (
                                         <div className="configuracion-negocio__redes">
                                             {redes.map((redNegocio) => (
-                                                <ComponenteBotonRed key={redNegocio.red} red={redNegocio.red} enlace={redNegocio.enlace} />
+                                                <ComponenteBotonRed
+                                                    key={redNegocio.red}
+                                                    red={redNegocio.red}
+                                                    enlace={redNegocio.enlace}
+                                                />
                                             ))}
                                         </div>
                                     ) : (
@@ -106,13 +110,20 @@ export default function PaginaConfiguracionNegocio() {
                                     <strong>Salir del negocio</strong>
                                     <p className="configuracion-negocio__suave">Vuelves a tu cuenta de usuario.</p>
                                 </div>
-                                <ComponenteBotonGeneral variante="contorno-peligro" onClick={() => setPreguntarSalida(true)}>
+                                <ComponenteBotonGeneral
+                                    variante="contorno-peligro"
+                                    onClick={() => setPreguntarSalida(true)}
+                                >
                                     <ComponenteIconoSimbolo nombre="salir" /> Salir del negocio
                                 </ComponenteBotonGeneral>
                             </div>
 
                             <div className="configuracion-negocio__modificar">
-                                <ComponenteBotonGeneral onClick={() => navegar(`/mi-negocio/${datos.id_negocio}/configuracion/editar`)}>Modificar</ComponenteBotonGeneral>
+                                <ComponenteBotonGeneral
+                                    onClick={() => navegar(`/mi-negocio/${datos.id_negocio}/configuracion/editar`)}
+                                >
+                                    Modificar
+                                </ComponenteBotonGeneral>
                             </div>
                         </>
                     )}

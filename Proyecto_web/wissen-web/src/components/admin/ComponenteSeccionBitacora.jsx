@@ -9,7 +9,9 @@ import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
 
 function formatearFechaHora(fecha) {
     const fechaComoDato = new Date(fecha)
-    return Number.isNaN(fechaComoDato.getTime()) ? fecha : fechaComoDato.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
+    return Number.isNaN(fechaComoDato.getTime())
+        ? fecha
+        : fechaComoDato.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
 }
 
 // «Qué se eliminó»: el tipo de baja y el dato que la identifica
@@ -28,7 +30,9 @@ export default function ComponenteSeccionBitacora({ alContar }) {
 
     const consulta = texto.trim().toLowerCase()
     const visibles = (bajas ?? []).filter((baja) =>
-        `${queSeElimino(baja)} ${baja.administrador ?? ''} ${formatearFechaHora(baja.fecha)}`.toLowerCase().includes(consulta),
+        `${queSeElimino(baja)} ${baja.administrador ?? ''} ${formatearFechaHora(baja.fecha)}`
+            .toLowerCase()
+            .includes(consulta),
     )
 
     return (
@@ -45,16 +49,24 @@ export default function ComponenteSeccionBitacora({ alContar }) {
                 ) : (
                     <ComponenteTarjetaBase className="panel-admin__tarjeta">
                         <ul className="panel-admin__lista">
-                            <li className="panel-admin__fila-bitacora panel-admin__fila-bitacora--titulos" aria-hidden="true">
+                            <li
+                                className="panel-admin__fila-bitacora panel-admin__fila-bitacora--titulos"
+                                aria-hidden="true"
+                            >
                                 <span className="panel-admin__bitacora-grande">Qué se eliminó</span>
                                 <span>Administrador</span>
                                 <span>Fecha</span>
                             </li>
                             {visibles.map((baja, posicion) => (
-                                <li key={baja.id_bitacora ?? `${baja.fecha}-${posicion}`} className="panel-admin__fila-bitacora">
+                                <li
+                                    key={baja.id_bitacora ?? `${baja.fecha}-${posicion}`}
+                                    className="panel-admin__fila-bitacora"
+                                >
                                     <span className="panel-admin__bitacora-grande">{queSeElimino(baja)}</span>
                                     <span>{baja.administrador}</span>
-                                    <span className="panel-admin__bitacora-fecha">{formatearFechaHora(baja.fecha)}</span>
+                                    <span className="panel-admin__bitacora-fecha">
+                                        {formatearFechaHora(baja.fecha)}
+                                    </span>
                                 </li>
                             ))}
                         </ul>

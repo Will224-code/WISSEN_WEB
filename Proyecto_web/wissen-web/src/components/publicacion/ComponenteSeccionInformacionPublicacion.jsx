@@ -36,10 +36,20 @@ function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
 
                     {total > 1 && (
                         <>
-                            <button type="button" className="galeria__flecha galeria__flecha--atras" onClick={() => mover(-1)} aria-label="Imagen anterior">
+                            <button
+                                type="button"
+                                className="galeria__flecha galeria__flecha--atras"
+                                onClick={() => mover(-1)}
+                                aria-label="Imagen anterior"
+                            >
                                 <ComponenteIconoSimbolo nombre="atras" />
                             </button>
-                            <button type="button" className="galeria__flecha galeria__flecha--siguiente" onClick={() => mover(1)} aria-label="Imagen siguiente">
+                            <button
+                                type="button"
+                                className="galeria__flecha galeria__flecha--siguiente"
+                                onClick={() => mover(1)}
+                                aria-label="Imagen siguiente"
+                            >
                                 <ComponenteIconoSimbolo nombre="siguiente" />
                             </button>
                         </>
@@ -73,7 +83,6 @@ function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
     )
 }
 
-
 // Hoja con la galeria, los datos de la publicacion y la tarjeta del vendedor.
 // publicacion: fila de obtenerPublicacion (con su negocio e imagenes)
 // rutaBaseNegocio: ruta a la que se agrega el id del negocio ("/negocio" o "/admin/negocio")
@@ -97,12 +106,19 @@ export default function ComponenteSeccionInformacionPublicacion({
                 <h1 className="detalle__nombre">{publicacion.nombre}</h1>
                 <div className="detalle__datos">
                     {textoPrecio && <span className="precio">{textoPrecio}</span>}
-                    {publicacion.tipo && <ComponenteEtiquetaTexto variante="tipo">{publicacion.tipo}</ComponenteEtiquetaTexto>}
-                    {negocio.categoria?.nombre && <ComponenteEtiquetaTexto variante="categoria">{negocio.categoria.nombre}</ComponenteEtiquetaTexto>}
+                    {publicacion.tipo && (
+                        <ComponenteEtiquetaTexto variante="tipo">{publicacion.tipo}</ComponenteEtiquetaTexto>
+                    )}
+                    {negocio.categoria?.nombre && (
+                        <ComponenteEtiquetaTexto variante="categoria">
+                            {negocio.categoria.nombre}
+                        </ComponenteEtiquetaTexto>
+                    )}
                 </div>
                 {mostrarFechaPublicacion && publicacion.fecha_creacion && (
                     <p className="detalle__nota">
-                        <ComponenteIconoSimbolo nombre="calendario" tamano="chico" /> Publicado el {formatearFecha(publicacion.fecha_creacion)}
+                        <ComponenteIconoSimbolo nombre="calendario" tamano="chico" /> Publicado el{' '}
+                        {formatearFecha(publicacion.fecha_creacion)}
                     </p>
                 )}
                 <p className="detalle__descripcion">{publicacion.descripcion}</p>
@@ -127,7 +143,11 @@ export default function ComponenteSeccionInformacionPublicacion({
                     {redesNegocio.length > 0 && (
                         <div className="detalle__redes">
                             {redesNegocio.map((redNegocio) => (
-                                <ComponenteBotonRed key={redNegocio.red} red={redNegocio.red} enlace={redNegocio.enlace} />
+                                <ComponenteBotonRed
+                                    key={redNegocio.red}
+                                    red={redNegocio.red}
+                                    enlace={redNegocio.enlace}
+                                />
                             ))}
                         </div>
                     )}

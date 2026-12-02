@@ -26,12 +26,13 @@ export default function PaginaCatalogo() {
 
     // Los filtros vacios no se mandan al servicio
     const pedirPaginaPublicaciones = useCallback(
-        (numeroPagina) => listarPublicaciones({
-            texto: filtros.texto,
-            idCategoria: filtros.idCategoria || undefined,
-            tipo: filtros.tipo || undefined,
-            pagina: numeroPagina,
-        }),
+        (numeroPagina) =>
+            listarPublicaciones({
+                texto: filtros.texto,
+                idCategoria: filtros.idCategoria || undefined,
+                tipo: filtros.tipo || undefined,
+                pagina: numeroPagina,
+            }),
         [filtros],
     )
     const {

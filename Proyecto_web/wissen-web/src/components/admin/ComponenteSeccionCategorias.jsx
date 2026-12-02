@@ -70,11 +70,16 @@ export default function ComponenteSeccionCategorias({ alAvisar, alContar }) {
                                     derecha={
                                         categoria.es_especial ? (
                                             <span className="panel-admin__nota">
-                                                <ComponenteIconoSimbolo nombre="candado" tamano="chico" /> Categoría base
+                                                <ComponenteIconoSimbolo nombre="candado" tamano="chico" /> Categoría
+                                                base
                                             </span>
                                         ) : (
                                             <>
-                                                <ComponenteBotonGeneral variante="contorno" chico onClick={() => setVentana({ tipo: 'editar', categoria })}>
+                                                <ComponenteBotonGeneral
+                                                    variante="contorno"
+                                                    chico
+                                                    onClick={() => setVentana({ tipo: 'editar', categoria })}
+                                                >
                                                     <ComponenteIconoSimbolo nombre="lapiz" /> Editar
                                                 </ComponenteBotonGeneral>
                                                 <ComponenteBotonGeneral

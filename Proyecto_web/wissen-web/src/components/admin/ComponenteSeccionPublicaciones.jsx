@@ -25,12 +25,13 @@ export default function ComponenteSeccionPublicaciones() {
     const { datos: listaCategorias } = useCarga(listarCategorias)
 
     const pedirPaginaPublicaciones = useCallback(
-        (numeroPagina) => listarPublicaciones({
-            texto: filtros.texto,
-            idCategoria: filtros.idCategoria,
-            tipo: filtros.tipo,
-            pagina: numeroPagina,
-        }),
+        (numeroPagina) =>
+            listarPublicaciones({
+                texto: filtros.texto,
+                idCategoria: filtros.idCategoria,
+                tipo: filtros.tipo,
+                pagina: numeroPagina,
+            }),
         [filtros],
     )
     const {
@@ -72,7 +73,11 @@ export default function ComponenteSeccionPublicaciones() {
                                         foto={publicacion.imagen_publicacion?.[0]?.url_imagen}
                                         titulo={publicacion.nombre}
                                         secundario={`${publicacion.negocio?.nombre ?? ''} · ${formatearPrecio(publicacion.precio)}`}
-                                        etiquetas={[<ComponenteEtiquetaTexto key="tipo">{publicacion.tipo}</ComponenteEtiquetaTexto>]}
+                                        etiquetas={[
+                                            <ComponenteEtiquetaTexto key="tipo">
+                                                {publicacion.tipo}
+                                            </ComponenteEtiquetaTexto>,
+                                        ]}
                                         alPulsar={() => navegar(`/admin/publicacion/${publicacion.id_publicacion}`)}
                                         textoAbre="Ver detalle"
                                     />

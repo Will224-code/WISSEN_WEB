@@ -12,7 +12,6 @@ const idsCamposEnteros = ['edad', 'semestre']
 //   FRM-01  el primer campo que falte
 //   FRM-02  edad y semestre deben ser numeros enteros (no 18.5 ni -3)
 export function buscarErrorCamposPerfil(listaCampos, valores) {
-
     const campoFaltante = listaCampos.find((campo) => !String(valores[campo.id]).trim())
     if (campoFaltante) {
         return { textoError: obtenerMensaje('FRM-01', { campo: campoFaltante.nombre }), idCampo: campoFaltante.id }

@@ -4,7 +4,6 @@
 //   https://xxx.supabase.co/storage/v1/object/public/<bucket>/<ruta del archivo>
 const separadorUrlPublica = '/object/public/'
 
-
 /////// Crear la ruta donde se guardara una imagen ///////
 // Forma: <id del usuario>/<nombre unico>.webp
 // La carpeta lleva el id del usuario para que la politica de Storage
@@ -13,14 +12,12 @@ export function crearRutaImagen(idUsuario) {
     return `${idUsuario}/${crypto.randomUUID()}.webp`
 }
 
-
 /////// Separar una URL publica en bucket y ruta ///////
 // Ejemplo:
 //   separarUrlImagen('https://x.supabase.co/storage/v1/object/public/fotos_perfil/abc/foto.webp')
 //   → { bucket: 'fotos_perfil', ruta: 'abc/foto.webp' }
 // Devuelve null si la URL no tiene la forma esperada.
 export function separarUrlImagen(urlImagen) {
-
     if (!urlImagen) {
         return null
     }

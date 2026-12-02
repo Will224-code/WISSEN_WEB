@@ -166,7 +166,11 @@ export default function ComponenteFormularioEdicionPerfil() {
                 <ComponenteBotonGeneral type="submit" variante="confirmar" disabled={enviando}>
                     {enviando ? 'Guardando…' : 'Aceptar'}
                 </ComponenteBotonGeneral>
-                <ComponenteBotonGeneral variante="contorno-peligro" onClick={() => navegar('/perfil')} disabled={enviando}>
+                <ComponenteBotonGeneral
+                    variante="contorno-peligro"
+                    onClick={() => navegar('/perfil')}
+                    disabled={enviando}
+                >
                     Cancelar
                 </ComponenteBotonGeneral>
             </div>

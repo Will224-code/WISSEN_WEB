@@ -28,7 +28,9 @@ export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
 
     const consulta = texto.trim().toLowerCase()
     const visibles = usuarios.filter(
-        (usuario) => obtenerNombreCompleto(usuario).toLowerCase().includes(consulta) || (usuario.matricula ?? '').toLowerCase().includes(consulta),
+        (usuario) =>
+            obtenerNombreCompleto(usuario).toLowerCase().includes(consulta) ||
+            (usuario.matricula ?? '').toLowerCase().includes(consulta),
     )
 
     function alTerminarBaja() {
@@ -42,7 +44,13 @@ export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
             <ComponenteEncabezadoSeccion
                 titulo="Usuarios"
                 apoyo="Cuentas de usuario registradas. Los administradores están en su propia pestaña."
-                accion={<ComponenteCampoBuscador valor={texto} alBuscar={setTexto} marcador="Buscar por nombre o matrícula" />}
+                accion={
+                    <ComponenteCampoBuscador
+                        valor={texto}
+                        alBuscar={setTexto}
+                        marcador="Buscar por nombre o matrícula"
+                    />
+                }
             />
             <ComponenteMensajeSugerencia mensaje="SUG-03" />
 
@@ -60,7 +68,12 @@ export default function ComponenteSeccionUsuarios({ alAvisar, alContar }) {
                                     titulo={obtenerNombreCompleto(usuario)}
                                     secundario={`Matrícula ${usuario.matricula}`}
                                     opciones={[
-                                        { etiqueta: 'Eliminar usuario', icono: 'basura', peligro: true, alPulsar: () => setAEliminar(usuario) },
+                                        {
+                                            etiqueta: 'Eliminar usuario',
+                                            icono: 'basura',
+                                            peligro: true,
+                                            alPulsar: () => setAEliminar(usuario),
+                                        },
                                     ]}
                                 />
                             ))}

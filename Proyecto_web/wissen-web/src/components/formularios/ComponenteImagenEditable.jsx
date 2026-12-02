@@ -15,7 +15,13 @@ const TIPOS_ACEPTADOS = 'image/jpeg,image/png,image/webp'
 // foto: URL actual (o vista previa) · para: 'usuario' | 'negocio' (cambia el dibujo y el título)
 // alElegir(archivo): se elige o se toma una foto nueva · alQuitar(): se quita la foto
 // Esta pieza no sube nada: quien la usa decide cuándo guardar.
-export default function ComponenteImagenEditable({ foto, para = 'usuario', alElegir, alQuitar, deshabilitado = false }) {
+export default function ComponenteImagenEditable({
+    foto,
+    para = 'usuario',
+    alElegir,
+    alQuitar,
+    deshabilitado = false,
+}) {
     const entrada = useRef(null)
     const [ventana, setVentana] = useState(null) // null | 'ver' | 'camara'
 
@@ -60,13 +66,7 @@ export default function ComponenteImagenEditable({ foto, para = 'usuario', alEle
                     }
                 />
             )}
-            <input
-                ref={entrada}
-                type="file"
-                accept={TIPOS_ACEPTADOS}
-                hidden
-                onChange={alElegirArchivo}
-            />
+            <input ref={entrada} type="file" accept={TIPOS_ACEPTADOS} hidden onChange={alElegirArchivo} />
 
             {ventana === 'ver' && (
                 <ComponenteVentanaBase
@@ -74,7 +74,14 @@ export default function ComponenteImagenEditable({ foto, para = 'usuario', alEle
                     alCerrar={() => setVentana(null)}
                     contenido={
                         <div className="ventana__foto">
-                            {foto ? <img src={foto} alt="" /> : <ComponenteIconoSimbolo nombre={para === 'negocio' ? 'tienda' : 'usuario'} tamano="grande" />}
+                            {foto ? (
+                                <img src={foto} alt="" />
+                            ) : (
+                                <ComponenteIconoSimbolo
+                                    nombre={para === 'negocio' ? 'tienda' : 'usuario'}
+                                    tamano="grande"
+                                />
+                            )}
                         </div>
                     }
                 >

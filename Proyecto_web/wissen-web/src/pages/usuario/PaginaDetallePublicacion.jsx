@@ -95,7 +95,6 @@ function ComponenteFormularioComentario({ alEnviar, bloqueado = false, alPulsarB
     )
 }
 
-
 // Pantallas 20 y 21 · /publicacion/:id · todos
 // El administrador usa DetallePublicacionAdministrador (pantalla 38).
 export default function PaginaDetallePublicacion() {
@@ -170,9 +169,7 @@ export default function PaginaDetallePublicacion() {
     }
 
     function obtenerVarianteComentario(comentario) {
-        return idUsuario && comentario.id_usuario === idUsuario
-            ? varianteComentarioPropio
-            : varianteComentarioNormal
+        return idUsuario && comentario.id_usuario === idUsuario ? varianteComentarioPropio : varianteComentarioNormal
     }
 
     return (

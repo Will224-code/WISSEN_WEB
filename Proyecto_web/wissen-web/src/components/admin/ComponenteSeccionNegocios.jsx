@@ -61,10 +61,10 @@ export default function ComponenteSeccionNegocios({ alContar }) {
                                     etiquetas={
                                         negocio.categoria?.nombre
                                             ? [
-                                                    <ComponenteEtiquetaTexto key="categoria" variante="categoria">
-                                                        {negocio.categoria.nombre}
-                                                    </ComponenteEtiquetaTexto>,
-                                                ]
+                                                  <ComponenteEtiquetaTexto key="categoria" variante="categoria">
+                                                      {negocio.categoria.nombre}
+                                                  </ComponenteEtiquetaTexto>,
+                                              ]
                                             : []
                                     }
                                     alPulsar={() => navegar(`/admin/negocio/${negocio.id_negocio}`)}

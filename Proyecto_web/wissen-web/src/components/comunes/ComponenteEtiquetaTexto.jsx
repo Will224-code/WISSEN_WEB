@@ -5,7 +5,13 @@ import '../../styles/componentes/comunes/etiqueta.css'
 // variante: categoria (con ícono de etiqueta) | tipo (Producto / Servicio) | rol (píldora: Maestro, Hijo)
 // menta: fondo menta (la categoría en la credencial del negocio)
 // morado: píldora morada (variante rol, administrador hijo)
-export default function ComponenteEtiquetaTexto({ variante = 'tipo', menta = false, morado = false, className = '', children }) {
+export default function ComponenteEtiquetaTexto({
+    variante = 'tipo',
+    menta = false,
+    morado = false,
+    className = '',
+    children,
+}) {
     const clases = [
         'etiqueta',
         `etiqueta--${variante}`,

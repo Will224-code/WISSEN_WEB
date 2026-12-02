@@ -43,7 +43,9 @@ export default function PaginaPanelNegocio() {
                 <div className="panel-negocio__cabecera">
                     <div>
                         <h1 className="panel-negocio__titulo">Publicaciones</h1>
-                        <p className="panel-negocio__ayuda">Lo que ofreces en este negocio. Pulsa una para verla, modificarla o eliminarla.</p>
+                        <p className="panel-negocio__ayuda">
+                            Lo que ofreces en este negocio. Pulsa una para verla, modificarla o eliminarla.
+                        </p>
                     </div>
                     <ComponenteBotonGeneral onClick={irAPublicar}>
                         <ComponenteIconoSimbolo nombre="mas" /> Agregar publicación
@@ -56,14 +58,15 @@ export default function PaginaPanelNegocio() {
                     {error && (
                         <div className="panel-negocio__error">
                             <ComponenteMensajeAlerta mensaje={error} />
-                            <ComponenteBotonGeneral onClick={recargar}>
-                                Reintentar
-                            </ComponenteBotonGeneral>
+                            <ComponenteBotonGeneral onClick={recargar}>Reintentar</ComponenteBotonGeneral>
                         </div>
                     )}
 
                     {!cargando && !error && listaPublicaciones.length === 0 && (
-                        <ComponenteMensajeVacio mensaje="VAC-05" accion={{ etiqueta: 'Agregar publicación', alPulsar: irAPublicar }} />
+                        <ComponenteMensajeVacio
+                            mensaje="VAC-05"
+                            accion={{ etiqueta: 'Agregar publicación', alPulsar: irAPublicar }}
+                        />
                     )}
 
                     {listaPublicaciones.length > 0 && (
@@ -73,7 +76,11 @@ export default function PaginaPanelNegocio() {
                                     <ComponenteTarjetaPublicacion
                                         key={publicacion.id_publicacion}
                                         publicacion={publicacion}
-                                        alPulsar={() => navegar(`/mi-negocio/${idNegocio}/publicacion/${publicacion.id_publicacion}`)}
+                                        alPulsar={() =>
+                                            navegar(
+                                                `/mi-negocio/${idNegocio}/publicacion/${publicacion.id_publicacion}`,
+                                            )
+                                        }
                                     />
                                 ))}
                             </div>

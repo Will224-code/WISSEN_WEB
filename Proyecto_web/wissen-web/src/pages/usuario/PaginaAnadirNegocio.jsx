@@ -50,13 +50,21 @@ export default function PaginaAnadirNegocio() {
         navegar('/perfil')
     }
 
-    const opciones = (categorias ?? []).map((categoria) => ({ valor: String(categoria.id_categoria), etiqueta: categoria.nombre }))
+    const opciones = (categorias ?? []).map((categoria) => ({
+        valor: String(categoria.id_categoria),
+        etiqueta: categoria.nombre,
+    }))
 
     return (
         <>
             <ComponenteEstructuraPagina>
                 <div className="anadir-negocio">
-                    <ComponenteTarjetaBase como="form" className="anadir-negocio__tarjeta" onSubmit={enviarFormulario} noValidate>
+                    <ComponenteTarjetaBase
+                        como="form"
+                        className="anadir-negocio__tarjeta"
+                        onSubmit={enviarFormulario}
+                        noValidate
+                    >
                         {cargando && <ComponenteIndicadorCargando />}
                         <h1 className="anadir-negocio__titulo">Añadir negocio</h1>
                         <ComponenteCampoFormulario
@@ -97,7 +105,10 @@ export default function PaginaAnadirNegocio() {
                         <ComponenteMensajeAlerta mensaje={errorCategorias || mensajeError} />
 
                         <div className="anadir-negocio__acciones">
-                            <ComponenteBotonGeneral type="submit" disabled={enviando || cargando || Boolean(errorCategorias)}>
+                            <ComponenteBotonGeneral
+                                type="submit"
+                                disabled={enviando || cargando || Boolean(errorCategorias)}
+                            >
                                 {enviando ? 'Guardando…' : 'Añadir negocio'}
                             </ComponenteBotonGeneral>
                             <ComponenteBotonGeneral variante="contorno-peligro" onClick={() => navegar('/perfil')}>

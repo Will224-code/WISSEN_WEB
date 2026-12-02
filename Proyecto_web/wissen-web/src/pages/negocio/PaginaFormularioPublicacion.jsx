@@ -21,9 +21,10 @@ export default function PaginaFormularioPublicacion({ modo = 'crear' }) {
     const { id: idNegocio, negocio } = useNegocioAbierto()
 
     const pedirPublicacion = useCallback(
-        () => (editando
-            ? obtenerPublicacion({ idPublicacion: idPublicacionRuta })
-            : Promise.resolve({ datos: null, error: null })),
+        () =>
+            editando
+                ? obtenerPublicacion({ idPublicacion: idPublicacionRuta })
+                : Promise.resolve({ datos: null, error: null }),
         [editando, idPublicacionRuta],
     )
     const {

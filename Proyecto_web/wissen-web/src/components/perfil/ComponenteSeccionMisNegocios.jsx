@@ -71,7 +71,6 @@ function ComponenteVentanaEleccion({
     )
 }
 
-
 // Lista de los negocios del usuario con el menu para anadir uno o eliminar uno.
 export default function ComponenteSeccionMisNegocios() {
     const navegar = useNavigate()
@@ -158,7 +157,9 @@ export default function ComponenteSeccionMisNegocios() {
                                         <span className="fila-negocio__datos">
                                             <span className="fila-negocio__nombre">{negocio.nombre}</span>
                                             {negocio.categoria?.nombre && (
-                                                <span className="fila-negocio__categoria">{negocio.categoria.nombre}</span>
+                                                <span className="fila-negocio__categoria">
+                                                    {negocio.categoria.nombre}
+                                                </span>
                                             )}
                                         </span>
                                         <ComponenteIconoSimbolo nombre="siguiente" />
