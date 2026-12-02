@@ -1,6 +1,6 @@
 # ADR-001 · Estilo de arquitectura: SPA con React + Supabase (BaaS)
 
-- **Estado:** Aceptada
+- **Estado:** Implementada
 - **Fecha:** 2026-11-22
 
 ## Contexto

@@ -1,6 +1,6 @@
 # ADR-004 · Almacenamiento de imágenes: Supabase Storage con procesamiento en el frontend
 
-- **Estado:** Aceptado
+- **Estado:** Implementada
 - **Fecha:** 2026-11-22
 - **Relacionada con:** [ADR-001](ADR-001-estilo-de-arquitectura.md), [ADR-003](ADR-003-seguridad-y-permisos.md)
 

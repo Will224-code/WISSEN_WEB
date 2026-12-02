@@ -55,9 +55,9 @@ Carpeta [diagramas](03-arquitectura/diagramas/): pendiente (contexto, contenedor
 | Producto (idea, glosario, objetivos, alcance, usuarios) | Listo |
 | Vista (componentes de las pantallas y secuencias) y boceto | Listo, alineados con el alcance |
 | Tecnologías | Listo |
-| ADR 001 a 004 | Aceptadas |
+| ADR 001 a 004 | Implementadas |
 | ADR 005 | Rechazada (se deja como registro de las opciones y del motivo) |
-| ADR 006 y 007 | Propuesta, en revisión |
+| ADR 006 y 007 | Implementadas |
 | Refinado visual, reglas de CSS y documento de desarrollo | Instrucciones listas; entrega pendiente del compañero de la vista |
 | Diagramas | Pendiente |
 | Análisis de base de datos | Primera pasada hecha; falta una segunda para alinearla con los documentos |

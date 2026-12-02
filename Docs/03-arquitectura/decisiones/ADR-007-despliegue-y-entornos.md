@@ -1,6 +1,6 @@
 # ADR-007 · Despliegue y entornos: Vercel, Supabase y variables de entorno
 
-- **Estado:** Propuesta
+- **Estado:** Implementada
 - **Fecha:** 2026-11-23
 - **Relacionada con:** [ADR-001](ADR-001-estilo-de-arquitectura.md), [ADR-003](ADR-003-seguridad-y-permisos.md)
 
@@ -28,7 +28,7 @@ La aplicación es una SPA con React y Vite (ADR-001) que habla directamente con 
 1. **En local** las claves van en un archivo **`.env`**, que se agrega al **`.gitignore`** para que nunca se suba al repositorio.
 2. **En producción** se configuran en el panel de Vercel (variables de entorno del proyecto), no en un archivo.
 3. **Solo se usan la URL del proyecto y la clave pública (anon)** de Supabase. En Vite, las variables que empiezan con `VITE_` quedan **visibles en el navegador**, así que nada secreto debe llevar ese prefijo. La clave de servicio (service role) **nunca** se usa en el frontend (ADR-003).
-4. **Se sube un `.env.example`** con los nombres de las variables y sin valores, para que cualquier compañero sepa cuáles crear.
+4. **No se sube ningún archivo `.env`** (ni siquiera un `.env.example`): las claves se comparten entre el equipo por fuera del repositorio.
 
 ### Publicación
 
@@ -48,7 +48,7 @@ La aplicación es una SPA con React y Vite (ADR-001) que habla directamente con 
 
 | Desventaja | Cómo se atiende |
 |---|---|
-| Si `.env` no está en `.gitignore`, las claves se filtran | **Pendiente:** el `.gitignore` actual del proyecto solo ignora `*.local`, no `.env`. Hay que agregarlo antes de crear el archivo |
+| Si `.env` no está en `.gitignore`, las claves se filtran | Resuelto: el `.gitignore` del proyecto ya ignora `.env`, `*.env` y `*.env.local` |
 | Una clave sensible con prefijo `VITE_` quedaría pública | Revisar que solo la URL y la clave pública usen ese prefijo |
 | Supabase pausa el proyecto gratuito tras 7 días sin actividad | Abrir la aplicación antes de la entrega para comprobar que esté activa |
 | Dependencia del plan gratuito de Vercel | Suficiente para el uso esperado de la comunidad UMT |

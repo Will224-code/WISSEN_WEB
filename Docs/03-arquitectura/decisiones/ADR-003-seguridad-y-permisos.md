@@ -1,6 +1,6 @@
 # ADR-003 · Seguridad y permisos: control en dos capas
 
-- **Estado:** Aceptado
+- **Estado:** Implementada
 - **Fecha:** 2026-11-22 (actualizado 2026-11-23: se agrega el rol administrador, con maestro e hijos, baja permanente y bitácora; y los permisos de los reportes y de las categorías)
 - **Relacionada con:** [ADR-001](ADR-001-estilo-de-arquitectura.md), [ADR-002](ADR-002-organizacion-del-frontend.md)
 
