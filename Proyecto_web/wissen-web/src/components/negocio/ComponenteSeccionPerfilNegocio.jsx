@@ -6,7 +6,7 @@ import ComponenteMensajeVacio from '../ComponenteMensajeVacio'
 import ComponenteIconoSimbolo from '../ComponenteIconoSimbolo'
 import ComponenteMenuRuta from '../estructura/ComponenteMenuRuta'
 import ComponenteTarjetaPublicacion from '../ComponenteTarjetaPublicacion'
-import '../../styles/paginas/perfil-negocio.css'
+import '../../styles/paginas/usuario/perfil-negocio.css'
 
 // Credencial del negocio y su lista de publicaciones con «Ver más».
 // negocio: fila de obtenerNegocio

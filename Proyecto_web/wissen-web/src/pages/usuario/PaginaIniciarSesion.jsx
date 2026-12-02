@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import ComponenteMensajeAlerta from '../components/ComponenteMensajeAlerta'
-import ComponenteBotonGeneral from '../components/ComponenteBotonGeneral'
-import ComponenteCampoFormulario from '../components/ComponenteCampoFormulario'
-import ComponenteImagenMarca from '../components/estructura/ComponenteImagenMarca'
-import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstructuraPagina'
-import { useAuth } from '../context/useAuth'
-import { obtenerMensaje } from '../lib/mensajes'
-import { useErroresFormulario } from '../lib/useErroresFormulario'
-import '../styles/paginas/iniciar-sesion.css'
+import ComponenteMensajeAlerta from '../../components/ComponenteMensajeAlerta'
+import ComponenteBotonGeneral from '../../components/ComponenteBotonGeneral'
+import ComponenteCampoFormulario from '../../components/ComponenteCampoFormulario'
+import ComponenteImagenMarca from '../../components/estructura/ComponenteImagenMarca'
+import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
+import { useAuth } from '../../context/useAuth'
+import { obtenerMensaje } from '../../lib/mensajes'
+import { useErroresFormulario } from '../../lib/useErroresFormulario'
+import '../../styles/paginas/usuario/iniciar-sesion.css'
 
 // Pantalla 1 · /entrar · solo visitante
 export default function PaginaIniciarSesion() {

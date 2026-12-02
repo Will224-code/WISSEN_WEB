@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import ComponenteBarraSuperior from '../components/estructura/ComponenteBarraSuperior'
-import ComponenteEstructuraPagina from '../components/estructura/ComponenteEstructuraPagina'
-import ComponenteSeccionDatosPerfil from '../components/perfil/ComponenteSeccionDatosPerfil'
-import ComponenteSeccionMisNegocios from '../components/perfil/ComponenteSeccionMisNegocios'
-import { useAuth } from '../context/useAuth'
-import '../styles/paginas/mi-perfil.css'
+import ComponenteBarraSuperior from '../../components/estructura/ComponenteBarraSuperior'
+import ComponenteEstructuraPagina from '../../components/estructura/ComponenteEstructuraPagina'
+import ComponenteSeccionDatosPerfil from '../../components/perfil/ComponenteSeccionDatosPerfil'
+import ComponenteSeccionMisNegocios from '../../components/perfil/ComponenteSeccionMisNegocios'
+import { useAuth } from '../../context/useAuth'
+import '../../styles/paginas/usuario/mi-perfil.css'
 
 // Pantalla 5 · /perfil · usuario con sesión
 export default function PaginaMiPerfil() {

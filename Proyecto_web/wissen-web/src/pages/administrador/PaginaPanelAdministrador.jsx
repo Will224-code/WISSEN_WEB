@@ -13,7 +13,7 @@ import ComponenteSeccionCategorias from '../../components/admin/ComponenteSeccio
 import ComponenteSeccionNegocios from '../../components/admin/ComponenteSeccionNegocios'
 import ComponenteSeccionPublicaciones from '../../components/admin/ComponenteSeccionPublicaciones'
 import ComponenteSeccionUsuarios from '../../components/admin/ComponenteSeccionUsuarios'
-import '../../styles/paginas/admin/panel-administrador.css'
+import '../../styles/paginas/administrador/panel-administrador.css'
 
 // Secciones del panel (sin «Reportes», recortada). `contador`: solo donde la lista se carga completa
 // (las publicaciones se cargan de 10 en 10, así que no llevan contador).

@@ -16,7 +16,7 @@ import {
     modificarPublicacion,
     tiposPublicacion,
 } from '../../services/publicaciones'
-import '../../styles/paginas/formulario-publicacion.css'
+import '../../styles/paginas/negocio/formulario-publicacion.css'
 
 // Revisa los campos en el orden del formulario y devuelve el primero con problema
 // ({ campo, codigoMensaje }), o null si todo esta bien (PUB-02: falta algo, PUB-01: demasiadas imagenes).

@@ -3,7 +3,7 @@ import ComponenteBotonGeneral from '../ComponenteBotonGeneral'
 import ComponenteTarjetaComentario from '../ComponenteTarjetaComentario'
 import ComponenteSelectorOrden from '../ComponenteSelectorOrden'
 import { obtenerMensaje } from '../../lib/mensajes'
-import '../../styles/paginas/detalle-publicacion.css'
+import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Lista de comentarios de una publicacion.
 // comentarios: resultado de useComentarios ({ datos, error, cargando })

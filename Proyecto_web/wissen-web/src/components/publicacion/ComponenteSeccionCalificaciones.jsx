@@ -8,7 +8,7 @@ import {
     obtenerMiCalificacion,
     obtenerPromedioPublicacion,
 } from '../../services/calificaciones'
-import '../../styles/paginas/detalle-publicacion.css'
+import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Promedio de estrellas de la publicacion y, si puede opinar, la calificacion de quien la ve.
 // idUsuario: quien tiene la sesion (undefined si es visitante)

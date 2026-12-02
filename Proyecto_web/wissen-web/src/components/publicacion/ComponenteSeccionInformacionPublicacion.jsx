@@ -9,7 +9,7 @@ import ComponenteTarjetaBase from '../ComponenteTarjetaBase'
 import { formatearFecha } from '../../lib/formatoFecha'
 import { primeraDeCadaRed } from '../../lib/redes'
 import { enlaceWhatsApp } from '../../lib/whatsapp'
-import '../../styles/paginas/detalle-publicacion.css'
+import '../../styles/paginas/usuario/detalle-publicacion.css'
 
 // Hoja con la galeria, los datos de la publicacion y la tarjeta del vendedor.
 // publicacion: fila de obtenerPublicacion (con su negocio e imagenes)

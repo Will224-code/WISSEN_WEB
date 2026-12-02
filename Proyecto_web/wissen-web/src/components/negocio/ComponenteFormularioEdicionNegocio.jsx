@@ -12,7 +12,7 @@ import { armarRedesSociales, crearEnlacesIniciales, redesDisponibles } from '../
 import { useErroresFormulario } from '../../lib/useErroresFormulario'
 import { useFoto } from '../../lib/useFoto'
 import { modificarNegocio } from '../../services/negocios'
-import '../../styles/paginas/editar-negocio.css'
+import '../../styles/paginas/negocio/editar-negocio.css'
 
 // Formulario para modificar el negocio abierto. Recibe los datos ya cargados,
 // asi el estado empieza con los valores del negocio.

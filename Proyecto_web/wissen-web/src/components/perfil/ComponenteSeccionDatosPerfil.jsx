@@ -6,7 +6,7 @@ import ComponenteMensajeAlerta from '../ComponenteMensajeAlerta'
 import ComponenteTarjetaBase from '../ComponenteTarjetaBase'
 import { useAuth } from '../../context/useAuth'
 import { obtenerNombreCompleto } from '../../lib/nombres'
-import '../../styles/paginas/mi-perfil.css'
+import '../../styles/paginas/usuario/mi-perfil.css'
 
 // Tarjeta con la foto y los datos del usuario, y los botones «Editar información» y «Cerrar sesión».
 // usuario: fila de la tabla usuario de quien tiene la sesion

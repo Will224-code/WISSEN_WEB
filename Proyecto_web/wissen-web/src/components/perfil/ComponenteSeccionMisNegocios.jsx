@@ -13,7 +13,7 @@ import ComponenteVentanaEleccion from '../ComponenteVentanaEleccion'
 import { obtenerMensaje } from '../../lib/mensajes'
 import { useCarga } from '../../lib/useCarga'
 import { eliminarNegocio, listarMisNegocios } from '../../services/negocios'
-import '../../styles/paginas/mi-perfil.css'
+import '../../styles/paginas/usuario/mi-perfil.css'
 
 // Pasos del flujo de eliminar un negocio: sin flujo → elegir el negocio → confirmar con su contrasena
 const pasoElegirNegocio = 'elegir'

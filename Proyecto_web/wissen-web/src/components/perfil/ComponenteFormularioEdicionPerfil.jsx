@@ -11,7 +11,7 @@ import { useErroresFormulario } from '../../lib/useErroresFormulario'
 import { useFoto } from '../../lib/useFoto'
 import { buscarErrorCamposPerfil } from '../../lib/validacionCampos'
 import { modificarUsuario } from '../../services/usuarios'
-import '../../styles/paginas/editar-perfil.css'
+import '../../styles/paginas/usuario/editar-perfil.css'
 
 // Campos que se revisan, en el orden del formulario (FRM-01 avisa del primero que falte)
 const CAMPOS = [
