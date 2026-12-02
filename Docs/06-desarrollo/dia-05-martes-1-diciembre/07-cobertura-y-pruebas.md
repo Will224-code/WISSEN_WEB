@@ -9,11 +9,11 @@ Planes por persona: [S](04-plan-detallado-S.md) · [A](05-plan-detallado-A.md) �
 
 | # | Hallazgo | Qué se hace | Dueño |
 |:-:|---|---|:-:|
-| 1 | `BarraSuperior` solo tiene 3 variantes (`catalogo`, `detalle`, `perfil`). Faltan **negocio**, **administrador** y **administrador-detalle** | Archivos **nuevos** `BarraNegocio.jsx` y `BarraAdministrador.jsx`. **Nadie edita `BarraSuperior.jsx`** (así no chocan) | A y S |
+| 1 | `BarraSuperior` solo tenía 3 variantes (`catalogo`, `detalle`, `perfil`) | **Resuelto:** `BarraSuperior` tiene ahora las 6 variantes del catálogo de piezas (`negocio`, `administrador` y `administrador-detalle` se agregaron). Los archivos `BarraNegocio.jsx` y `BarraAdministrador.jsx` se eliminaron | A y S |
 | 2 | `Ventana` no deja meter un campo (solo ícono, título, texto y botones) | A agrega la ranura `contenido` en su primer PR | A |
 | 3 | `mensajes.js` **no tiene** `VAC-xx` ni `SUG-xx` | A los agrega en su primer PR. **Solo A toca ese archivo**; el resto pide cambios en el grupo | A |
-| 4 | `eliminarImagen` (en `services/imagenes.js`) está **sin escribir** (devuelve `null`) | No bloquea: las imágenes quitadas quedan huérfanas en Storage. S la escribe solo si sobra tiempo | S |
-| 5 | `RutaProtegida('vendedor')` solo comprueba que haya *algún* negocio abierto, no que sea el de la ruta | Cada página `/mi-negocio/:id/...` compara `negocioAbierto.id_negocio` con `:id` y si no coincide manda a `/entrar` | A y B |
+| 4 | ~~`eliminarImagen` sin escribir~~ | **Resuelto:** ya está escrita en `services/imagenes.js` | S |
+| 5 | `RutaProtegida('vendedor')` solo comprueba que haya *algún* negocio abierto, no que sea el de la ruta | **Decisión tomada:** las rutas `/mi-negocio/:id/...` (salvo editar negocio y reportes, recortadas) usan el nivel `usuario` y cada página llama a `useNegocioAbierto` (`lib/useNegocioAbierto.js`), que compara `negocioAbierto.id_negocio` con `:id` y, si no coincide (por ejemplo al recargar), manda a `/mi-negocio/:id/entrar` | A y B |
 | 6 | `useAuth()` **no expone** una función para recargar el usuario (`refrescar` es interna) | Tras editar el perfil, se recarga la página (`window.location.assign`) o se pide agregarla al contexto (solo A) | A |
 | 7 | `listarPublicaciones` y `listarNegocios` traen **todo el listado sin buscar por nombre del dueño** y paginan solo publicaciones (10) | El panel de administrador filtra por texto con lo que ya acepta el servicio | S |
 | 8 | Falta la vista `usuario_publico` si no se creó | Sin ella los comentarios salen sin autor. S la verifica en la fase 1 | S |
@@ -31,14 +31,14 @@ Planes por persona: [S](04-plan-detallado-S.md) · [A](05-plan-detallado-A.md) �
 | 5 | `ListadoNegocios` | `/negocios` | B | Fase 2 | ☐ |
 | 6 | `PerfilNegocio` | `/negocio/:id` · `/admin/negocio/:id` | B (+S modo admin) | Fase 2 y 2.3 | ☐ |
 | 7 | `MiPerfil` | `/perfil` | A | Fase 1 | ☐ |
-| 8 | `EditarPerfil` | `/perfil/editar` | A | Fase 3 (si sobra) | ☐ |
+| 8 | `EditarPerfil` | `/perfil/editar` | S | Hecha (1-dic) | ✔ |
 | 9 | `AnadirNegocio` | `/negocio/nuevo` | A | Fase 1 | ☐ |
 | 10 | `IngresoNegocio` | `/mi-negocio/:id/entrar` | A | Fase 1 (primero) | ☐ |
 | 11 | `PanelNegocio` | `/mi-negocio/:id` | A | Fase 2 | ☐ |
 | 12 | `DetallePublicacionNegocio` | `/mi-negocio/:id/publicacion/:pid` | B | Fase 3 | ☐ |
 | 13 | `FormularioPublicacion` | `…/publicar` · `…/publicacion/:pid/editar` | A | Fase 2 | ☐ |
 | 14 | `ConfiguracionNegocio` | `/mi-negocio/:id/configuracion` | B | Fase 3 | ☐ |
-| 15 | `EditarNegocio` | `/mi-negocio/:id/configuracion/editar` | — | **Recortada** | ✘ |
+| 15 | `EditarNegocio` | `/mi-negocio/:id/configuracion/editar` | S | Hecha (1-dic) | ✔ |
 | 16 | `ReportesNegocio` | `/mi-negocio/:id/reportes` | — | **Recortada** | ✘ |
 | 17 | `ReportePublicacion` | `…/reportes/:pid` · `/admin/reportes/:pid` | — | **Recortada** | ✘ |
 | 18 | `PanelAdministrador` | `/admin/:seccion` | S | 6 de 7 secciones | ☐ |
@@ -52,10 +52,11 @@ Planes por persona: [S](04-plan-detallado-S.md) · [A](05-plan-detallado-A.md) �
 | Dueño | Piezas |
 |:-:|---|
 | **Ya existen** | `Pagina`, `BarraSuperior` (3 variantes), `Marca`, `Pestanas`, `Boton`, `Campo`, `Tarjeta`, `Alerta`, `Avatar`, `Icono`, `Cargando`, `Ventana`, `Libreta` (dentro de `IniciarSesion`) |
-| **A** | `VentanaConfirmacion`, `EstadoVacio`, `MenuOpciones`, `Aviso`, `Opcion`, `SelectorImagenes`, `FilaNegocio`, `VentanaEleccion`, `VentanaOpciones`, `BarraNegocio`, `FotoEditable` (si hace `EditarPerfil`) |
+| **A** | `VentanaConfirmacion`, `EstadoVacio`, `MenuOpciones`, `Aviso`, `Opcion`, `SelectorImagenes`, `FilaNegocio`, `VentanaEleccion`, `VentanaOpciones` |
 | **B** | `Etiqueta`, `Precio`, `TarjetaPublicacion`, `EncabezadoSeccion`, `Estrellas`, `Comentario`, `Buscador`, `BarraFiltros`, `Hoja`, `Galeria`, `DatoContacto`, `Ordenar`, `FormularioComentario`, `Ruta`, `TarjetaNegocio`, `FotoNegocio`, `Credencial`, `BotonRed` |
-| **S** | `BarraAdministrador`, `FilaLista`, `Sugerencia`, `ZonaBaja`, `VentanaCampo` |
-| **Recortadas** | `SelectorMes`, `Indicador`, `GraficaBarras`, `GraficaDias`, `TablaReporte`, `VentanaCamara`, `VentanaFoto`, `BloqueRed`, `BarraVolver` (solo si algo la necesita: la hace quien la use) |
+| **S** | `FilaLista`, `Sugerencia`, `ZonaBaja`, `VentanaCampo`, `VentanaBaja` (las barras son variantes de `BarraSuperior`) |
+| **S (fotos y redes)** | `FotoEditable` (con la ventana «Ver foto»), `VentanaCamara`, `BloqueRed` |
+| **Recortadas** | `SelectorMes`, `Indicador`, `GraficaBarras`, `GraficaDias`, `TablaReporte`, `BarraVolver` (solo si algo la necesita: la hace quien la use) |
 
 ## 4. Ventanas (12 del boceto) · qué se hace
 
@@ -67,8 +68,8 @@ Planes por persona: [S](04-plan-detallado-S.md) · [A](05-plan-detallado-A.md) �
 | 19 | Confirmar eliminación del negocio (con contraseña) | A | Sí |
 | 22 | Aviso de registro (visitante) | B | Sí |
 | 23 | Salir del negocio | B | Sí |
-| 25 | Ver foto | — | **No** (recortada con `EditarPerfil`/`EditarNegocio`) |
-| 26 | Tomar foto (cámara) | — | **No** (recortada) |
+| 25 | Ver foto | S (`FotoEditable`) | Sí |
+| 26 | Tomar foto (cámara) | S (`VentanaCamara`) | Sí |
 | 35 | Confirmar baja | S | Sí |
 | 36 | Agregar categoría | S | Sí |
 | 37 | Agregar administrador | S | Sí |
@@ -80,7 +81,7 @@ Planes por persona: [S](04-plan-detallado-S.md) · [A](05-plan-detallado-A.md) �
 |---|---|---|
 | Acceso y formularios | `ACC-01`, `ACC-02`, `ACC-03`, `FRM-01`, `FRM-02` | Inicio de sesión y registro (hechos) · A (`AnadirNegocio`, `EditarPerfil`) |
 | Comentarios | `COM-01` | B (`FormularioComentario`) |
-| Negocios | `NEG-01` (A: `AnadirNegocio`) · `NEG-02` (A: `IngresoNegocio` y eliminar negocio) · `NEG-03` (recortada con `EditarNegocio`) | |
+| Negocios | `NEG-01` (A: `AnadirNegocio`) · `NEG-02` (A: `IngresoNegocio` y eliminar negocio) · `NEG-03` (S: `EditarNegocio`) | |
 | Publicaciones | `PUB-01`, `PUB-02`, `PUB-03` | A (`FormularioPublicacion`, `SelectorImagenes`) |
 | Categorías y administradores | `CAT-01`, `CAT-02`, `ADM-01`, `ADM-02`, `ADM-03` | S |
 | Sistema | `SIS-01` (conexión) · `SIS-02` (sesión terminó) · `SIS-03` (no encontrada) · `SIS-04` (sin permiso) · `SIS-05` (no se pudo guardar) · `SIS-06` (acción fallida) | Todos: cada página muestra el `error` que devuelve el servicio |
@@ -141,4 +142,4 @@ Cada prueba la hace **alguien distinto** de quien construyó la página. Se marc
 - [ ] Rutas recortadas sin marcadores sueltos; `Marcador.jsx` borrado.
 - [ ] `main` es la versión que está en Vercel.
 - [ ] Nadie tiene trabajo sin subir.
-- [ ] **Limitaciones conocidas** escritas en el README para la entrega: sin reportes, sin cámara, sin recuperación de contraseña, sin edición de negocio (si no entró), imágenes quitadas que no se borran de Storage (si no se escribió `eliminarImagen`).
+- [ ] **Limitaciones conocidas** escritas en el README para la entrega: sin reportes y sin recuperación de contraseña. La matrícula no se puede cambiar desde «Editar información» (el servicio no la modifica).

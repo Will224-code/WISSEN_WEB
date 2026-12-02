@@ -1,11 +1,10 @@
+import { primeraDeCadaRed } from '../lib/redes'
 import { enlaceWhatsApp } from '../lib/whatsapp'
 import BotonRed from './BotonRed'
 import Etiqueta from './Etiqueta'
 import FotoNegocio from './FotoNegocio'
 import Icono from './Icono'
 import '../styles/piezas/credencial.css'
-
-const REDES = ['facebook', 'instagram', 'twitter']
 
 // Cabecera del negocio con forma de credencial (.credencial del boceto).
 // negocio: fila de obtenerNegocio (con categoria y red_social_negocio)
@@ -14,9 +13,7 @@ export default function Credencial({ negocio }) {
 
   const enlace = enlaceWhatsApp(negocio.telefono)
   // Solo el primer enlace de cada red (decisión 9.1)
-  const redes = REDES.map((red) =>
-    (negocio.red_social_negocio ?? []).find((r) => r.red?.toLowerCase() === red && r.enlace),
-  ).filter(Boolean)
+  const redes = primeraDeCadaRed(negocio.red_social_negocio)
 
   return (
     <section className="credencial">

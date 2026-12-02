@@ -4,18 +4,16 @@ import Boton from '../Boton'
 import Campo from '../Campo'
 import Ventana from '../Ventana'
 
-// Ventana con un solo campo de texto: agregar o editar categoría, agregar administrador.
+// Ventana con un solo campo de texto: agregar o editar categoría, agregar administrador (ventanas 36, 37 y 40).
 // alEnviar(valor) es async y devuelve { error }: si hay error se muestra dentro de la ventana;
 // si no, quien la usa decide cerrarla (dentro de alEnviar o después).
 export default function VentanaCampo({
-  icono = 'mas',
-  tono = 'morado',
   titulo,
   texto,
   etiqueta,
   marcador,
   valorInicial = '',
-  textoConfirmar = 'Guardar',
+  textoConfirmar = 'Aceptar',
   alEnviar,
   alCancelar,
 }) {
@@ -47,18 +45,11 @@ export default function VentanaCampo({
   )
 
   return (
-    <Ventana
-      icono={icono}
-      tono={tono}
-      titulo={titulo}
-      texto={texto}
-      contenido={formulario}
-      alCerrar={enviando ? undefined : alCancelar}
-    >
-      <Boton type="submit" form="ventana-campo" disabled={enviando}>
+    <Ventana titulo={titulo} texto={texto} contenido={formulario} alCerrar={enviando ? undefined : alCancelar}>
+      <Boton variante="confirmar" type="submit" form="ventana-campo" disabled={enviando}>
         {enviando ? 'Guardando…' : textoConfirmar}
       </Boton>
-      <Boton variante="contorno" onClick={alCancelar} disabled={enviando}>
+      <Boton variante="contorno-peligro" onClick={alCancelar} disabled={enviando}>
         Cancelar
       </Boton>
     </Ventana>

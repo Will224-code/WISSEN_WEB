@@ -98,3 +98,9 @@
     grid-template-columns: 1.4fr 1fr;
   }
 }
+
+/* «Modificar» al pie, a la derecha (boceto 16) */
+.configuracion-negocio__modificar {
+  margin-top: var(--esp-5);
+  text-align: right;
+}

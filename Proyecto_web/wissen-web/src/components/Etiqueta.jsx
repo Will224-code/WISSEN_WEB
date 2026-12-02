@@ -2,10 +2,17 @@ import Icono from './Icono'
 import '../styles/piezas/etiqueta.css'
 
 // Dato corto, como el «chip» del boceto.
-// variante: categoria (con ícono de etiqueta) | tipo (Producto / Servicio)
+// variante: categoria (con ícono de etiqueta) | tipo (Producto / Servicio) | rol (píldora: Maestro, Hijo)
 // menta: fondo menta (la categoría en la credencial del negocio)
-export default function Etiqueta({ variante = 'tipo', menta = false, className = '', children }) {
-  const clases = ['etiqueta', `etiqueta--${variante}`, menta && 'etiqueta--menta', className]
+// morado: píldora morada (variante rol, administrador hijo)
+export default function Etiqueta({ variante = 'tipo', menta = false, morado = false, className = '', children }) {
+  const clases = [
+    'etiqueta',
+    `etiqueta--${variante}`,
+    menta && 'etiqueta--menta',
+    morado && 'etiqueta--morado',
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import Icono from './Icono'
-import '../styles/piezas/ruta.css'
+import Icono from '../Icono'
+import '../../styles/piezas/ruta.css'
 
 // Migas de pan: Catálogo › Brownies.
 // pasos: [{ etiqueta, a }] · el último (sin `a`) es la página actual

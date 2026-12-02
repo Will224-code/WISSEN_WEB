@@ -85,7 +85,7 @@ export default function MiPerfil() {
 
   const datos = [
     ['Matrícula', usuario.matricula],
-    ['Licenciatura', usuario.licenciatura],
+    ['Carrera', usuario.licenciatura],
     ['Semestre', usuario.semestre],
     ['Edad', usuario.edad],
   ]
@@ -108,6 +108,9 @@ export default function MiPerfil() {
                 ))}
               </dl>
               <div className="mi-perfil__acciones">
+                <Boton variante="suave" onClick={() => navegar('/perfil/editar')}>
+                  Editar información
+                </Boton>
                 <Boton variante="contorno-peligro" onClick={cerrarSesion}>
                   Cerrar sesión
                 </Boton>

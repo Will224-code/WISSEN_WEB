@@ -1,34 +1,46 @@
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import BarraFiltros from '../../../components/BarraFiltros'
 import Boton from '../../../components/Boton'
-import Campo from '../../../components/Campo'
+import EncabezadoSeccion from '../../../components/estructura/EncabezadoSeccion'
 import EstadoVacio from '../../../components/EstadoVacio'
+import Etiqueta from '../../../components/Etiqueta'
+import Tarjeta from '../../../components/Tarjeta'
 import FilaLista from '../../../components/admin/FilaLista'
 import Sugerencia from '../../../components/admin/Sugerencia'
-import VentanaBaja from '../../../components/admin/VentanaBaja'
-import { darBajaPublicacion, listarPublicaciones } from '../../../services/publicaciones'
+import { FILTROS_VACIOS, hayFiltrosActivos } from '../../../lib/filtros'
+import { formatearPrecio } from '../../../lib/formatoPrecio'
+import { useCarga } from '../../../lib/useCarga'
+import { listarCategorias } from '../../../services/categorias'
+import { listarPublicaciones } from '../../../services/publicaciones'
 import EstadoCarga from '../apoyo/EstadoCarga'
-import { useCarga, useRetardo } from '../apoyo/useCarga'
 
 // Debe coincidir con las publicaciones que pide el servicio por página
 const POR_PAGINA = 10
 
-// Sección «Publicaciones» · listarPublicaciones + darBajaPublicacion
-export default function SeccionPublicaciones({ alAvisar }) {
+// Pantalla 29 · sección «Publicaciones» · listarPublicaciones + darBajaPublicacion
+// La baja se hace desde el detalle (pantalla 38); las filas solo abren el detalle.
+export default function SeccionPublicaciones() {
   const navegar = useNavigate()
-  const [texto, setTexto] = useState('')
-  const textoBuscado = useRetardo(texto)
-  const [aEliminar, setAEliminar] = useState(null)
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS)
 
-  // Página 1: se vuelve a pedir con cada búsqueda nueva o recarga
+  const categorias = useCarga(listarCategorias)
+
+  // Página 1: se vuelve a pedir con cada filtro nuevo o recarga
   const cargarPrimera = useCallback(
-    () => listarPublicaciones({ texto: textoBuscado, pagina: 1 }),
-    [textoBuscado],
+    () =>
+      listarPublicaciones({
+        texto: filtros.texto,
+        idCategoria: filtros.idCategoria,
+        tipo: filtros.tipo,
+        pagina: 1,
+      }),
+    [filtros],
   )
   const { datos: primera, error, cargando, recargar } = useCarga(cargarPrimera)
 
   // «Ver más»: páginas siguientes, ligadas a la primera con la que se pidieron.
-  // Si la primera página cambia (otra búsqueda, recarga), lo acumulado se descarta solo.
+  // Si la primera página cambia (otro filtro, recarga), lo acumulado se descarta solo.
   const [extra, setExtra] = useState({ base: null, lista: [], pagina: 1, hayMas: false })
   const [cargandoMas, setCargandoMas] = useState(false)
   const [errorMas, setErrorMas] = useState('')
@@ -41,7 +53,12 @@ export default function SeccionPublicaciones({ alAvisar }) {
   async function verMas() {
     setCargandoMas(true)
     setErrorMas('')
-    const { datos, error: errorCarga } = await listarPublicaciones({ texto: textoBuscado, pagina: pagina + 1 })
+    const { datos, error: errorCarga } = await listarPublicaciones({
+      texto: filtros.texto,
+      idCategoria: filtros.idCategoria,
+      tipo: filtros.tipo,
+      pagina: pagina + 1,
+    })
     setCargandoMas(false)
     if (errorCarga) {
       setErrorMas(errorCarga)
@@ -57,42 +74,41 @@ export default function SeccionPublicaciones({ alAvisar }) {
     })
   }
 
-  function alTerminarBaja() {
-    setAEliminar(null)
-    alAvisar('AVI-02')
-    recargar()
-  }
-
   return (
     <>
-      <Sugerencia mensaje="SUG-01" />
-      <Campo
-        className="panel-admin__buscador"
-        aria-label="Buscar publicaciones por nombre"
-        placeholder="Buscar publicación por nombre"
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+      <EncabezadoSeccion titulo="Publicaciones" apoyo="Todas las publicaciones del sistema." />
+
+      <BarraFiltros
+        filtros={filtros}
+        alCambiar={setFiltros}
+        categorias={categorias.datos ?? []}
+        total={cargando ? undefined : publicaciones.length}
+        marcador="Buscar publicación"
       />
+      <Sugerencia mensaje="SUG-01" />
 
       <EstadoCarga cargando={cargando} error={error} alReintentar={recargar}>
         {publicaciones.length === 0 ? (
-          <EstadoVacio mensaje={textoBuscado.trim() ? 'VAC-02' : 'VAC-11'} />
+          <EstadoVacio mensaje={hayFiltrosActivos(filtros) ? 'VAC-02' : 'VAC-11'} />
         ) : (
           <>
-            <ul className="panel-admin__lista">
-              {publicaciones.map((publicacion) => (
-                <FilaLista
-                  key={publicacion.id_publicacion}
-                  icono="imagen"
-                  foto={publicacion.imagen_publicacion?.[0]?.url_imagen}
-                  titulo={publicacion.nombre}
-                  secundario={publicacion.negocio?.nombre}
-                  etiquetas={[{ texto: publicacion.tipo, tono: publicacion.tipo === 'Servicio' ? 'menta' : 'amarillo' }]}
-                  alPulsar={() => navegar(`/admin/publicacion/${publicacion.id_publicacion}`)}
-                  opciones={[{ etiqueta: 'Dar de baja', peligro: true, alPulsar: () => setAEliminar(publicacion) }]}
-                />
-              ))}
-            </ul>
+            <Tarjeta className="panel-admin__tarjeta">
+              <ul className="panel-admin__lista">
+                {publicaciones.map((publicacion) => (
+                  <FilaLista
+                    key={publicacion.id_publicacion}
+                    forma="miniatura"
+                    icono="imagen"
+                    foto={publicacion.imagen_publicacion?.[0]?.url_imagen}
+                    titulo={publicacion.nombre}
+                    secundario={`${publicacion.negocio?.nombre ?? ''} · ${formatearPrecio(publicacion.precio)}`}
+                    etiquetas={[<Etiqueta key="tipo">{publicacion.tipo}</Etiqueta>]}
+                    alPulsar={() => navegar(`/admin/publicacion/${publicacion.id_publicacion}`)}
+                    textoAbre="Ver detalle"
+                  />
+                ))}
+              </ul>
+            </Tarjeta>
             {errorMas && <p role="alert">{errorMas}</p>}
             {hayMas && (
               <div className="panel-admin__mas">
@@ -104,16 +120,6 @@ export default function SeccionPublicaciones({ alAvisar }) {
           </>
         )}
       </EstadoCarga>
-
-      {aEliminar && (
-        <VentanaBaja
-          titulo="¿Dar de baja esta publicación?"
-          texto={`Se borrará «${aEliminar.nombre}» con sus imágenes y comentarios. Esta acción no se puede deshacer.`}
-          ejecutar={() => darBajaPublicacion({ idPublicacion: aEliminar.id_publicacion })}
-          alTerminar={alTerminarBaja}
-          alCancelar={() => setAEliminar(null)}
-        />
-      )}
     </>
   )
 }

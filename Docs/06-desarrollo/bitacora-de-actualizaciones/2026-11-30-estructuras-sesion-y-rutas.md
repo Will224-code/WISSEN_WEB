@@ -1,6 +1,6 @@
 # 30 de noviembre de 2026 · Estructuras de página, sesión, rutas, inicio de sesión y registro
 
-**Persona:** A · **Rama:** `a-base` (se reutilizó la del día 1; ya estaba dentro de `main`) · **Guía que se siguió:** [02-persona-A-estructura-y-sesion.md](../dia-02-sabado-28-noviembre/02-persona-A-estructura-y-sesion.md)
+**Persona:** A (Kevin Jesus Canul Coba) · **Rama:** `a-base` (se reutilizó la del día 1; ya estaba dentro de `main`) · **Guía que se siguió:** [02-persona-A-estructura-y-sesion.md](../dia-02-sabado-28-noviembre/02-persona-A-estructura-y-sesion.md)
 
 **Qué se hizo:** se construyeron las estructuras de página, la ventana emergente, el contexto de sesión, las rutas protegidas y las páginas **Inicio de sesión** y **Registro**. Todo funciona con una base de datos simulada. **El registro contra Supabase real no se pudo completar** por un error 403 al guardar en la tabla `usuario`; está en el [reporte para S](../dia-02-sabado-28-noviembre/03-reporte-errores-y-pendientes-para-S.md).
 

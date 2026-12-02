@@ -73,7 +73,7 @@ Una sola página; si hay `:pid` es modificar.
 - **Al guardar (crear):** 1) validar (todo lleno y ≥ 1 imagen → si no, `PUB-02`); 2) `subirImagen({ archivo, destino: 'producto' })` por cada archivo (en orden); si una falla, mostrar su error y **no seguir**; 3) `crearPublicacion({ idNegocio, nombrePublicacion, tipoPublicacion, descripcionPublicacion, precioPublicacion, urlsImagenes })`; 4) éxito → `navegar('/mi-negocio/' + id)`.
 - **Al guardar (modificar):** cargar con `obtenerPublicacion` y precargar campos e imágenes (las existentes son URLs, las nuevas son `File`); subir solo las nuevas; mandar `urlsImagenes` **completo y en orden** (reemplaza todo); `modificarPublicacion`. Éxito → volver al detalle del negocio.
 - **Estados:** cargando (modo editar) · enviando (botón desactivado, «Guardando…») · errores con `Alerta`.
-- ⚠️ **Imágenes quitadas al modificar:** `eliminarImagen` está sin escribir (devuelve `null`); quedan huérfanas en Storage. **No bloquea la entrega.** S la completa si le sobra tiempo.
+- **Imágenes quitadas al modificar:** `eliminarImagen` ya está escrita y `modificarPublicacion` borra de Storage las que dejan de usarse.
 - **Hecho cuando:** crear con 1 y con 10 imágenes; modificar cambiando nombre, precio y una imagen; 11 imágenes → `PUB-01`.
 
 ## Fase 3 · Solo si sobra tiempo (en este orden)

@@ -8,7 +8,7 @@ import DatoContacto from '../components/DatoContacto'
 import Opcion from '../components/Opcion'
 import SelectorImagenes from '../components/SelectorImagenes'
 import Tarjeta from '../components/Tarjeta'
-import BarraNegocio from '../components/estructura/BarraNegocio'
+import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { obtenerMensaje } from '../lib/mensajes'
 import { useNegocioAbierto } from '../lib/useNegocioAbierto'
@@ -133,7 +133,7 @@ export default function FormularioPublicacion({ modo = 'crear' }) {
 
   return (
     <>
-      <BarraNegocio negocio={negocio} variante="detalle" />
+      <BarraSuperior variante="negocio" negocio={negocio} />
       <Pagina>
         <Tarjeta como="form" className="formulario-publicacion" onSubmit={alEnviar} noValidate>
           {cargando && <Cargando />}
@@ -184,7 +184,7 @@ export default function FormularioPublicacion({ modo = 'crear' }) {
                     </Opcion>
                   ))}
                 </div>
-                <DatoContacto telefono={negocio.telefono} />
+                <DatoContacto icono="telefono" nota="El contacto se toma del teléfono del negocio" valor={negocio.telefono} />
                 <Campo
                   etiqueta="Descripción"
                   tipo="area"

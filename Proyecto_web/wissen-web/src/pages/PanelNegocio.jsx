@@ -5,8 +5,8 @@ import Boton from '../components/Boton'
 import Cargando from '../components/Cargando'
 import EstadoVacio from '../components/EstadoVacio'
 import Icono from '../components/Icono'
-import PublicacionPanel from '../components/PublicacionPanel'
-import BarraNegocio from '../components/estructura/BarraNegocio'
+import TarjetaPublicacion from '../components/TarjetaPublicacion'
+import BarraSuperior from '../components/estructura/BarraSuperior'
 import Pagina from '../components/estructura/Pagina'
 import { useNegocioAbierto } from '../lib/useNegocioAbierto'
 import { listarPublicaciones } from '../services/publicaciones'
@@ -59,7 +59,7 @@ export default function PanelNegocio() {
 
   return (
     <>
-      <BarraNegocio negocio={negocio} activa="panel" />
+      <BarraSuperior variante="negocio" negocio={negocio} activa="panel" />
       <Pagina>
         <div className="panel-negocio__cabecera">
           <div>
@@ -91,7 +91,7 @@ export default function PanelNegocio() {
             <>
               <div className="rejilla-fichas">
                 {publicaciones.map((p) => (
-                  <PublicacionPanel
+                  <TarjetaPublicacion
                     key={p.id_publicacion}
                     publicacion={p}
                     alPulsar={() => navegar(`/mi-negocio/${id}/publicacion/${p.id_publicacion}`)}

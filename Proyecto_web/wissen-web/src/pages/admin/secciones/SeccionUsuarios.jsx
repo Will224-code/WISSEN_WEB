@@ -1,31 +1,32 @@
 import { useEffect, useState } from 'react'
-import Campo from '../../../components/Campo'
+import Buscador from '../../../components/Buscador'
+import EncabezadoSeccion from '../../../components/estructura/EncabezadoSeccion'
 import EstadoVacio from '../../../components/EstadoVacio'
+import Tarjeta from '../../../components/Tarjeta'
 import FilaLista from '../../../components/admin/FilaLista'
 import Sugerencia from '../../../components/admin/Sugerencia'
 import VentanaBaja from '../../../components/admin/VentanaBaja'
-import { useAuth } from '../../../context/useAuth'
+import { useCarga } from '../../../lib/useCarga'
 import { darBajaUsuario, listarUsuarios } from '../../../services/usuarios'
 import EstadoCarga from '../apoyo/EstadoCarga'
-import { MATRICULA_MAESTRO, nombreCompleto } from '../apoyo/datosAdmin'
-import { useCarga } from '../apoyo/useCarga'
+import { nombreCompleto } from '../apoyo/datosAdmin'
 
-const TONO_ROL = { administrador: 'morado', vendedor: 'menta', usuario: 'azul' }
-
-// Sección «Usuarios» · listarUsuarios + darBajaUsuario. La búsqueda se hace aquí, en el cliente.
+// Pantalla 31 · sección «Usuarios» · listarUsuarios + darBajaUsuario.
+// Solo cuentas que no son administrador (los administradores tienen su propia pestaña).
+// La búsqueda se hace aquí, en el cliente.
 export default function SeccionUsuarios({ alAvisar, alContar }) {
-  const { usuario: yo } = useAuth()
   const [texto, setTexto] = useState('')
   const [aEliminar, setAEliminar] = useState(null)
 
-  const { datos: usuarios, error, cargando, recargar } = useCarga(listarUsuarios)
+  const { datos, error, cargando, recargar } = useCarga(listarUsuarios)
+  const usuarios = (datos ?? []).filter((u) => u.rol !== 'administrador')
 
   useEffect(() => {
-    if (usuarios) alContar(usuarios.length)
-  }, [usuarios, alContar])
+    if (datos) alContar(datos.filter((u) => u.rol !== 'administrador').length)
+  }, [datos, alContar])
 
   const consulta = texto.trim().toLowerCase()
-  const visibles = (usuarios ?? []).filter(
+  const visibles = usuarios.filter(
     (u) => nombreCompleto(u).toLowerCase().includes(consulta) || (u.matricula ?? '').toLowerCase().includes(consulta),
   )
 
@@ -37,45 +38,40 @@ export default function SeccionUsuarios({ alAvisar, alContar }) {
 
   return (
     <>
-      <Sugerencia mensaje="SUG-03" />
-      <Campo
-        className="panel-admin__buscador"
-        aria-label="Buscar usuarios por nombre o matrícula"
-        placeholder="Buscar por nombre o matrícula"
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+      <EncabezadoSeccion
+        titulo="Usuarios"
+        apoyo="Cuentas de usuario registradas. Los administradores están en su propia pestaña."
+        accion={<Buscador valor={texto} alBuscar={setTexto} marcador="Buscar por nombre o matrícula" />}
       />
+      <Sugerencia mensaje="SUG-03" />
 
       <EstadoCarga cargando={cargando} error={error} alReintentar={recargar}>
         {visibles.length === 0 ? (
           <EstadoVacio mensaje="VAC-13" />
         ) : (
-          <ul className="panel-admin__lista">
-            {visibles.map((u) => {
-              // Ni tu propia cuenta ni el maestro llevan menú ⋮
-              const protegido = u.id_usuario === yo?.id_usuario || u.matricula === MATRICULA_MAESTRO
-              return (
+          <Tarjeta className="panel-admin__tarjeta">
+            <ul className="panel-admin__lista">
+              {visibles.map((u) => (
                 <FilaLista
                   key={u.id_usuario}
-                  usarAvatar
+                  forma="avatar"
                   foto={u.foto_perfil}
                   titulo={nombreCompleto(u)}
-                  secundario={u.matricula}
-                  etiquetas={[{ texto: u.rol, tono: TONO_ROL[u.rol] ?? 'azul' }]}
-                  opciones={
-                    protegido ? undefined : [{ etiqueta: 'Dar de baja', peligro: true, alPulsar: () => setAEliminar(u) }]
-                  }
+                  secundario={`Matrícula ${u.matricula}`}
+                  opciones={[
+                    { etiqueta: 'Eliminar usuario', icono: 'basura', peligro: true, alPulsar: () => setAEliminar(u) },
+                  ]}
                 />
-              )
-            })}
-          </ul>
+              ))}
+            </ul>
+          </Tarjeta>
         )}
       </EstadoCarga>
 
       {aEliminar && (
         <VentanaBaja
-          titulo="¿Dar de baja esta cuenta?"
-          texto={`Se borrará la cuenta de ${nombreCompleto(aEliminar)} (${aEliminar.matricula}). Esta acción no se puede deshacer.`}
+          tipo="usuario"
+          nombre={nombreCompleto(aEliminar)}
           ejecutar={() => darBajaUsuario({ idUsuario: aEliminar.id_usuario })}
           alTerminar={alTerminarBaja}
           alCancelar={() => setAEliminar(null)}

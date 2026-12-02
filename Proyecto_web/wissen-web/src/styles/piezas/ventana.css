@@ -83,3 +83,27 @@
   margin: 0 0 var(--esp-4);
   text-align: left;
 }
+
+/* Variante camara: más ancha para ver la imagen */
+.ventana--camara {
+  width: 460px;
+}
+
+/* Variante foto: la foto en grande */
+.ventana__foto {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 200px;
+  margin: var(--esp-4) auto;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--c-azul-claro);
+  color: var(--c-azul);
+}
+
+.ventana__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

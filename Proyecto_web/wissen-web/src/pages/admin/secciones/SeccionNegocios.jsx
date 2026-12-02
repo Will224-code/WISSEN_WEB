@@ -1,75 +1,80 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Campo from '../../../components/Campo'
+import BarraFiltros from '../../../components/BarraFiltros'
+import EncabezadoSeccion from '../../../components/estructura/EncabezadoSeccion'
 import EstadoVacio from '../../../components/EstadoVacio'
+import Etiqueta from '../../../components/Etiqueta'
+import Tarjeta from '../../../components/Tarjeta'
 import FilaLista from '../../../components/admin/FilaLista'
 import Sugerencia from '../../../components/admin/Sugerencia'
-import VentanaBaja from '../../../components/admin/VentanaBaja'
-import { darBajaNegocio, listarNegocios } from '../../../services/negocios'
+import { FILTROS_VACIOS, hayFiltrosActivos } from '../../../lib/filtros'
+import { useCarga } from '../../../lib/useCarga'
+import { listarCategorias } from '../../../services/categorias'
+import { listarNegocios } from '../../../services/negocios'
 import EstadoCarga from '../apoyo/EstadoCarga'
-import { useCarga, useRetardo } from '../apoyo/useCarga'
 
-// Sección «Negocios» · listarNegocios + darBajaNegocio
-export default function SeccionNegocios({ alAvisar, alContar }) {
+// Pantalla 30 · sección «Negocios» · listarNegocios
+// La baja se hace desde el perfil del negocio (pantalla 39); las filas solo lo abren.
+export default function SeccionNegocios({ alContar }) {
   const navegar = useNavigate()
-  const [texto, setTexto] = useState('')
-  const textoBuscado = useRetardo(texto)
-  const [aEliminar, setAEliminar] = useState(null)
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS)
 
-  const cargar = useCallback(() => listarNegocios({ texto: textoBuscado }), [textoBuscado])
+  const categorias = useCarga(listarCategorias)
+  const cargar = useCallback(
+    () => listarNegocios({ texto: filtros.texto, idCategoria: filtros.idCategoria }),
+    [filtros],
+  )
   const { datos: negocios, error, cargando, recargar } = useCarga(cargar)
 
-  // El contador de la pestaña solo cuenta la lista completa (sin búsqueda)
+  // El contador de la pestaña solo cuenta la lista completa (sin filtros)
   useEffect(() => {
-    if (negocios && !textoBuscado.trim()) alContar(negocios.length)
-  }, [negocios, textoBuscado, alContar])
-
-  function alTerminarBaja() {
-    setAEliminar(null)
-    alAvisar('AVI-02')
-    recargar()
-  }
+    if (negocios && !hayFiltrosActivos(filtros)) alContar(negocios.length)
+  }, [negocios, filtros, alContar])
 
   return (
     <>
-      <Sugerencia mensaje="SUG-02" />
-      <Campo
-        className="panel-admin__buscador"
-        aria-label="Buscar negocios por nombre"
-        placeholder="Buscar negocio por nombre"
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+      <EncabezadoSeccion titulo="Negocios" apoyo="Todos los negocios registrados." />
+
+      <BarraFiltros
+        filtros={filtros}
+        alCambiar={setFiltros}
+        categorias={categorias.datos ?? []}
+        conTipo={false}
+        total={cargando ? undefined : (negocios ?? []).length}
+        marcador="Buscar negocio"
       />
+      <Sugerencia mensaje="SUG-02" />
 
       <EstadoCarga cargando={cargando} error={error} alReintentar={recargar}>
         {negocios && negocios.length === 0 ? (
-          <EstadoVacio mensaje={textoBuscado.trim() ? 'VAC-03' : 'VAC-12'} />
+          <EstadoVacio mensaje={hayFiltrosActivos(filtros) ? 'VAC-03' : 'VAC-12'} />
         ) : (
-          <ul className="panel-admin__lista">
-            {(negocios ?? []).map((negocio) => (
-              <FilaLista
-                key={negocio.id_negocio}
-                icono="tienda"
-                foto={negocio.foto_negocio}
-                titulo={negocio.nombre}
-                secundario={negocio.categoria?.nombre}
-                alPulsar={() => navegar(`/admin/negocio/${negocio.id_negocio}`)}
-                opciones={[{ etiqueta: 'Dar de baja', peligro: true, alPulsar: () => setAEliminar(negocio) }]}
-              />
-            ))}
-          </ul>
+          <Tarjeta className="panel-admin__tarjeta">
+            <ul className="panel-admin__lista">
+              {(negocios ?? []).map((negocio) => (
+                <FilaLista
+                  key={negocio.id_negocio}
+                  icono="tienda"
+                  foto={negocio.foto_negocio}
+                  titulo={negocio.nombre}
+                  secundario={negocio.telefono}
+                  etiquetas={
+                    negocio.categoria?.nombre
+                      ? [
+                          <Etiqueta key="categoria" variante="categoria">
+                            {negocio.categoria.nombre}
+                          </Etiqueta>,
+                        ]
+                      : []
+                  }
+                  alPulsar={() => navegar(`/admin/negocio/${negocio.id_negocio}`)}
+                  textoAbre="Ver perfil"
+                />
+              ))}
+            </ul>
+          </Tarjeta>
         )}
       </EstadoCarga>
-
-      {aEliminar && (
-        <VentanaBaja
-          titulo="¿Dar de baja este negocio?"
-          texto={`Se borrará «${aEliminar.nombre}» con sus publicaciones. Esta acción no se puede deshacer.`}
-          ejecutar={() => darBajaNegocio({ idNegocio: aEliminar.id_negocio })}
-          alTerminar={alTerminarBaja}
-          alCancelar={() => setAEliminar(null)}
-        />
-      )}
     </>
   )
 }
