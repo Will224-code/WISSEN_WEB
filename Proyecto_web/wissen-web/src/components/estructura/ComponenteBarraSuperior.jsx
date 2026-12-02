@@ -6,6 +6,7 @@ import ComponenteImagenNegocio from '../negocio/ComponenteImagenNegocio'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import ComponenteImagenMarca from './ComponenteImagenMarca.jsx'
 import { rolAdministrador } from '../../lib/constantes'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/estructura/barra-superior.css'
 import '../../styles/componentes/estructura/pestanas.css'
 
@@ -18,7 +19,9 @@ const RUTAS_CATALOGO = { catalogo: '/', negocios: '/negocios' }
 const PESTANAS_NEGOCIO = [
     { id: 'panel', etiqueta: 'Panel inicial' },
     { id: 'configuracion', etiqueta: 'Configuración' },
+    { id: 'reportes', etiqueta: 'Reportes' },
 ]
+const RUTAS_NEGOCIO = { panel: '', configuracion: '/configuracion', reportes: '/reportes' }
 
 // Pestañas de la barra. variante: separador (cuelgan de la barra azul) o administrador (sobre la morada).
 function ComponenteMenuPestanas({
@@ -31,7 +34,7 @@ function ComponenteMenuPestanas({
 }) {
     return (
         <div
-            className={['pestanas', `pestanas--${variante}`, className].filter(Boolean).join(' ')}
+            className={armarClases(['pestanas', `pestanas--${variante}`, className])}
             role="tablist"
             aria-label={etiqueta}
         >
@@ -43,7 +46,7 @@ function ComponenteMenuPestanas({
                         type="button"
                         role="tab"
                         aria-selected={esActiva}
-                        className={['pestanas__boton', esActiva && 'es-activa'].filter(Boolean).join(' ')}
+                        className={armarClases(['pestanas__boton', esActiva && 'es-activa'])}
                         onClick={() => alElegir?.(pestana.id)}
                     >
                         {pestana.etiqueta}
@@ -57,8 +60,8 @@ function ComponenteMenuPestanas({
     )
 }
 
-// Barra superior de toda la aplicación. variante: catalogo, detalle, perfil, negocio, administrador o administrador-detalle.
-// activa marca la pestaña elegida. Cada variante usa solo las props que le tocan.
+// Barra superior de toda la aplicación. activa marca la pestaña elegida y cada variante usa solo sus props.
+// variante: catalogo, detalle, perfil, negocio, administrador o administrador-detalle.
 export default function ComponenteBarraSuperior({
     variante = 'catalogo',
     activa,
@@ -84,7 +87,7 @@ export default function ComponenteBarraSuperior({
                     <ComponenteMenuPestanas
                         pestanas={PESTANAS_NEGOCIO}
                         activa={activa ?? 'panel'}
-                        alElegir={(id) => navegar(id === 'panel' ? base : `${base}/configuracion`)}
+                        alElegir={(id) => navegar(`${base}${RUTAS_NEGOCIO[id]}`)}
                         etiqueta="Secciones del negocio"
                     />
                 </div>

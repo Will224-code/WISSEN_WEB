@@ -3,6 +3,7 @@ import { obtenerMensaje } from '../../lib/mensajes'
 import { esImagenPermitida } from '../../lib/imagenes/validarImagen'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { maximoImagenes } from '../../services/publicaciones'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/selector-imagenes.css'
 
 // Elige hasta 10 imágenes, la primera es la principal.
@@ -10,38 +11,92 @@ import '../../styles/componentes/formularios/selector-imagenes.css'
 export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alError, invalido = false }) {
     const entrada = useRef(null)
 
-    function alElegir(evento) {
-        const archivos = Array.from(evento.target.files ?? [])
-        evento.target.value = ''
-        if (archivos.length === 0) return
+    // Avisa el error al formulario, si el formulario quiso enterarse
+    function avisarError(textoError) {
+        if (alError) {
+            alError(textoError)
+        }
+    }
 
-        if (!archivos.every(esImagenPermitida)) {
-            alError?.(obtenerMensaje('PUB-03'))
+    // Busca una imagen de la lista por su clave
+    function buscarImagen(clave) {
+        for (const imagen of imagenes) {
+            if (imagen.clave === clave) {
+                return imagen
+            }
+        }
+
+        return null
+    }
+
+    // La lista sin la imagen que tiene esa clave
+    function imagenesSin(clave) {
+        const restantes = []
+
+        for (const imagen of imagenes) {
+            if (imagen.clave !== clave) {
+                restantes.push(imagen)
+            }
+        }
+
+        return restantes
+    }
+
+    function alElegir(evento) {
+        const archivos = Array.from(evento.target.files || [])
+
+        // Se limpia el campo para poder elegir otra vez el mismo archivo
+        evento.target.value = ''
+        if (archivos.length === 0) {
             return
         }
+
+        // Todos los archivos deben ser imágenes permitidas
+        for (const archivo of archivos) {
+            if (!esImagenPermitida(archivo)) {
+                avisarError(obtenerMensaje('PUB-03'))
+                return
+            }
+        }
+
+        // Entre las que ya hay y las nuevas no se pasa del máximo
         if (imagenes.length + archivos.length > maximoImagenes) {
-            alError?.(obtenerMensaje('PUB-01'))
+            avisarError(obtenerMensaje('PUB-01'))
             return
         }
-        alError?.('')
-        const nuevas = archivos.map((archivo) => ({
-            clave: `n-${crypto.randomUUID()}`,
-            url: URL.createObjectURL(archivo),
-            archivo,
-        }))
-        alCambiar([...imagenes, ...nuevas])
+
+        avisarError('')
+
+        // Cada imagen nueva lleva su archivo y una dirección temporal para mostrarla
+        const nuevas = []
+        for (const archivo of archivos) {
+            nuevas.push({
+                clave: 'n-' + crypto.randomUUID(),
+                url: URL.createObjectURL(archivo),
+                archivo,
+            })
+        }
+
+        alCambiar(imagenes.concat(nuevas))
     }
 
     function quitar(clave) {
-        const quitada = imagenes.find((imagen) => imagen.clave === clave)
-        if (quitada?.archivo) URL.revokeObjectURL(quitada.url)
-        alError?.('')
-        alCambiar(imagenes.filter((imagen) => imagen.clave !== clave))
+        const quitada = buscarImagen(clave)
+
+        // Solo las imágenes nuevas tienen dirección temporal que liberar
+        if (quitada && quitada.archivo) {
+            URL.revokeObjectURL(quitada.url)
+        }
+
+        avisarError('')
+        alCambiar(imagenesSin(clave))
     }
 
+    // La imagen elegida pasa al primer lugar de la lista
     function hacerPrincipal(clave) {
-        const elegida = imagenes.find((imagen) => imagen.clave === clave)
-        alCambiar([elegida, ...imagenes.filter((imagen) => imagen.clave !== clave)])
+        const elegida = buscarImagen(clave)
+
+        alCambiar([elegida].concat(imagenesSin(clave)))
     }
 
     const lleno = imagenes.length >= maximoImagenes
@@ -64,7 +119,7 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
                     type="button"
                     className="selector-imagenes__vacio"
                     aria-invalid={invalido ? 'true' : undefined}
-                    onClick={() => entrada.current?.click()}
+                    onClick={() => entrada.current.click()}
                 >
                     <ComponenteIconoSimbolo nombre="imagen" tamano="grande" />
                     <strong>Añadir imágenes</strong>
@@ -80,18 +135,20 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
             )}
 
             <ul className="selector-imagenes__miniaturas">
-                {imagenes.map((imagen, i) => (
+                {imagenes.map((imagen, posicion) => (
                     <li
                         key={imagen.clave}
-                        className={['selector-imagenes__miniatura', i === 0 && 'es-principal']
-                            .filter(Boolean)
-                            .join(' ')}
+                        className={armarClases(['selector-imagenes__miniatura', posicion === 0 && 'es-principal'])}
                     >
                         <button
                             type="button"
                             className="selector-imagenes__elegir"
                             onClick={() => hacerPrincipal(imagen.clave)}
-                            aria-label={i === 0 ? `Imagen ${i + 1}, principal` : `Hacer principal la imagen ${i + 1}`}
+                            aria-label={
+                                posicion === 0
+                                    ? `Imagen ${posicion + 1}, principal`
+                                    : `Hacer principal la imagen ${posicion + 1}`
+                            }
                         >
                             <img src={imagen.url} alt="" />
                         </button>
@@ -99,7 +156,7 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
                             type="button"
                             className="selector-imagenes__quitar"
                             onClick={() => quitar(imagen.clave)}
-                            aria-label={`Quitar la imagen ${i + 1}`}
+                            aria-label={`Quitar la imagen ${posicion + 1}`}
                         >
                             <ComponenteIconoSimbolo nombre="cerrar" tamano="chico" />
                         </button>
@@ -110,7 +167,7 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
                         <button
                             type="button"
                             className="selector-imagenes__mas"
-                            onClick={() => entrada.current?.click()}
+                            onClick={() => entrada.current.click()}
                             aria-label="Añadir más imágenes"
                         >
                             <ComponenteIconoSimbolo nombre="mas" />

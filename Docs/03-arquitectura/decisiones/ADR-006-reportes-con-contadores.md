@@ -1,6 +1,6 @@
 # ADR-006 · Reportes: contadores de interacciones, sin identificar a nadie
 
-- **Estado:** Propuesta
+- **Estado:** Implementada
 - **Fecha:** 2026-11-23
 - **Relacionada con:** [ADR-002](ADR-002-organizacion-del-frontend.md), [ADR-003](ADR-003-seguridad-y-permisos.md)
 

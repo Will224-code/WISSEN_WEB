@@ -8,16 +8,23 @@ const idsCamposEnteros = ['edad', 'semestre']
 // Revisa los campos en orden y devuelve el primer problema, o null si todo está bien.
 // Falta un campo (FRM-01) o edad y semestre no son enteros (FRM-02).
 export function buscarErrorCamposPerfil(listaCampos, valores) {
-    const campoFaltante = listaCampos.find((campo) => !String(valores[campo.id]).trim())
-    if (campoFaltante) {
-        return { textoError: obtenerMensaje('FRM-01', { campo: campoFaltante.nombre }), idCampo: campoFaltante.id }
+    // Primero se revisa que ningún campo esté vacío
+    for (const campo of listaCampos) {
+        const textoCampo = String(valores[campo.id]).trim()
+
+        if (textoCampo === '') {
+            return { textoError: obtenerMensaje('FRM-01', { campo: campo.nombre }), idCampo: campo.id }
+        }
     }
 
-    const campoNoEntero = listaCampos.find(
-        (campo) => idsCamposEnteros.includes(campo.id) && !/^\d+$/.test(String(valores[campo.id]).trim()),
-    )
-    if (campoNoEntero) {
-        return { textoError: obtenerMensaje('FRM-02', { campo: campoNoEntero.nombre }), idCampo: campoNoEntero.id }
+    // Después se revisa que edad y semestre sean números enteros (^\d+$ = solo dígitos)
+    for (const campo of listaCampos) {
+        const textoCampo = String(valores[campo.id]).trim()
+        const debeSerEntero = idsCamposEnteros.includes(campo.id)
+
+        if (debeSerEntero && !/^\d+$/.test(textoCampo)) {
+            return { textoError: obtenerMensaje('FRM-02', { campo: campo.nombre }), idCampo: campo.id }
+        }
     }
 
     return null

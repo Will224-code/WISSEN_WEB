@@ -1,0 +1,42 @@
+/* Pieza: Indicadores del reporte · 1 columna en celular, 2 en tableta (600 px), 4 en escritorio (1024 px) */
+.indicadores-reporte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+@media (min-width: 600px) {
+  .indicadores-reporte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .indicadores-reporte {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.indicador-reporte {
+  padding: var(--esp-4);
+  border: var(--borde) solid var(--c-tinta);
+  border-radius: var(--rad-tarjeta);
+  background: var(--c-blanco);
+}
+
+.indicador-reporte__cifra {
+  font-family: var(--f-titulos);
+  font-size: var(--tam-detalle);
+  font-weight: var(--peso-extra);
+  line-height: var(--interlineado-titulo);
+}
+
+.indicador-reporte__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  margin-top: var(--esp-1);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}

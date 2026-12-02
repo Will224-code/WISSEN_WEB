@@ -22,7 +22,7 @@ Roles: Visitante, Usuario registrado (Cliente), Vendedor y Administrador
 
 ### Funcionalidades (primer borrador)
 - Registro e inicio de sesión con matrícula y contraseña; el sistema identifica el rol de la cuenta y aplica el control de acceso
-- Catálogo general visible para cualquier visitante, con buscador y filtros por categoría y por tipo (Producto / Servicio); el listado de negocios tiene buscador y filtro por categoría. Los filtros muestran cuántos resultados hay, se pueden limpiar y se conservan al volver desde un detalle
+- Catálogo general visible para cualquier visitante, con buscador y filtros por categoría y por tipo (Producto / Servicio); el listado de negocios tiene buscador y filtro por categoría. Los filtros muestran cuántos resultados hay y se pueden limpiar
 - Detalle de cada publicación
 - Panel del vendedor: crear, editar y eliminar publicaciones
 - Calificar (una calificación por usuario, que puede cambiar) y comentar las publicaciones; el visitante solo los lee y, al intentarlo, se le invita a registrarse

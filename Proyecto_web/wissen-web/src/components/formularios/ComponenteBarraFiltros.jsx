@@ -1,6 +1,7 @@
 import { FILTROS_VACIOS, hayFiltrosActivos } from '../../lib/formularios/filtros'
 import ComponenteCampoBuscador from './ComponenteCampoBuscador'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/barra-filtros.css'
 
 const TIPOS = [
@@ -27,7 +28,7 @@ export default function ComponenteBarraFiltros({
     }
 
     return (
-        <div className={['barra-filtros', className].filter(Boolean).join(' ')}>
+        <div className={armarClases(['barra-filtros', className])}>
             <ComponenteCampoBuscador
                 className="barra-filtros__buscador"
                 valor={filtros.texto}
@@ -55,9 +56,7 @@ export default function ComponenteBarraFiltros({
                         <button
                             key={tipo.etiqueta}
                             type="button"
-                            className={['barra-filtros__tipo', filtros.tipo === tipo.valor && 'es-activa']
-                                .filter(Boolean)
-                                .join(' ')}
+                            className={armarClases(['barra-filtros__tipo', filtros.tipo === tipo.valor && 'es-activa'])}
                             aria-pressed={filtros.tipo === tipo.valor}
                             onClick={() => cambiar('tipo', tipo.valor)}
                         >

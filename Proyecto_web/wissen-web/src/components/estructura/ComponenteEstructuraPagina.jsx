@@ -1,3 +1,4 @@
+import { armarClases } from '../../lib/formato/clases'
 // Papel cuadriculado con ancho máximo. Con portada lleva el fondo azul del inicio de sesión.
 export default function ComponenteEstructuraPagina({
     portada = false,
@@ -5,7 +6,7 @@ export default function ComponenteEstructuraPagina({
     className = '',
     children,
 }) {
-    const clases = ['pagina', portada && 'pagina--portada', className].filter(Boolean).join(' ')
+    const clases = armarClases(['pagina', portada && 'pagina--portada', className])
 
     if (portada || sinContenedor) {
         return <div className={clases}>{children}</div>

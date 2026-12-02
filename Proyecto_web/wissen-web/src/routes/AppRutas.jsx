@@ -20,15 +20,19 @@ const PaginaFormularioPublicacion = lazy(() => import('../pages/negocio/PaginaFo
 const PaginaIngresoNegocio = lazy(() => import('../pages/usuario/PaginaIngresoNegocio'))
 const PaginaIniciarSesion = lazy(() => import('../pages/usuario/PaginaIniciarSesion'))
 const PaginaListadoNegocios = lazy(() => import('../pages/usuario/PaginaListadoNegocios'))
-const PaginaMarcador = lazy(() => import('../pages/PaginaMarcador'))
 const PaginaMiPerfil = lazy(() => import('../pages/usuario/PaginaMiPerfil'))
+const PaginaReportePublicacionAdministrador = lazy(
+    () => import('../pages/administrador/PaginaReportePublicacionAdministrador'),
+)
 const PaginaPanelAdministrador = lazy(() => import('../pages/administrador/PaginaPanelAdministrador'))
 const PaginaPanelNegocio = lazy(() => import('../pages/negocio/PaginaPanelNegocio'))
 const PaginaPerfilNegocio = lazy(() => import('../pages/usuario/PaginaPerfilNegocio'))
 const PaginaPerfilNegocioAdministrador = lazy(() => import('../pages/administrador/PaginaPerfilNegocioAdministrador'))
+const PaginaReportePublicacionNegocio = lazy(() => import('../pages/negocio/PaginaReportePublicacionNegocio'))
+const PaginaReportesNegocio = lazy(() => import('../pages/negocio/PaginaReportesNegocio'))
 const PaginaRegistro = lazy(() => import('../pages/usuario/PaginaRegistro'))
 
-// Rutas según quién puede entrar. Las que aún no existen usan PaginaMarcador (temporal).
+// Rutas según quién puede entrar.
 function protegida(nivel, elemento) {
     return <RutaProtegida nivel={nivel}>{elemento}</RutaProtegida>
 }
@@ -75,13 +79,10 @@ export default function AppRutas() {
                     path="/mi-negocio/:id/configuracion/editar"
                     element={protegida(nivelUsuario, <PaginaEditarNegocio />)}
                 />
-                <Route
-                    path="/mi-negocio/:id/reportes"
-                    element={protegida(nivelVendedor, <PaginaMarcador titulo="Reportes del negocio" />)}
-                />
+                <Route path="/mi-negocio/:id/reportes" element={protegida(nivelVendedor, <PaginaReportesNegocio />)} />
                 <Route
                     path="/mi-negocio/:id/reportes/:pid"
-                    element={protegida(nivelVendedor, <PaginaMarcador titulo="Reporte de la publicación" />)}
+                    element={protegida(nivelVendedor, <PaginaReportePublicacionNegocio />)}
                 />
 
                 {/* Administrador */}
@@ -95,7 +96,7 @@ export default function AppRutas() {
                 />
                 <Route
                     path="/admin/reportes/:pid"
-                    element={protegida(nivelAdministrador, <PaginaMarcador titulo="Reporte (administrador)" />)}
+                    element={protegida(nivelAdministrador, <PaginaReportePublicacionAdministrador />)}
                 />
                 <Route path="/admin/:seccion" element={protegida(nivelAdministrador, <PaginaPanelAdministrador />)} />
 

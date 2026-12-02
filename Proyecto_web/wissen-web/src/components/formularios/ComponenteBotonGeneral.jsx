@@ -1,3 +1,4 @@
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/boton.css'
 
 // variante: primario, confirmar, peligro, opciones, secundario, suave, contorno, contorno-peligro o texto
@@ -10,9 +11,13 @@ export default function ComponenteBotonGeneral({
     children,
     ...resto
 }) {
-    const clases = ['boton', `boton--${variante}`, chico && 'boton--chico', ancho && 'boton--ancho', className]
-        .filter(Boolean)
-        .join(' ')
+    const clases = armarClases([
+        'boton',
+        `boton--${variante}`,
+        chico && 'boton--chico',
+        ancho && 'boton--ancho',
+        className,
+    ])
 
     return (
         <button type={type} className={clases} {...resto}>

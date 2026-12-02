@@ -14,6 +14,7 @@ import { useCarga } from '../../hooks/useCarga'
 import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { eliminarPublicacion, obtenerPublicacion } from '../../services/publicaciones'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/paginas/negocio/detalle-publicacion-negocio.css'
 
 const formatoPrecio = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 2 })
@@ -81,18 +82,16 @@ export default function PaginaDetallePublicacionNegocio() {
                                 </div>
                                 {imagenes.length > 1 && (
                                     <ul className="detalle-negocio__miniaturas">
-                                        {imagenes.map((imagen, i) => (
+                                        {imagenes.map((imagen, posicion) => (
                                             <li key={imagen.url_imagen}>
                                                 <button
                                                     type="button"
-                                                    className={[
+                                                    className={armarClases([
                                                         'detalle-negocio__miniatura',
-                                                        i === principal && 'es-activa',
-                                                    ]
-                                                        .filter(Boolean)
-                                                        .join(' ')}
-                                                    onClick={() => setPrincipal(i)}
-                                                    aria-label={`Ver imagen ${i + 1}`}
+                                                        posicion === principal && 'es-activa',
+                                                    ])}
+                                                    onClick={() => setPrincipal(posicion)}
+                                                    aria-label={`Ver imagen ${posicion + 1}`}
                                                 >
                                                     <img src={imagen.url_imagen} alt="" />
                                                 </button>

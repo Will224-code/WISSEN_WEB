@@ -1,11 +1,11 @@
 import ComponenteImagenAvatar from '../comunes/ComponenteImagenAvatar'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import ComponenteMenuOpciones from '../comunes/ComponenteMenuOpciones'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/admin/fila-lista.css'
 
-// Fila de las listas del administrador, va dentro de un <ul>.
-// forma: circulo, avatar o miniatura. Con alPulsar toda la fila se pulsa.
-// opciones es el menú ⋮ de la fila: [{ etiqueta, alPulsar, peligro, icono }]
+// Fila de las listas del administrador, va dentro de un <ul>. forma: circulo, avatar o miniatura.
+// Con alPulsar toda la fila se pulsa. opciones es el menú ⋮: [{ etiqueta, alPulsar, peligro, icono }]
 export default function ComponenteFilaLista({
     forma = 'circulo',
     foto,
@@ -51,7 +51,7 @@ export default function ComponenteFilaLista({
     )
 
     return (
-        <li className={['fila-lista', alPulsar && 'fila-lista--abre'].filter(Boolean).join(' ')}>
+        <li className={armarClases(['fila-lista', alPulsar && 'fila-lista--abre'])}>
             {alPulsar ? (
                 <button type="button" className="fila-lista__principal" onClick={alPulsar}>
                     {contenido}

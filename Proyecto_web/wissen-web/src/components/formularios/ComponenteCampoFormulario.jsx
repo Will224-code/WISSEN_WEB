@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/campo.css'
 
 const TIPOS_HTML = {
@@ -53,7 +54,7 @@ export default function ComponenteCampoFormulario({
     }
 
     return (
-        <div className={['campo', className].filter(Boolean).join(' ')}>
+        <div className={armarClases(['campo', className])}>
             {etiqueta && (
                 <label className="campo__etiqueta" htmlFor={idCampo}>
                     {etiqueta}

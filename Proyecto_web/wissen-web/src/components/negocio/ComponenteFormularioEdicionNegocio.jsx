@@ -23,7 +23,7 @@ import '../../styles/componentes/negocio/redes.css'
 // Grupo de hasta 3 enlaces de una red social. alLlegarAlMaximo avisa NEG-03 al querer agregar otro.
 function ComponenteBloqueRed({ nombre, enlaces, alCambiar, alLlegarAlMaximo, maximo = 3 }) {
     function cambiarEnlace(posicion, valor) {
-        alCambiar(enlaces.map((enlace, i) => (i === posicion ? valor : enlace)))
+        alCambiar(enlaces.map((enlace, posicionEnlace) => (posicionEnlace === posicion ? valor : enlace)))
     }
 
     function agregar() {

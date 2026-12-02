@@ -7,7 +7,16 @@ const formatoFechaLarga = new Intl.DateTimeFormat('es-MX', {
 
 // Da formato a una fecha, por ejemplo [1 de diciembre de 2026]. Devuelve texto vacío si no es válida.
 export function formatearFecha(fecha) {
-    if (!fecha) return ''
+    if (!fecha) {
+        return ''
+    }
+
     const fechaComoDato = new Date(fecha)
-    return Number.isNaN(fechaComoDato.getTime()) ? '' : formatoFechaLarga.format(fechaComoDato)
+
+    // Si la fecha no se pudo leer, getTime() devuelve NaN
+    if (Number.isNaN(fechaComoDato.getTime())) {
+        return ''
+    }
+
+    return formatoFechaLarga.format(fechaComoDato)
 }

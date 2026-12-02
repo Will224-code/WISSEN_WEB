@@ -8,6 +8,7 @@ import { formatearPrecio } from '../../lib/formato/formatoPrecio'
 import { primeraDeCadaRed } from '../../lib/formularios/redes'
 import { enlaceWhatsApp } from '../../lib/formato/whatsapp'
 import { useState } from 'react'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/estructura/hoja.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/galeria.css'
@@ -24,7 +25,7 @@ function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
     }
 
     return (
-        <div className={['galeria', className].filter(Boolean).join(' ')}>
+        <div className={armarClases(['galeria', className])}>
             <div className="galeria__foto">
                 <div className="galeria__marco">
                     {total > 0 ? (
@@ -64,14 +65,14 @@ function ComponenteImagenGaleria({ imagenes = [], className = '' }) {
 
             {total > 1 && (
                 <div className="galeria__miniaturas">
-                    {lista.map((imagen, i) => (
+                    {lista.map((imagen, posicion) => (
                         <button
-                            key={imagen.url_imagen + i}
+                            key={imagen.url_imagen + posicion}
                             type="button"
-                            className={['galeria__miniatura', i === actual && 'es-activa'].filter(Boolean).join(' ')}
-                            onClick={() => setPosicion(i)}
-                            aria-label={`Ver imagen ${i + 1} de ${total}`}
-                            aria-current={i === actual}
+                            className={armarClases(['galeria__miniatura', posicion === actual && 'es-activa'])}
+                            onClick={() => setPosicion(posicion)}
+                            aria-label={`Ver imagen ${posicion + 1} de ${total}`}
+                            aria-current={posicion === actual}
                         >
                             <img src={imagen.url_imagen} alt="" loading="lazy" />
                         </button>

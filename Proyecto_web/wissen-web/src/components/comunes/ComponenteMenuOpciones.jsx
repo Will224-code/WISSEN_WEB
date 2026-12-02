@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/comunes/menu-opciones.css'
 
 // Botón ⋮ que abre un menú flotante, se cierra al pulsar fuera o con Escape.
@@ -30,9 +31,7 @@ export default function ComponenteMenuOpciones({ opciones, etiqueta = 'Más acci
         <div className="menu-opciones" ref={contenedor}>
             <button
                 type="button"
-                className={['menu-opciones__boton', disparador && 'menu-opciones__boton--libre']
-                    .filter(Boolean)
-                    .join(' ')}
+                className={armarClases(['menu-opciones__boton', disparador && 'menu-opciones__boton--libre'])}
                 aria-label={etiqueta}
                 title={etiqueta}
                 aria-haspopup="menu"
@@ -49,9 +48,7 @@ export default function ComponenteMenuOpciones({ opciones, etiqueta = 'Más acci
                             <button
                                 type="button"
                                 role="menuitem"
-                                className={['menu-opciones__opcion', opcion.peligro && 'es-peligro']
-                                    .filter(Boolean)
-                                    .join(' ')}
+                                className={armarClases(['menu-opciones__opcion', opcion.peligro && 'es-peligro'])}
                                 onClick={() => {
                                     setAbierto(false)
                                     opcion.alPulsar?.()

@@ -1,0 +1,24 @@
+/* Página: Reportes del negocio (y sección Reportes del administrador) */
+.reportes-negocio__vistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-4);
+}
+
+.reportes-negocio__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.reportes-negocio__subtitulo {
+  margin: 0 0 var(--esp-1);
+}
+
+.reportes-negocio__nota {
+  margin: 0 0 var(--esp-2);
+  color: var(--c-suave);
+  font-size: var(--tam-apoyo);
+}

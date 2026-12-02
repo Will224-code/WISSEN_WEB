@@ -12,6 +12,7 @@ import ComponenteSeccionBitacora from '../../components/admin/ComponenteSeccionB
 import ComponenteSeccionCategorias from '../../components/admin/ComponenteSeccionCategorias'
 import ComponenteSeccionNegocios from '../../components/admin/ComponenteSeccionNegocios'
 import ComponenteSeccionPublicaciones from '../../components/admin/ComponenteSeccionPublicaciones'
+import ComponenteSeccionReportes from '../../components/admin/ComponenteSeccionReportes'
 import ComponenteSeccionUsuarios from '../../components/admin/ComponenteSeccionUsuarios'
 import '../../styles/paginas/administrador/panel-administrador.css'
 
@@ -28,6 +29,7 @@ const SECCIONES = [
         contador: true,
     },
     { id: 'bitacora', etiqueta: 'Bitácora', Componente: ComponenteSeccionBitacora, contador: true },
+    { id: 'reportes', etiqueta: 'Reportes', Componente: ComponenteSeccionReportes, contador: false },
 ]
 
 // /admin/:seccion · administrador
@@ -36,7 +38,11 @@ export default function PaginaPanelAdministrador() {
     const { seccion } = useParams()
     const ubicacion = useLocation()
     // Si se llega desde un detalle tras una baja, el aviso viene en el estado de la navegación
-    const [aviso, setAviso] = useState(() => (ubicacion.state?.aviso ? obtenerMensaje(ubicacion.state.aviso) : ''))
+    let avisoInicial = ''
+    if (ubicacion.state && ubicacion.state.aviso) {
+        avisoInicial = obtenerMensaje(ubicacion.state.aviso)
+    }
+    const [aviso, setAviso] = useState(avisoInicial)
     // Contadores: primero los de la carga inicial; cada sección los actualiza cuando recarga su lista
     const iniciales = useCarga(contarRegistrosAdministracion).datos
     const [actualizados, setActualizados] = useState({})
@@ -52,11 +58,20 @@ export default function PaginaPanelAdministrador() {
     // Sección desconocida
     if (!actual) return <PaginaNoEncontrada />
 
-    const pestanas = SECCIONES.map((seccionPanel) => ({
-        id: seccionPanel.id,
-        etiqueta: seccionPanel.etiqueta,
-        contador: seccionPanel.contador ? (actualizados[seccionPanel.id] ?? iniciales?.[seccionPanel.id]) : undefined,
-    }))
+    const pestanas = []
+    for (const seccionPanel of SECCIONES) {
+        // Solo algunas secciones muestran contador: el actualizado, o el de la carga inicial
+        let contador
+        if (seccionPanel.contador) {
+            contador = actualizados[seccionPanel.id]
+
+            if (contador === undefined && iniciales) {
+                contador = iniciales[seccionPanel.id]
+            }
+        }
+
+        pestanas.push({ id: seccionPanel.id, etiqueta: seccionPanel.etiqueta, contador })
+    }
     const { Componente } = actual
 
     return (

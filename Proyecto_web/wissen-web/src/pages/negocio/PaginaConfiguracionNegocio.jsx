@@ -17,6 +17,7 @@ import { primeraDeCadaRed } from '../../lib/formularios/redes'
 import { useCarga } from '../../hooks/useCarga'
 import { useNegocioAbierto } from '../../hooks/useNegocioAbierto'
 import { obtenerNegocio } from '../../services/negocios'
+import { obtenerNombreCompleto } from '../../lib/formato/nombres'
 import '../../styles/paginas/negocio/configuracion-negocio.css'
 
 // /mi-negocio/:id/configuracion · vendedor con el negocio abierto
@@ -38,7 +39,7 @@ export default function PaginaConfiguracionNegocio() {
         cerrarNegocio()
     }
 
-    const dueno = [usuario?.nombre, usuario?.apellido_paterno, usuario?.apellido_materno].filter(Boolean).join(' ')
+    const dueno = obtenerNombreCompleto(usuario)
     // Solo el primer enlace de cada red
     const redes = primeraDeCadaRed(datos?.red_social_negocio)
 

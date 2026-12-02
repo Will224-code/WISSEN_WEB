@@ -19,5 +19,12 @@ export const varianteComentarioNormal = 'normal'
 export const varianteComentarioPropio = 'propio'
 export const varianteComentarioAdministrador = 'administrador'
 
+// Largo máximo de un comentario
+export const maximoCaracteresComentario = 200
+
+// Reportes: meses que se pueden elegir y publicaciones que salen en la gráfica de más clics
+export const cantidadMesesReporte = 4
+export const cantidadTopPublicaciones = 5
+
 // Matrícula del administrador maestro, no se puede dar de baja (SUG-05)
 export const matriculaAdministradorMaestro = '00000001'

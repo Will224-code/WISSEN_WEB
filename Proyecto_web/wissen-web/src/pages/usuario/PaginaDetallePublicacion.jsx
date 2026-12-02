@@ -10,10 +10,10 @@ import ComponenteSeccionInformacionPublicacion from '../../components/publicacio
 import ComponenteSeccionCalificaciones from '../../components/publicacion/ComponenteSeccionCalificaciones'
 import ComponenteSeccionComentarios from '../../components/publicacion/ComponenteSeccionComentarios'
 import { useAuth } from '../../context/useAuth'
-import { varianteComentarioNormal, varianteComentarioPropio } from '../../lib/constantes'
+import { maximoCaracteresComentario, varianteComentarioNormal, varianteComentarioPropio } from '../../lib/constantes'
 import { useCarga } from '../../hooks/useCarga'
 import { useComentarios } from '../../hooks/useComentarios'
-import { crearComentario, eliminarComentario } from '../../services/comentarios'
+import { crearComentario, eliminarComentario, modificarComentario } from '../../services/comentarios'
 import { obtenerPublicacion } from '../../services/publicaciones'
 import { registrarClicPublicacion, registrarVistaPublicacion } from '../../services/reportes'
 import PaginaNoEncontrada from '../PaginaNoEncontrada'
@@ -21,10 +21,11 @@ import { obtenerMensaje } from '../../lib/mensajes'
 import ComponenteMensajeAlerta from '../../components/comunes/ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from '../../components/formularios/ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from '../../components/comunes/ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/formulario-comentario.css'
 
-const maximoCaracteres = 200
+const maximoCaracteres = maximoCaracteresComentario
 
 // Cuadro para escribir un comentario. Si está bloqueado (visitante) al tocarlo avisa con alPulsarBloqueado.
 // alEnviar es async y devuelve { error }.
@@ -57,7 +58,7 @@ function ComponenteFormularioComentario({ alEnviar, bloqueado = false, alPulsarB
     return (
         <form className="formulario-comentario" onSubmit={enviar} noValidate>
             <div
-                className={['formulario-comentario__cuadro', bloqueado && 'es-bloqueado'].filter(Boolean).join(' ')}
+                className={armarClases(['formulario-comentario__cuadro', bloqueado && 'es-bloqueado'])}
                 onClick={bloqueado ? alPulsarBloqueado : undefined}
             >
                 <textarea
@@ -166,6 +167,16 @@ export default function PaginaDetallePublicacion() {
         recargarComentarios()
     }
 
+    async function editarComentario(comentario, textoComentario) {
+        const { error: errorModificar } = await modificarComentario({
+            idComentario: comentario.id_comentario,
+            textoComentario,
+        })
+        if (errorModificar) return { error: errorModificar }
+        recargarComentarios()
+        return { error: null }
+    }
+
     function obtenerVarianteComentario(comentario) {
         return idUsuario && comentario.id_usuario === idUsuario ? varianteComentarioPropio : varianteComentarioNormal
     }
@@ -205,6 +216,7 @@ export default function PaginaDetallePublicacion() {
                         mensajeSinComentarios="Aún no hay comentarios"
                         obtenerVariante={obtenerVarianteComentario}
                         alEliminar={borrarComentario}
+                        alEditar={editarComentario}
                         alReintentar={recargarComentarios}
                     />
                 </ComponenteTarjetaBase>

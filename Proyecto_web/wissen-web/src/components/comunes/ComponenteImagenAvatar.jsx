@@ -1,4 +1,5 @@
 import { User } from 'lucide-react'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/comunes/avatar.css'
 
 // tamano: chico (32), normal (40) o grande (112). Con alPulsar es un botón, si no una figura.
@@ -9,7 +10,7 @@ export default function ComponenteImagenAvatar({
     etiqueta = 'Foto de perfil',
     className = '',
 }) {
-    const clases = ['avatar', tamano !== 'normal' && `avatar--${tamano}`, className].filter(Boolean).join(' ')
+    const clases = armarClases(['avatar', tamano !== 'normal' && `avatar--${tamano}`, className])
 
     const contenido = foto ? (
         <img className="avatar__foto" src={foto} alt="" />

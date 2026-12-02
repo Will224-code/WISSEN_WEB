@@ -24,7 +24,11 @@ const CAMPOS = [
     { id: 'contrasena', nombre: 'Contraseña' },
 ]
 
-const VACIO = Object.fromEntries(CAMPOS.map((campo) => [campo.id, '']))
+// Cada campo empieza vacío
+const VACIO = {}
+for (const campo of CAMPOS) {
+    VACIO[campo.id] = ''
+}
 
 // /registro · solo visitante
 export default function PaginaRegistro() {

@@ -1,6 +1,6 @@
 # ADR-002 · Organización interna del frontend: por capas
 
-- **Estado:** Aceptado
+- **Estado:** Implementada
 - **Fecha:** 2026-11-22
 - **Relacionada con:** [ADR-001](ADR-001-estilo-de-arquitectura.md)
 
