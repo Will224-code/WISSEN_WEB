@@ -26,6 +26,7 @@ Están en la carpeta [plan-de-desarrollo-echo-por-ia](plan-de-desarrollo-echo-po
 
 | Fecha | Entrada |
 |---|---|
+| 02-dic-2026 | [Reporte de ubicación de errores](bitacora-de-correccion-de-errores/2026-12-02-ubicacion-de-errores.md) |
 | 01-dic-2026 | [Nombres de los buckets de Storage](bitacora-de-correccion-de-errores/2026-12-01-nombres-de-buckets-de-storage.md) |
 | 01-dic-2026 | [Arreglo del error 401](bitacora-de-correccion-de-errores/2026-12-01-arreglo-error-401.pdf) |
 
