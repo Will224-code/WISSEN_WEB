@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ComponenteIconoSimbolo from './ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/comunes/dato-contacto.css'
 
 // Ícono con un dato: [Vendido por], contacto del vendedor, etc.
@@ -16,9 +17,11 @@ export default function ComponenteDatoContacto({
     resaltado = false,
 }) {
     const variante = a ? 'boton' : null
-    const clases = ['dato-contacto', variante && `dato-contacto--${variante}`, resaltado && 'dato-contacto--resaltado']
-        .filter(Boolean)
-        .join(' ')
+    const clases = armarClases([
+        'dato-contacto',
+        variante && `dato-contacto--${variante}`,
+        resaltado && 'dato-contacto--resaltado',
+    ])
 
     const contenido = (
         <>

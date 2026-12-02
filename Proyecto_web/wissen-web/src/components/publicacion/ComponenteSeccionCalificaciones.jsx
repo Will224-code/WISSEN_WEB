@@ -29,10 +29,21 @@ export default function ComponenteSeccionCalificaciones({
     )
     const { datos: miCalificacion } = useCarga(pedirMiCalificacion)
 
-    const valorMiCalificacion =
-        eleccionActual?.idPublicacion === idPublicacion ? eleccionActual.estrellas : (miCalificacion?.estrellas ?? 0)
-    const valorPromedio = promedioPublicacion?.promedio ?? 0
-    const cantidadCalificaciones = promedioPublicacion?.cantidad ?? 0
+    // Mi calificación: la que acabo de elegir en esta publicación o, si no, la que ya tenía guardada
+    let valorMiCalificacion = 0
+    if (eleccionActual && eleccionActual.idPublicacion === idPublicacion) {
+        valorMiCalificacion = eleccionActual.estrellas
+    } else if (miCalificacion && miCalificacion.estrellas) {
+        valorMiCalificacion = miCalificacion.estrellas
+    }
+
+    // Promedio y cantidad de calificaciones, en cero mientras no lleguen los datos
+    let valorPromedio = 0
+    let cantidadCalificaciones = 0
+    if (promedioPublicacion) {
+        valorPromedio = promedioPublicacion.promedio || 0
+        cantidadCalificaciones = promedioPublicacion.cantidad || 0
+    }
 
     async function calificar(estrellas) {
         if (esVisitante) {

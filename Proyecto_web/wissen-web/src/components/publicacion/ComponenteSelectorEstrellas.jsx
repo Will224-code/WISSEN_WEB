@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/publicacion/estrellas.css'
 
 const MAXIMO = 5
@@ -47,7 +48,7 @@ export default function ComponenteSelectorEstrellas({
 
         return (
             <div
-                className={['estrellas', 'estrellas--seleccion', className].filter(Boolean).join(' ')}
+                className={armarClases(['estrellas', 'estrellas--seleccion', className])}
                 role="radiogroup"
                 aria-label={etiqueta}
                 onMouseLeave={() => setResaltado(0)}
@@ -65,9 +66,10 @@ export default function ComponenteSelectorEstrellas({
                             aria-label={numero === 1 ? '1 estrella' : `${numero} estrellas`}
                             tabIndex={recibeTab ? 0 : -1}
                             disabled={deshabilitado}
-                            className={['estrellas__opcion', numero > mostrado && 'estrellas__opcion--apagada']
-                                .filter(Boolean)
-                                .join(' ')}
+                            className={armarClases([
+                                'estrellas__opcion',
+                                numero > mostrado && 'estrellas__opcion--apagada',
+                            ])}
                             onClick={() => elegir(numero)}
                             onKeyDown={(evento) => moverConTeclado(evento, numero)}
                             onMouseEnter={() => !deshabilitado && setResaltado(numero)}
@@ -85,7 +87,7 @@ export default function ComponenteSelectorEstrellas({
 
     return (
         <span
-            className={['estrellas', className].filter(Boolean).join(' ')}
+            className={armarClases(['estrellas', className])}
             role="img"
             aria-label={`${textoValor} de ${MAXIMO} estrellas`}
         >

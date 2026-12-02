@@ -3,9 +3,8 @@ import { eliminarImagen, subirImagen } from '../services/imagenes'
 import { obtenerMensaje } from '../lib/mensajes'
 import { esImagenPermitida } from '../lib/imagenes/validarImagen'
 
-// Maneja la foto de un formulario de edición sin tocar Storage hasta guardar.
-// guardar devuelve la url nueva, null si se quitó o undefined si no hubo cambios.
-// limpiarAnterior borra la foto vieja, se llama después de guardar bien.
+// Maneja la foto de un formulario de edición sin tocar Storage hasta guardar. guardar devuelve la url nueva,
+// null si se quitó o undefined si no hubo cambios. limpiarAnterior borra la foto vieja después de guardar bien.
 export function useFoto(urlActual) {
     // archivo: la foto nueva elegida, vista: su dirección temporal para mostrarla, quitada: si se quitó la foto
     const [estado, setEstado] = useState({ archivo: null, vista: null, quitada: false })

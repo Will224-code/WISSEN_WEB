@@ -1,9 +1,10 @@
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/opcion.css'
 
 // Opción de una lista de elección única, un radio con aspecto de ficha.
 export default function ComponenteSelectorOpcion({ nombre, valor, marcada, alCambiar, children }) {
     return (
-        <label className={['opcion', marcada && 'es-marcada'].filter(Boolean).join(' ')}>
+        <label className={armarClases(['opcion', marcada && 'es-marcada'])}>
             <input
                 className="opcion__radio"
                 type="radio"

@@ -27,13 +27,25 @@ export default function PaginaIngresoNegocio() {
 
     // Trae el negocio y comprueba que sea de quien tiene la sesión
     const cargar = useCallback(async () => {
-        const [{ datos: negocio, error: e1 }, { datos: misNegocios, error: e2 }] = await Promise.all([
-            obtenerNegocio({ idNegocio: id }),
-            listarMisNegocios(),
-        ])
-        if (e1 || e2) return { datos: null, error: e1 || e2 }
-        const esMio = (misNegocios ?? []).some((negocioDeLista) => String(negocioDeLista.id_negocio) === String(id))
-        return { datos: { negocio, esMio }, error: null }
+        const respuestaNegocio = await obtenerNegocio({ idNegocio: id })
+        if (respuestaNegocio.error) {
+            return { datos: null, error: respuestaNegocio.error }
+        }
+
+        const respuestaMisNegocios = await listarMisNegocios()
+        if (respuestaMisNegocios.error) {
+            return { datos: null, error: respuestaMisNegocios.error }
+        }
+
+        // El negocio es de quien tiene la sesión si está en su lista de negocios
+        let esMio = false
+        for (const negocioDeLista of respuestaMisNegocios.datos || []) {
+            if (String(negocioDeLista.id_negocio) === String(id)) {
+                esMio = true
+            }
+        }
+
+        return { datos: { negocio: respuestaNegocio.datos, esMio }, error: null }
     }, [id])
     const { datos, error: errorCarga, cargando, recargar } = useCarga(cargar)
 

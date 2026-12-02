@@ -1,7 +1,7 @@
 // Nombres de personas
 
 // Junta los textos que sí tienen valor, separados por un espacio
-function unirTextos(listaTextos) {
+export function unirTextos(listaTextos) {
     const textosConValor = []
 
     for (const texto of listaTextos) {

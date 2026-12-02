@@ -63,8 +63,8 @@ export default function PaginaIniciarSesion() {
                 </div>
 
                 <div className="libreta__espiral" aria-hidden="true">
-                    {Array.from({ length: 9 }, (_, i) => (
-                        <span key={i} />
+                    {Array.from({ length: 9 }, (_, numero) => (
+                        <span key={numero} />
                     ))}
                 </div>
 

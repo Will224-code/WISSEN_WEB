@@ -3,6 +3,7 @@ import { obtenerMensaje } from '../../lib/mensajes'
 import { esImagenPermitida } from '../../lib/imagenes/validarImagen'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { maximoImagenes } from '../../services/publicaciones'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/selector-imagenes.css'
 
 // Elige hasta 10 imágenes, la primera es la principal.
@@ -134,18 +135,20 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
             )}
 
             <ul className="selector-imagenes__miniaturas">
-                {imagenes.map((imagen, i) => (
+                {imagenes.map((imagen, posicion) => (
                     <li
                         key={imagen.clave}
-                        className={['selector-imagenes__miniatura', i === 0 && 'es-principal']
-                            .filter(Boolean)
-                            .join(' ')}
+                        className={armarClases(['selector-imagenes__miniatura', posicion === 0 && 'es-principal'])}
                     >
                         <button
                             type="button"
                             className="selector-imagenes__elegir"
                             onClick={() => hacerPrincipal(imagen.clave)}
-                            aria-label={i === 0 ? `Imagen ${i + 1}, principal` : `Hacer principal la imagen ${i + 1}`}
+                            aria-label={
+                                posicion === 0
+                                    ? `Imagen ${posicion + 1}, principal`
+                                    : `Hacer principal la imagen ${posicion + 1}`
+                            }
                         >
                             <img src={imagen.url} alt="" />
                         </button>
@@ -153,7 +156,7 @@ export default function ComponenteSelectorImagenes({ imagenes, alCambiar, alErro
                             type="button"
                             className="selector-imagenes__quitar"
                             onClick={() => quitar(imagen.clave)}
-                            aria-label={`Quitar la imagen ${i + 1}`}
+                            aria-label={`Quitar la imagen ${posicion + 1}`}
                         >
                             <ComponenteIconoSimbolo nombre="cerrar" tamano="chico" />
                         </button>

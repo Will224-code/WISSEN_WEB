@@ -21,6 +21,7 @@ import { obtenerMensaje } from '../../lib/mensajes'
 import ComponenteMensajeAlerta from '../../components/comunes/ComponenteMensajeAlerta'
 import ComponenteBotonGeneral from '../../components/formularios/ComponenteBotonGeneral'
 import ComponenteIconoSimbolo from '../../components/comunes/ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/formulario-comentario.css'
 
@@ -57,7 +58,7 @@ function ComponenteFormularioComentario({ alEnviar, bloqueado = false, alPulsarB
     return (
         <form className="formulario-comentario" onSubmit={enviar} noValidate>
             <div
-                className={['formulario-comentario__cuadro', bloqueado && 'es-bloqueado'].filter(Boolean).join(' ')}
+                className={armarClases(['formulario-comentario__cuadro', bloqueado && 'es-bloqueado'])}
                 onClick={bloqueado ? alPulsarBloqueado : undefined}
             >
                 <textarea

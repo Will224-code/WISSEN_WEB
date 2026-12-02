@@ -1,5 +1,6 @@
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
 import { formatearPrecio } from '../../lib/formato/formatoPrecio'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/publicacion/tarjeta-publicacion.css'
 
 // La imagen principal es la de orden menor.
@@ -16,14 +17,12 @@ export default function ComponenteTarjetaPublicacion({ publicacion, alPulsar, nu
     const imagen = obtenerImagenPrincipal(publicacion.imagen_publicacion)
     const nombreNegocio = publicacion.negocio?.nombre
 
-    const clases = [
+    const clases = armarClases([
         'tarjeta-publicacion',
         alPulsar && 'tarjeta-publicacion--boton',
         nueva && 'tarjeta-publicacion--nueva',
         className,
-    ]
-        .filter(Boolean)
-        .join(' ')
+    ])
 
     // Solo <span>, un <button> no puede llevar <div> ni <h3> dentro
     const contenido = (

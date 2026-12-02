@@ -1,6 +1,7 @@
 import '../../styles/componentes/reportes/grafica-dias.css'
 
-// Barras por día del mes: azul las vistas y verde los clics. dias = [{ dia, vistas, clics }] (ver completarDiasDelMes).
+// Barras por día del mes: azul las vistas y verde los clics.
+// dias = [{ dia, vistas, clics }] (ver completarDiasDelMes).
 export default function ComponenteGraficaDias({ dias = [] }) {
     const maximo = Math.max(1, ...dias.map((dia) => Math.max(dia.vistas, dia.clics)))
     const altura = (valor) => `${Math.round((valor / maximo) * 100)}%`

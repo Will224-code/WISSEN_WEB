@@ -25,9 +25,8 @@ function obtenerImagenPrincipal(imagenes) {
     return [...imagenes].sort((imagenA, imagenB) => imagenA.orden - imagenB.orden)[0].url_imagen || null
 }
 
-// Reporte de una publicación en un mes, día por día. Lo usan el vendedor y el administrador.
-// pasosRuta son las migas de pan, alVolver regresa a la lista de reportes y textoVolver dice a dónde.
-// Con idNegocio, si la publicación es de otro negocio muestra [sin permiso].
+// Reporte de una publicación en un mes, día por día, para el vendedor y el administrador.
+// pasosRuta: migas de pan. alVolver y textoVolver: regreso a la lista. Con idNegocio ajeno muestra [sin permiso].
 export default function ComponenteSeccionReportePublicacion({
     idPublicacion,
     idNegocio,

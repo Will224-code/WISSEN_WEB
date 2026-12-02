@@ -21,8 +21,7 @@ import '../../styles/paginas/negocio/reportes-negocio.css'
 const vistaGeneral = 'general'
 const vistaPublicaciones = 'publicaciones'
 
-// /mi-negocio/:id/reportes · vendedor con el negocio abierto
-// Dos vistas del mismo resumen: General (cifras y publicaciones con más clics) y Por publicación (tabla).
+// /mi-negocio/:id/reportes · vendedor con el negocio abierto. Dos vistas: General y Por publicación.
 // La vista se guarda en la dirección (?vista=publicaciones) para que sobreviva a recargar.
 export default function PaginaReportesNegocio() {
     const navegar = useNavigate()

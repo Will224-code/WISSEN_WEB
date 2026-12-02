@@ -7,6 +7,7 @@ import ComponenteImagenAvatar from '../comunes/ComponenteImagenAvatar'
 import ComponenteSelectorEstrellas from './ComponenteSelectorEstrellas'
 import { formatearFecha } from '../../lib/formato/formatoFecha'
 import { obtenerNombreCorto } from '../../lib/formato/nombres'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/campo.css'
 import '../../styles/paginas/usuario/detalle-publicacion.css'
 import '../../styles/componentes/publicacion/comentario.css'
@@ -74,10 +75,16 @@ function ComponenteTarjetaComentario({
     if (!comentario) return null
 
     const fecha = formatearFecha(comentario.fecha)
-    const accion = variante === 'propio' ? alEliminar : variante === 'administrador' ? alDarBaja : null
+    // La acción del menú depende de quién ve el comentario
+    let accion = null
+    if (variante === 'propio') {
+        accion = alEliminar
+    } else if (variante === 'administrador') {
+        accion = alDarBaja
+    }
 
     return (
-        <article className={['comentario', className].filter(Boolean).join(' ')}>
+        <article className={armarClases(['comentario', className])}>
             <ComponenteImagenAvatar
                 foto={comentario.autor?.foto_perfil}
                 tamano="chico"

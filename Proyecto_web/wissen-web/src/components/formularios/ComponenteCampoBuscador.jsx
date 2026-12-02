@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ComponenteIconoSimbolo from '../comunes/ComponenteIconoSimbolo'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/formularios/buscador.css'
 
 // Cuadro de búsqueda con lupa. alBuscar se llama cuando se deja de escribir,
@@ -30,7 +31,7 @@ export default function ComponenteCampoBuscador({
     }, [texto, valor, espera, alBuscar])
 
     return (
-        <div className={['buscador', className].filter(Boolean).join(' ')}>
+        <div className={armarClases(['buscador', className])}>
             <ComponenteIconoSimbolo nombre="buscar" tamano="chico" className="buscador__icono" />
             <input
                 type="search"

@@ -29,6 +29,7 @@ import {
     User,
     X,
 } from 'lucide-react'
+import { armarClases } from '../../lib/formato/clases'
 import '../../styles/componentes/comunes/elementos-basicos.css'
 
 // Nombre usado en el diseño y su ícono de Lucide
@@ -69,7 +70,7 @@ export default function ComponenteIconoSimbolo({ nombre, tamano = 'normal', rell
     const Componente = ICONOS[nombre]
     if (!Componente) return null
 
-    const clases = ['icono', tamano !== 'normal' && `icono--${tamano}`, className].filter(Boolean).join(' ')
+    const clases = armarClases(['icono', tamano !== 'normal' && `icono--${tamano}`, className])
 
     return (
         <Componente

@@ -6,6 +6,7 @@ import ComponenteTarjetaBase from '../comunes/ComponenteTarjetaBase'
 import { useCarga } from '../../hooks/useCarga'
 import { listarBitacora } from '../../services/administracion'
 import ComponenteZonaEstadoCarga from './ComponenteZonaEstadoCarga'
+import { unirTextos } from '../../lib/formato/nombres'
 
 function formatearFechaHora(fecha) {
     const fechaComoDato = new Date(fecha)
@@ -16,7 +17,12 @@ function formatearFechaHora(fecha) {
 
 // Qué se eliminó: el tipo de baja y el dato que la identifica
 function queSeElimino(baja) {
-    return [baja.tipo_baja, baja.dato_identificador && `«${baja.dato_identificador}»`].filter(Boolean).join(' ')
+    let datoEntreComillas = ''
+    if (baja.dato_identificador) {
+        datoEntreComillas = `«${baja.dato_identificador}»`
+    }
+
+    return unirTextos([baja.tipo_baja, datoEntreComillas])
 }
 
 // /admin/bitacora · solo lectura, con buscador
