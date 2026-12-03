@@ -79,7 +79,7 @@ Muchos estudiantes de la UMT tienen emprendimientos, pero no cuentan con una for
 - PWA (instalable).
 
 ---
-
+ 
 ## 7. Producto mínimo
 
 Si solo pudiera hacer 4 cosas, serían:
