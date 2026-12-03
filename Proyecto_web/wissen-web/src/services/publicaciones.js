@@ -21,6 +21,10 @@ export const tiposPublicacion = ['Producto', 'Servicio']
 // la borra junto con sus imágenes y comentarios, y deja la baja anotada en la bitácora.
 const funcionDarBajaPublicacion = 'dar_de_baja_publicacion'
 
+// Función de la base de datos que cambia todas las imágenes de una publicación
+// en una sola operación: borra las viejas y guarda las nuevas (script 10).
+const funcionReemplazarImagenes = 'reemplazar_imagenes_publicacion'
+
 // Qué datos se traen junto con cada publicación, en una sola consulta:
 const columnasPublicacionLista =
     '*, imagen_publicacion(url_imagen, orden), negocio!inner(id_negocio, nombre, id_categoria, foto_negocio, categoria(nombre))'
@@ -59,34 +63,29 @@ async function deshacerCreacionPublicacion(idPublicacion) {
 }
 
 // Cambia todas las imágenes de una publicación por una lista nueva.
-// Primero guarda las nuevas y después borra las viejas: así, si algo falla a la mitad,
-// la publicación no se queda sin imágenes.
+// La base borra las viejas y guarda las nuevas en una sola operación:
+// si algo falla, la publicación se queda con sus imágenes de antes.
 // Devuelve null si todo salió bien, o el código del error.
 async function reemplazarImagenesPublicacion(idPublicacion, urlsImagenes) {
 
-    // Las imágenes actuales, para saber cuáles borrar al final
+    // Las imágenes actuales, para saber qué archivos borrar al final
     const { data: imagenesActuales, error: errorLeerImagenes } = await supabase
         .from('imagen_publicacion')
-        .select('id_imagen, url_imagen')
+        .select('url_imagen')
         .eq('id_publicacion', idPublicacion)
 
     if (errorLeerImagenes) {
         return 'SIS-06'
     }
 
-    // Guardar las nuevas
-    const { error: errorCrearImagenes } = await supabase
-        .from('imagen_publicacion')
-        .insert(crearFilasImagenes(idPublicacion, urlsImagenes))
+    // Borrar las viejas y guardar las nuevas en una sola operación de la base
+    const { error: errorReemplazarImagenes } = await supabase.rpc(funcionReemplazarImagenes, {
+        p_id_publicacion: idPublicacion,
+        p_urls: urlsImagenes,
+    })
 
-    if (errorCrearImagenes) {
+    if (errorReemplazarImagenes) {
         return 'SIS-05'
-    }
-
-    // Borrar las viejas
-    const idsImagenesViejas = imagenesActuales.map((imagen) => imagen.id_imagen)
-    if (idsImagenesViejas.length > 0) {
-        await supabase.from('imagen_publicacion').delete().in('id_imagen', idsImagenesViejas)
     }
 
     // Si una URL vieja no está en la lista nueva, su archivo ya no sirve y se borra de Storage
